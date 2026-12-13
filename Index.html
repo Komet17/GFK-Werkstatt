@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GFK-Werkstatt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: eine schmale Arbeitsspalte mit Menü oben. Mediations-Palette: Petrol (Giraffe), Sand (Wolf), Terrakotta nur für die Hauptaktion. */
+:root{
+  --bg:#F0F6FA; --surface:#FFFFFF; --fg:#17313F; --muted:#4F6877; --line:#CFE0EA;
+  --giraffe:#1478A6; --on-giraffe:#ffffff; --giraffe-soft:#DCEFF7;
+  --accent:#F4B942; --on-accent:#3A2A05; --sage:#7FA99B;
+  --wolf:#6E5416; --wolf-soft:#FDF1CC;
+  --sky:#E6F2F9; --grass:#D9EBC9;
+  --ok:#2F6B4C; --ok-soft:#E1EFE6; --warn:#7A5410; --warn-soft:#F8ECD3; --bad:#A33C34; --bad-soft:#F6E2DE;
+  --font-display:"Nunito","Segoe UI",system-ui,sans-serif;
+  --font-body:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1F2B; --surface:#172B3A; --fg:#E6EEF3; --muted:#9DB2BF; --line:#28435A;
+    --giraffe:#5BB8E0; --on-giraffe:#08222E; --giraffe-soft:#123344;
+    --accent:#F4B942; --on-accent:#2A1E04; --sage:#7FA99B;
+    --wolf:#EBD493; --wolf-soft:#3A3216;
+    --sky:#143142; --grass:#22402B;
+    --ok:#7FC09B; --ok-soft:#1B3328; --warn:#E3B260; --warn-soft:#3A2E14; --bad:#E88C80; --bad-soft:#3D2220;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1F2B; --surface:#172B3A; --fg:#E6EEF3; --muted:#9DB2BF; --line:#28435A;
+  --giraffe:#5BB8E0; --on-giraffe:#08222E; --giraffe-soft:#123344;
+  --accent:#F4B942; --on-accent:#2A1E04; --sage:#7FA99B;
+  --wolf:#EBD493; --wolf-soft:#3A3216;
+  --sky:#143142; --grass:#22402B;
+  --ok:#7FC09B; --ok-soft:#1B3328; --warn:#E3B260; --warn-soft:#3A2E14; --bad:#E88C80; --bad-soft:#3D2220;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.4rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch;margin-top:8px}
+header{padding-bottom:14px}
+.eyebrow{font-family:var(--font-display);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--giraffe);font-weight:600;margin-bottom:6px}
+
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.topbar>div:first-child{min-width:0}
+nav.menu{position:relative;z-index:11;flex:none;margin-top:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menubtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;font:inherit;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:0;cursor:pointer}
+.menubtn:hover{border-color:var(--giraffe)}
+.burger{width:16px;height:2px;background:currentColor;position:relative;display:inline-block}
+.burger::before,.burger::after{content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor}
+.burger::before{top:-5px}
+.burger::after{top:5px}
+.menulist{position:absolute;top:calc(100% + 6px);right:0;width:min(300px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;display:flex;flex-direction:column;z-index:12;max-height:calc(100vh - 120px);overflow-y:auto}
+.menulist button.menuhead{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--fg);padding:11px 12px 8px;margin-top:2px}
+.menulist button{font:inherit;text-align:left;background:none;border:0;color:var(--fg);padding:10px 12px;border-radius:7px;cursor:pointer}
+.menulist button:hover{background:var(--bg)}
+.menulist button.sub{padding:8px 12px 8px 28px;font-size:.9rem;font-weight:400}
+.menulist button[aria-current="page"]{background:var(--giraffe-soft);color:var(--giraffe);box-shadow:inset 3px 0 0 var(--giraffe)}
+:focus-visible{outline:2px solid var(--giraffe);outline-offset:2px}
+
+section.panel{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.step .num{font-family:var(--font-display);font-weight:700;font-size:.85rem;color:var(--on-giraffe);background:var(--giraffe);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;margin-bottom:10px}
+.step p{color:var(--muted);font-size:.94rem;margin-top:6px}
+.step .ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--fg)}
+.step .ex b{font-family:var(--font-display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--giraffe);display:block;margin-bottom:2px}
+.formula{background:var(--giraffe-soft);border-radius:10px;padding:16px 18px}
+.formula p{max-width:64ch}
+.formula strong{color:var(--giraffe)}
+.note{font-size:.9rem;color:var(--muted)}
+
+.btn{font:inherit;font-weight:500;font-size:.95rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 16px;cursor:pointer}
+.btn:hover{border-color:var(--giraffe)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.know{background:var(--giraffe-soft);border-color:var(--giraffe);color:var(--fg)}
+.btn.prac{background:var(--wolf-soft);border-color:var(--accent);color:var(--fg)}
+.btn.know:hover,.btn.prac:hover{filter:brightness(.97)}
+.navblock{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.navblock .row.xl{margin:0;flex-wrap:nowrap;align-items:center;gap:12px}
+.navblock .row.xl .note{min-width:96px}
+.navblock .btn.know,.navblock .btn.prac{display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px}
+.navblock .btn svg{flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Quiz */
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--sage);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.statement{font-family:var(--font-display);font-size:1.3rem;font-weight:500;line-height:1.35;padding:10px 0 4px;text-wrap:balance}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices .btn{padding:14px 10px;font-weight:600}
+.choices .btn[disabled]{cursor:default}
+.choices .btn.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.choices .btn.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.feedback{border-radius:8px;padding:12px 14px;font-size:.94rem}
+.feedback.ok{background:var(--ok-soft)}
+.feedback.bad{background:var(--bad-soft)}
+.feedback strong{display:block;margin-bottom:2px}
+.flowerwrap{display:flex;justify-content:center}
+.flower{max-width:100%;height:auto}
+.petal{stroke:var(--line);stroke-width:2;transition:fill .6s ease}
+.fcenter{fill:#E3B260;stroke:var(--line);stroke-width:2}
+
+/* Umwandler */
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen button{font:inherit;font-size:.9rem;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.scen button.scenmore{border-style:dashed;color:var(--muted)}
+.scen button[aria-pressed="true"]{background:var(--giraffe-soft);border-color:var(--giraffe);color:var(--giraffe);font-weight:600}
+.wolfline{background:var(--giraffe-soft);color:var(--giraffe);border-radius:10px;padding:14px 16px}
+.wolfline b,.tag{font-family:var(--font-display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:3px}
+.wolfline p{font-size:1.05rem;color:var(--fg)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:var(--font-display);font-weight:600}
+.field label span{font-family:var(--font-body);font-weight:400;color:var(--muted);font-size:.88rem;display:block}
+textarea{font:inherit;width:100%;min-height:64px;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+textarea:focus-visible{border-color:var(--giraffe)}
+.hint{font-size:.88rem;min-height:1.2em}
+.oder{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}
+.oder::before,.oder::after{content:"";flex:1;border-top:1px solid var(--line)}
+.oder + .cat{border-top:0}
+.qprev{background:var(--giraffe-soft);border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-weight:600}
+.qprev.empty{background:transparent;padding:4px 2px;color:var(--muted);font-weight:400}
+.hint.warn{color:var(--warn);background:var(--warn-soft);padding:7px 10px;border-radius:6px}
+.hint.good{color:var(--ok)}
+.result{background:var(--giraffe-soft);border-radius:10px;padding:16px 18px}
+.result b{color:var(--giraffe)}
+.result p{font-size:1.05rem;max-width:64ch}
+.result .ph{color:var(--muted)}
+
+/* Listen */
+.search{font:inherit;width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{font-size:.9rem;padding:5px 11px;border-radius:999px;background:var(--giraffe-soft);color:var(--fg)}
+.chip.need{background:var(--wolf-soft)}
+.cat{border-top:1px solid var(--line);margin-top:10px}
+.cat summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 2px;font-family:var(--font-display);font-weight:600}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary span{flex:1}
+.cat summary small{color:var(--muted);font-family:var(--font-body);font-weight:400;font-size:.85rem}
+.cat summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);margin-right:4px}
+.cat[open] > summary::after{transform:rotate(225deg)}
+.cat .chips{margin-top:0;padding-bottom:14px}
+.cat .ic,.group .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bgc);color:var(--c)}
+.cat .ic svg,.group .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat summary small.sel{background:var(--giraffe-soft);color:var(--giraffe);font-weight:700;padding:2px 10px;border-radius:999px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cat .ic,:root:not([data-theme="light"]) .group .ic{background:var(--bgd);color:var(--cd)}}
+:root[data-theme="dark"] .cat .ic,:root[data-theme="dark"] .group .ic{background:var(--bgd);color:var(--cd)}
+.chip small{color:var(--muted);font-size:.82rem}
+.group{margin-top:16px}
+.group h3{font-size:.95rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-display);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600;color:var(--wolf)}
+
+/* Wolf/Giraffe */
+.qcats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qcats .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-width:0}
+.qcats .btn b{font-weight:700}
+.qcats .btn small{color:var(--muted);font-size:.82rem;font-weight:400}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.qhead .qh{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--giraffe)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:flex-start}
+.seg button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;padding:10px 20px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"].w{background:var(--giraffe);color:var(--on-giraffe)}
+.seg button[aria-pressed="true"].g{background:var(--accent);color:var(--on-accent)}
+.pair .tag{color:var(--muted)}
+.pair.wolf{border-left:4px solid var(--giraffe)}
+.pair.giraffe{border-left:4px solid var(--accent)}
+.pair p{font-size:1.02rem}
+.pair .who{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+
+/* Bedürfnis erraten */
+.rsit{font-size:1.02rem}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fix>div{border-radius:8px;padding:12px 14px;font-size:.95rem;min-width:0}
+.fix .a{background:var(--giraffe-soft)}
+.fix .b{background:var(--wolf-soft)}
+.fix .lab{font-family:var(--font-display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:3px}
+.fix .a .lab{color:var(--giraffe)}
+.fix .b .lab{color:var(--wolf)}
+.stone .why{color:var(--muted);font-size:.93rem;margin-top:12px}
+.stone .why b{color:var(--fg);font-weight:600}
+@media (max-width:560px){.fix{grid-template-columns:1fr}}
+.startbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-block:24px 8px}
+.startq{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:700}
+.sp{stroke:var(--line);stroke-width:2}
+.bigchoices{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:560px;margin-top:10px}
+.bigbtn{font:inherit;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:130px;padding:20px 14px;border-radius:16px;border:1px solid var(--line);cursor:pointer;text-align:center}
+.bigbtn .bt{font-family:var(--font-display);font-size:1.6rem;font-weight:700}
+.bigbtn .bs{font-size:.95rem}
+.bigbtn.know{background:var(--giraffe-soft);color:var(--giraffe);border-color:var(--giraffe-soft)}
+.bigbtn.practice{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bigbtn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.bigchoices.compact{max-width:none;margin-top:0}
+.bigchoices.compact .bigbtn{min-height:96px}
+.bigbtn[aria-pressed="true"]{outline:3px solid var(--giraffe);outline-offset:2px}
+.links{display:flex;flex-direction:column;gap:10px}
+.rowlink{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;width:100%;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.rowlink:hover{border-color:var(--giraffe)}
+.rowlink b{font-family:var(--font-display);font-size:1.05rem;display:block}
+.rowlink small{color:var(--muted);font-size:.92rem}
+.rowlink i{font-style:normal;color:var(--giraffe);font-size:1.3rem}
+.back{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 0}
+.back:hover{color:var(--fg)}
+@media (max-width:480px){.bigchoices{grid-template-columns:1fr}.bigbtn{min-height:104px}}
+.area{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.xl{align-items:center}
+.mod{display:flex;flex-direction:column;gap:8px}
+.mod p{color:var(--muted);font-size:.94rem}
+.mod .tag{color:var(--giraffe);margin-bottom:0}
+.mod .btn{margin-top:auto;align-self:flex-start}
+.mod p{margin-bottom:8px}
+.speech{background:var(--giraffe-soft);border-radius:10px;padding:14px 16px}
+.speech b{font-family:var(--font-display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--giraffe);display:block;margin-bottom:3px}
+.speech p{font-family:var(--font-display);font-size:1.3rem;font-weight:500}
+.gfaces{display:flex;gap:8px;align-items:center;min-height:56px}
+.gfaces .gslot{flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center}
+.gfaces .gslot svg{width:100%;max-width:48px;height:auto;display:block;margin-bottom:0}
+.gdot{width:16px;height:16px;border-radius:50%;border:2px dashed var(--line)}
+.sm-head{fill:#F7CF4A;stroke:#D9A92B;stroke-width:3}
+.sm-i{fill:none;stroke:#5B3B12;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sm-d{fill:#5B3B12}
+.sm-heart{fill:#E0566A}
+.gfaces .gnew svg{animation:gfacepop .6s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes gfacepop{from{transform:scale(0) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.gfaces .gnew svg{animation:none!important}}
+.scene{background:var(--giraffe-soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.scene .speech{background:var(--surface)}
+.nchip{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.nchip:hover{border-color:var(--giraffe)}
+.nchip[aria-pressed="true"]{background:var(--giraffe-soft);border-color:var(--giraffe);color:var(--giraffe);font-weight:600}
+.nchip[disabled]{cursor:default;opacity:.8}
+.garden h3{margin:0 0 4px}
+.gfield{position:relative;height:300px;margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(140% 55% at 50% 118%,var(--grass) 0 62%,transparent 63%),var(--sky)}
+.gf{position:absolute;display:block;line-height:0}
+.gf svg{width:100%;height:100%;display:block}
+.gf.n svg{animation:gfacepop .7s cubic-bezier(.2,.9,.3,1.4) both}
+@media (prefers-reduced-motion:reduce){.gf.n svg{animation:none!important}}
+.garden{margin-top:14px;text-align:center}
+#focusbar{display:none;margin:0 0 12px}
+body.focus #focusbar{display:block}
+body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick,body.focus .qhead,body.focus #qnote,body.focus .navblock,body.focus .garden{display:none!important}
+.gtoggle{display:inline-flex;flex-direction:column;align-items:center;gap:8px;font:inherit;font-weight:600;color:var(--fg);background:none;border:0;padding:4px;cursor:pointer}
+.gwin{position:relative;display:block;width:230px;max-width:100%;height:104px;border-radius:50%;overflow:hidden;border:2px solid var(--line);box-shadow:0 2px 10px rgba(20,60,90,.12);background:radial-gradient(150% 58% at 50% 124%,var(--grass) 0 62%,transparent 63%),var(--sky);transition:transform .2s,border-color .2s}
+.gtoggle:hover .gwin,.gtoggle:focus-visible .gwin{border-color:var(--giraffe);transform:scale(1.03)}
+.gwin .gf{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gwin{transition:none}.gtoggle:hover .gwin{transform:none}}
+.gmodal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(10,25,35,.5);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.gsheet{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:18px;width:100%;max-width:520px;max-height:100%;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.gsheet h3{margin:0 0 4px}
+.gsheet .gfield{margin:12px 0}
+.gsheet .grow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.mxtag{align-self:flex-start;font-size:.8rem;font-weight:600;color:var(--giraffe);background:var(--giraffe-soft);border-radius:999px;padding:3px 11px}
+.smbig{display:flex;justify-content:center}
+.smbig svg{width:118px;height:118px;display:block}
+.smbig.pop svg{animation:gfacepop .6s cubic-bezier(.2,.9,.3,1.4) both}
+@media (prefers-reduced-motion:reduce){.smbig.pop svg{animation:none!important}}
+.nchip.fit{background:var(--wolf-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
+.nchip.maybe{background:color-mix(in srgb,var(--wolf-soft) 40%,var(--surface));border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--fg);font-weight:400}
+.nchip.pk{box-shadow:0 0 0 2px var(--giraffe)}
+.nchip.pk::before{content:"✓ ";color:var(--giraffe);font-weight:700}
+.nchip.off{background:var(--surface);border-style:dashed;color:var(--muted)}
+.feedback.neutral{background:var(--wolf-soft)}
+.feedback ul{margin:6px 0 0;padding-left:20px}
+.feedback li{margin-bottom:3px}
+.feedback+.feedback{margin-top:10px}
+.myq{font-family:var(--font-display);font-size:1.1rem;background:var(--surface);border:1px solid var(--giraffe);border-radius:10px;padding:12px 14px}
+.btn[disabled]{opacity:.5;cursor:default}
+
+@media (max-width:480px){.choices{grid-template-columns:1fr}.statement{font-size:1.15rem}}
+@keyframes bloom{from{transform:scale(.25);opacity:0}to{transform:scale(1);opacity:1}}
+.startflower{transform-origin:50% 50%;animation:bloom 1.6s cubic-bezier(.25,.8,.3,1) both}
+/* Blumenreihe in "Gefühle vermuten" */
+.gmeadow{display:flex;align-items:flex-end;min-height:88px;border-bottom:3px solid var(--line)}
+.gslot{flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:flex-end}
+.gslot svg{width:100%;max-width:56px;height:auto;display:block;margin-bottom:-3px}
+.gf-stem{stroke:var(--ok);stroke-width:5;stroke-linecap:round;fill:none}
+.gf-leaf{fill:var(--ok)}
+.gf-petal{fill:var(--pc);stroke:var(--line);stroke-width:2}
+.gf-heart{fill:#E3B260;stroke:var(--line);stroke-width:2}
+.gf-l1{transform-origin:100px 250px}
+.gf-l2{transform-origin:100px 262px}
+.gf-bloom{transform-origin:100px 100px}
+.gnew .gf-stem{stroke-dasharray:1;stroke-dashoffset:1;animation:gstem 1s ease-out forwards}
+.gnew .gf-leaf{transform:scale(0);animation:gpop .5s ease-out .7s forwards}
+.gnew .gf-bloom{transform:scale(0);animation:gopen .9s cubic-bezier(.2,.9,.3,1.2) .9s forwards}
+@keyframes gstem{to{stroke-dashoffset:0}}
+@keyframes gpop{to{transform:scale(1)}}
+@keyframes gopen{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.gnew .gf-stem,.gnew .gf-leaf,.gnew .gf-bloom{animation:none!important;stroke-dashoffset:0;transform:none}}
+.giraffe-run{position:fixed;left:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:120px;pointer-events:none;z-index:60;animation:grun 8s linear forwards}
+.giraffe-run.big{width:170px;animation-duration:10s}
+.giraffe-run svg{display:block;width:100%;height:auto;overflow:visible;animation:gbob .6s ease-in-out infinite}
+.giraffe-run .gl{transform-box:fill-box;transform-origin:50% 0;animation:gleg .6s ease-in-out infinite alternate}
+.giraffe-run .gl.b{animation-direction:alternate-reverse}
+.giraffe-run .gsp{animation:gsp 1.2s ease-in-out infinite}
+@keyframes grun{from{transform:translateX(-190px)}to{transform:translateX(100vw)}}
+@keyframes gbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes gleg{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes gsp{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.giraffe-run{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.startflower{animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div id="focusbar"><button type="button" class="btn" id="focusexit">← Zurück zum Menü</button></div>
+  <header>
+    <div class="topbar">
+    <div>
+    <div class="eyebrow">Gewaltfreie Kommunikation innerhalb von Teams</div>
+    <h1>GFK-Werkstatt</h1>
+    </div>
+  <nav class="menu" aria-label="Bereiche">
+    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menulist" aria-label="Menü"><span class="burger" aria-hidden="true"></span><span class="sr" id="menulabel">Start</span></button>
+    <div class="menulist" id="menulist" hidden>
+      <button type="button" class="menuhead" id="t-start" aria-current="page">Start</button>
+      <button type="button" class="menuhead" id="t-wissen">Wissen</button>
+      <button type="button" class="sub" id="t-zuhoeren">Zuhören verbindet</button>
+      <button type="button" class="sub" id="t-schritte">Die 4 Schritte</button>
+      <button type="button" class="sub" id="t-listen">Gefühle &amp; Bedürfnisse</button>
+      <button type="button" class="sub" id="t-wolf">Wolf &amp; Giraffe</button>
+      <button type="button" class="sub" id="t-stolper">Häufige Stolpersteine</button>
+      <button type="button" class="menuhead" id="t-ueben">Üben</button>
+      <button type="button" class="sub" id="t-quiz">Quiz</button>
+      <button type="button" class="sub" id="t-mix">Überraschungsrunde</button>
+      <button type="button" class="sub" id="t-smiley">Gefühle zuordnen</button>
+      <button type="button" class="sub" id="t-gefuehl">Gefühle vermuten</button>
+      <button type="button" class="sub" id="t-raten">Bedürfnisse vermuten</button>
+      <button type="button" class="sub" id="t-bitten">Bitten üben</button>
+      <button type="button" class="sub" id="t-umwandler">Satz-Umwandler</button>
+    </div>
+  </nav>
+    </div>
+    <p class="lede" id="lede">Willkommen! Hier erforschst du, wie Konflikte zu Gesprächen werden, in denen Verständnis Platz hat. Probier es aus, in kleinen Bausteinen von wenigen Minuten.</p>
+  </header>
+
+  <!-- 0 Start -->
+  <section class="panel" id="p-start" role="tabpanel">
+    <div class="startbox">
+      <svg class="startflower" viewBox="-100 -100 200 200" width="84" height="84" aria-hidden="true">
+        <g><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(8,75%,72%)"/></g>
+        <g transform="rotate(51.4)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(38,85%,68%)"/></g>
+        <g transform="rotate(102.8)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(90,50%,68%)"/></g>
+        <g transform="rotate(154.2)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(170,50%,66%)"/></g>
+        <g transform="rotate(205.6)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(205,70%,72%)"/></g>
+        <g transform="rotate(257)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(265,60%,76%)"/></g>
+        <g transform="rotate(308.4)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(325,70%,76%)"/></g>
+        <circle class="fcenter" r="20"/>
+      </svg>
+      <h2 class="startq">Was magst du heute tun?</h2>
+      <p class="note">Such dir einfach etwas aus. Du kannst jederzeit wechseln.</p>
+      <div class="bigchoices">
+        <button type="button" class="bigbtn know" data-go="wissen"><span class="bt">Wissen</span><span class="bs">Nachlesen und verstehen</span></button>
+        <button type="button" class="bigbtn practice" data-go="ueben"><span class="bt">Üben</span><span class="bs">Ausprobieren und formulieren</span></button>
+      </div>
+    </div>
+    <div class="garden" id="gar-start" hidden style="text-align:center;margin-top:22px"></div>
+  </section>
+
+  <!-- 0a Wissen -->
+  <section class="panel" id="p-wissen" role="tabpanel" hidden>
+    <div class="row xl"><button type="button" class="back" data-go="start">← Zurück</button></div>
+    <h2>Wissen</h2>
+    <p class="note">Nachlesen, verstehen, vergleichen.</p>
+    <div class="links">
+      <button type="button" class="rowlink" data-go="zuhoeren"><span><b>Zuhören verbindet</b><small>Lausche, bevor du antwortest</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="schritte"><span><b>Die 4 Schritte</b><small>Der Fahrplan für offene Gespräche</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="listen"><span><b>Gefühle &amp; Bedürfnisse</b><small>Die passenden Worte finden</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="wolf"><span><b>Wolf &amp; Giraffe</b><small>Derselbe Satz, zwei Klänge</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="stolper"><span><b>Häufige Stolpersteine</b><small>Woran es gern hakt und was dann hilft</small></span><i aria-hidden="true">→</i></button>
+    </div>
+  </section>
+
+  <!-- 0b Üben -->
+  <section class="panel" id="p-ueben" role="tabpanel" hidden>
+    <div class="row xl"><button type="button" class="back" data-go="start">← Zurück</button></div>
+    <h2>Üben</h2>
+    <p class="note">Ausprobieren und selbst formulieren.</p>
+    <div class="links">
+      <button type="button" class="rowlink" data-go="quiz"><span><b>Quiz</b><small>Sieben Aussagen sortieren und eine Blume färben</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="mix"><span><b>Überraschungsrunde</b><small>Sieben Aufgaben, bunt gemischt</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="smiley"><span><b>Gefühle zuordnen</b><small>Welche Gefühle passen zu diesem Gesicht?</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="gefuehl"><span><b>Gefühle vermuten</b><small>Wie geht es dem anderen gerade?</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="raten"><span><b>Bedürfnisse vermuten</b><small>Was könnte dahinterstecken?</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="bitten"><span><b>Bitten üben</b><small>Aus einem Wunsch wird eine konkrete, machbare Bitte</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" class="rowlink" data-go="umwandler"><span><b>Satz-Umwandler</b><small>Aus einem Vorwurf wird ein klarer, freundlicher Satz</small></span><i aria-hidden="true">→</i></button>
+    </div>
+  </section>
+
+  <!-- 1 Schritte -->
+  <section class="panel" id="p-schritte" role="tabpanel" hidden>
+    <h2>Vier Schritte, ein Gespräch</h2>
+    <div class="grid">
+      <div class="card step"><span class="num">1</span><h3>Beobachtung</h3><p>Was ist passiert? Beschreib es so, wie eine Kamera es aufgenommen hätte. Ohne Bewertung, ohne Wörter wie „immer“ oder „nie“.</p><div class="ex"><b>Beispiel</b>In den letzten drei Meetings hast du mich unterbrochen, bevor ich fertig war.</div></div>
+      <div class="card step"><span class="num">2</span><h3>Gefühl</h3><p>Wie geht es dir damit? Nimm ein echtes Gefühl wie „frustriert“. „Ignoriert“ ist keins, das beschreibt, was der andere tut.</p><div class="ex"><b>Beispiel</b>Ich bin frustriert und ein wenig entmutigt.</div></div>
+      <div class="card step"><span class="num">3</span><h3>Bedürfnis</h3><p>Was brauchst du gerade? Ein Bedürfnis gehört dir und braucht keinen Vorwurf.</p><div class="ex"><b>Beispiel</b>Mir ist wichtig, gehört zu werden und zum Ergebnis beizutragen.</div></div>
+      <div class="card step"><span class="num">4</span><h3>Bitte</h3><p>Worum bittest du? Konkret, machbar und positiv. Ein Nein ist erlaubt.</p><div class="ex"><b>Beispiel</b>Wärst du bereit, mich im nächsten Meeting ausreden zu lassen und danach deine Sicht zu ergänzen?</div></div>
+    </div>
+    <div class="formula">
+      <p><strong>Die Formel in einem Satz:</strong> Wenn ich <em>sehe/höre …</em>, fühle ich mich <em>…</em>, weil mir <em>…</em> wichtig ist. Wärst du bereit, <em>…</em>?</p>
+    </div>
+    <p class="note">Die Formel ist ein Gerüst, kein Skript. Sag es gern in deinen eigenen Worten. Wichtiger als der Wortlaut ist die Haltung: Du willst verstehen und verstanden werden.</p>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Quiz</button></div>
+    </div>
+  </section>
+
+  <!-- 2a Zuhören -->
+  <section class="panel" id="p-zuhoeren" role="tabpanel" hidden>
+    <h2>Zuhören verbindet</h2>
+    <p class="note">Empathisch zuhören schafft Raum für Verbindung.</p>
+    <div class="grid">
+      <div class="card step"><span class="num">1</span><h3>Da sein</h3><p>Nimm dir Zeit und höre ruhig zu. Aufmerksamkeit ist schon ein großer Teil vom Zuhören.</p><div class="ex"><b>Beispiel</b>Ich habe jetzt Zeit. Erzähl.</div></div>
+      <div class="card step"><span class="num">2</span><h3>Wiedergeben</h3><p>Sag in eigenen Worten, was du gehört hast. So merkt der andere, dass er verstanden wird, und Missverständnisse fallen früh auf.</p><div class="ex"><b>Beispiel</b>Ich habe gehört, dass die Frist schwer zu halten ist. Stimmt das so?</div></div>
+      <div class="card step"><span class="num">3</span><h3>Vermuten</h3><p>Frag nach dem Gefühl und dem Bedürfnis dahinter. Als Vermutung, nicht als Diagnose. Der andere darf dich korrigieren.</p><div class="ex"><b>Beispiel</b>Bist du angespannt, weil dir Verlässlichkeit wichtig ist?</div></div>
+    </div>
+    <p class="note">Ob die Vermutung stimmt, entscheidet der andere. Auch ein „Nein, eher …“ hilft weiter, weil du dem Gefühl näherkommst.</p>
+    <h3 style="margin-top:24px">Stolpersteine beim Zuhören</h3>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card stone"><h3>Ratschlag statt Zuhören</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Mach doch einfach früher Schluss.“</div><div class="b"><span class="lab">Besser</span>„Magst du erzählen, was dich gerade am meisten belastet?“</div></div>
+        <p class="why">Ratschläge überspringen das Gefühl. <b>Tipp:</b> Frag, ob der andere überhaupt einen Rat möchte.</p></div>
+      <div class="card stone"><h3>Trösten statt verstehen</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Ist doch nicht so schlimm.“</div><div class="b"><span class="lab">Besser</span>„Das klingt, als hätte dich das ziemlich getroffen. Ist das so?“</div></div>
+        <p class="why">Gefühle brauchen erst Platz. <b>Tipp:</b> Vermute ein naheliegendes Gefühl in Form einer Frage.</p></div>
+      <div class="card stone"><h3>Die eigene Geschichte drüberlegen</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Das kenne ich, bei mir war es noch viel schlimmer.“</div><div class="b"><span class="lab">Besser</span>„Erzähl mir mehr. Wie war das für dich?“</div></div>
+        <p class="why">Wer erzählt, möchte gehört werden. <b>Tipp:</b> Deine Geschichte kann später kommen, wenn dein Gegenüber sich entspannt hat.</p></div>
+      <div class="card stone"><h3>Unterbrechen und widersprechen</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Nein, so war das nicht.“</div><div class="b"><span class="lab">Besser</span>„Ich sehe das anders. Darf ich erst hören, wie es für dich war?“</div></div>
+        <p class="why">Beide Sichtweisen dürfen nebeneinander stehen. <b>Tipp:</b> Atme kurz durch und hör erst zu Ende.</p></div>
+    </div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 2b Stolpersteine -->
+  <section class="panel" id="p-stolper" role="tabpanel" hidden>
+    <h2>Häufige Stolpersteine</h2>
+    <p class="note">Hier findest du Muster, an denen es im Alltag gern hakt. Zu jeder gewohnten Reaktion gibt es eine Idee, es anders zu sagen. Wie wirken die Alternativen auf dich?</p>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card stone"><h3>Bewertung statt Beobachtung</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Du bist unzuverlässig.“</div><div class="b"><span class="lab">Besser</span>„Die Zusage für Dienstag wurde nicht eingehalten.“</div></div>
+        <p class="why">Bewertungen und Urteile lösen schnell Abwehr aus. Beobachtungen lassen sich leichter nachvollziehen. <b>Tipp:</b> Was würde eine Kamera sehen und hören?</p></div>
+      <div class="card stone"><h3>Gedanke als Gefühl getarnt</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Ich fühle mich übergangen.“</div><div class="b"><span class="lab">Besser</span>„Ich bin bedrückt.“</div></div>
+        <p class="why">Wörter wie „übergangen“ beschreiben, was der andere getan haben soll. Ein Gefühl wie „bedrückt“ gehört nur dir. <b>Tipp:</b> Nach „Ich bin …“ kommt ein Gefühlswort.</p></div>
+      <div class="card stone"><h3>Verantwortung abgeben</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Du machst mich wütend.“</div><div class="b"><span class="lab">Besser</span>„Ich bin wütend, weil mir verlässliche Absprachen wichtig sind.“</div></div>
+        <p class="why">Das Verhalten des anderen ist der Anlass, die Ursache liegt in deinem Bedürfnis. <b>Tipp:</b> Verbinde das Gefühl mit „weil mir … wichtig ist“.</p></div>
+      <div class="card stone"><h3>Forderung statt Bitte</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Du kommst morgen pünktlich, verstanden?“</div><div class="b"><span class="lab">Besser</span>„Wärst du bereit, morgen um 9 Uhr im Meeting zu sein?“</div></div>
+        <p class="why">Bei einer Bitte darf der andere Nein sagen. Kommt dann Druck, war es eine Forderung. <b>Tipp:</b> Frag nach einem Nein nach dem Bedürfnis dahinter.</p></div>
+      <div class="card stone"><h3>Zu vage Bitte</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Sei respektvoller.“</div><div class="b"><span class="lab">Besser</span>„Wärst du bereit, mich im Meeting ausreden zu lassen?“</div></div>
+        <p class="why">Bei „respektvoller“ weiß keiner, was er tun soll. Besser ist eine konkrete Handlung. <b>Tipp:</b> Woran merkst du, dass die Bitte erfüllt ist?</p></div>
+      <div class="card stone"><h3>Ratschlag statt Empathie</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Mach doch einfach früher Feierabend, dann bist du nicht so gestresst.“</div><div class="b"><span class="lab">Besser</span>„Bist du gestresst, weil du mehr Ruhe zum Arbeiten brauchst?“</div></div>
+        <p class="why">Ratschläge überspringen das Gefühl. Erst vermuten, dann Lösungen suchen. <b>Tipp:</b> Das kannst du bei „Bedürfnisse vermuten“ üben.</p></div>
+      <div class="card stone"><h3>Formel ohne Haltung</h3>
+        <div class="fix"><div class="a"><span class="lab">Statt</span>„Ich fühle mich schlecht, weil du so unaufmerksam bist.“</div><div class="b"><span class="lab">Besser</span>„Während meiner Präsentation hast du auf dein Handy geschaut. Ich war unsicher, weil mir Aufmerksamkeit wichtig ist. Wie war das für dich?“</div></div>
+        <p class="why">Auch die vier Schritte können wie ein Vorwurf klingen, wenn das Urteil im Gefühl steckt. Es geht um Verbindung, nicht ums Rechthaben. <b>Tipp:</b> Nicht mitten im Streit. Erst zuhören, dann sprechen.</p></div>
+    </div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="zuhoeren"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Zuhören verbindet</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="bitten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bitten üben</button></div>
+    </div>
+  </section>
+
+  <!-- 2 Quiz -->
+  <section class="panel" id="p-quiz" role="tabpanel" hidden>
+    <h2>Quiz</h2>
+    <div id="qpick">
+      <p class="note">Wähle einen Bereich und starte mit dem Quiz.</p>
+      <div class="qcats" id="qcats" role="group" aria-label="Bereich wählen"></div>
+    </div>
+    <div class="qhead" id="qhead" hidden><span class="qh" id="qhname"></span><button type="button" class="btn" id="qchange">Bereich wechseln</button></div>
+    <p class="note" id="qnote"></p>
+    <div class="card" id="quizbox" aria-live="polite"></div>
+    <div class="garden" id="gar-quiz" hidden></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 3 Umwandler -->
+  <section class="panel" id="p-umwandler" role="tabpanel" hidden>
+    <h2>Vom Vorwurf zur GFK-Aussage</h2>
+    <p class="note">Wähle eine Situation aus oder lass den Zufall entscheiden. Dann baust du die vier Schritte selbst. Beim Schreiben gibt es kleine Hinweise, keine Noten. Es gibt <span id="spoolN">11</span> Situationen.</p>
+    <div class="row"><button type="button" class="btn" id="scenpick" aria-expanded="false" aria-controls="scenlist">Situation wählen</button><button type="button" class="btn" id="scenrand">Zufällige Situation</button></div>
+    <div class="scen" id="scenlist" hidden></div>
+    <div id="uwork" hidden>
+    <h3 id="scentitle" style="margin-top:4px"></h3>
+    <div class="wolfline"><b>Der erste Impuls</b><p id="wolftext"></p></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <div class="field"><label for="f-b">1 Beobachtung <span>Was ist passiert? Wer hat wann was getan?</span></label><textarea id="f-b" rows="2"></textarea><div class="hint" id="h-b"></div></div>
+      <div class="field"><label for="f-g">2 Gefühl <span>Wie geht es dir dabei?</span></label><textarea id="f-g" rows="1"></textarea><div class="hint" id="h-g"></div></div>
+      <div class="field"><label for="f-n">3 Bedürfnis <span>Was ist dir wichtig, das gerade fehlt?</span></label><textarea id="f-n" rows="1"></textarea><div class="hint" id="h-n"></div></div>
+      <div class="field"><label for="f-r">4 Bitte <span>Was wünschst du dir ganz konkret?</span></label><textarea id="f-r" rows="2"></textarea><div class="hint" id="h-r"></div></div>
+      <div class="row"><button class="btn" id="showex">Beispiel zeigen</button><button class="btn" id="resetf">Neu anfangen</button></div>
+    </div>
+    <div class="result"><b style="font-family:var(--font-display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase">Dein Satz</b><p id="outtext"></p></div>
+    <div class="hint" id="alldone"></div>
+    <div class="row"><button class="btn primary" id="scennext">Weiter zur nächsten Situation →</button></div>
+    </div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Quiz</button></div>
+    </div>
+  </section>
+
+  <!-- 3b Bitten üben -->
+  <section class="panel" id="p-bitten" role="tabpanel" hidden>
+    <h2>Bitten üben</h2>
+    <p class="note">Formuliere eine Bitte, mit der dein Bedürfnis erfüllt werden kann: konkret, machbar und positiv ausgedrückt. Ein Nein deines Gegenübers ist erlaubt. Beim Schreiben gibt es kleine Hinweise, keine Noten. Es gibt <span id="bpoolN">10</span> Situationen.</p>
+    <div class="row"><button type="button" class="btn" id="bpick" aria-expanded="false" aria-controls="blist">Situation wählen</button><button type="button" class="btn" id="brand">Zufällige Situation</button></div>
+    <div class="scen" id="blist" hidden></div>
+    <div id="bwork" hidden>
+    <h3 id="btitle" style="margin-top:4px"></h3>
+    <p class="rsit" id="bsit"></p>
+    <div class="wolfline"><b>Der erste Impuls</b><p id="bimp"></p></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:16px">
+      <div class="field"><label for="f-bit">Deine Bitte <span>Was wünschst du dir ganz konkret? Stell sie als Frage.</span></label><textarea id="f-bit" rows="3"></textarea><div class="hint" id="h-bit" aria-live="polite"></div></div>
+      <div class="row"><button class="btn" id="bshowex">Beispiel zeigen</button><button class="btn" id="breset">Neu anfangen</button></div>
+    </div>
+    <div class="row"><button class="btn primary" id="bnext">Weiter zur nächsten Situation →</button></div>
+    </div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="umwandler"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Satz-Umwandler</button></div>
+    </div>
+  </section>
+
+  <!-- 4 Listen -->
+  <section class="panel" id="p-listen" role="tabpanel" hidden>
+    <h2>Gefühle und Bedürfnisse</h2>
+    <p class="note">Wörter nachschlagen, wenn sie fehlen.</p>
+    <div class="bigchoices compact">
+      <button type="button" class="bigbtn know" data-go="gefliste"><span class="bt">Gefühle</span><span class="bs">Wörter für das, was du fühlst</span></button>
+      <button type="button" class="bigbtn practice" data-go="bedliste"><span class="bt">Bedürfnisse</span><span class="bs">Wörter für das, was dir wichtig ist</span></button>
+    </div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="wolf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Wolf &amp; Giraffe</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 4c Gefühlsliste -->
+  <section class="panel" id="p-gefliste" role="tabpanel" hidden>
+    <div class="row xl"><button type="button" class="back" data-go="listen">← Zurück</button></div>
+    <h2>Gefühle</h2>
+    <input class="search" id="qf" type="search" placeholder="Suchen, z. B. „frust“" aria-label="Gefühle durchsuchen">
+    <div class="card" id="feelbox"></div>
+    <div class="card">
+      <h3>Scheingefühle erkennen</h3>
+      <p class="note" style="margin:6px 0 12px">Diese Wörter klingen nach Gefühlen, beschreiben aber, was der andere getan haben soll. Dahinter steckt meist ein echtes Gefühl und ein Bedürfnis.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Statt …</th><th>vielleicht eher …</th><th>Bedürfnis dahinter</th></tr></thead>
+        <tbody>
+          <tr><td>ignoriert</td><td>einsam, verletzt</td><td>Kontakt, Gesehen- und Gehörtwerden</td></tr>
+          <tr><td>übergangen</td><td>bedrückt, frustriert</td><td>Beitrag leisten, Gesehen- und Gehörtwerden</td></tr>
+          <tr><td>im Stich gelassen</td><td>besorgt, überfordert</td><td>Unterstützung, Verlässlichkeit</td></tr>
+          <tr><td>manipuliert</td><td>misstrauisch, verunsichert</td><td>Selbstbestimmung, Offenheit</td></tr>
+          <tr><td>nicht ernst genommen</td><td>verletzt, frustriert</td><td>Respekt, Wertschätzung</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="bedliste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Bedürfnisse</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 4d Bedürfnisliste -->
+  <section class="panel" id="p-bedliste" role="tabpanel" hidden>
+    <div class="row xl"><button type="button" class="back" data-go="listen">← Zurück</button></div>
+    <h2>Bedürfnisse</h2>
+    <input class="search" id="q" type="search" placeholder="Suchen, z. B. „ruhe“" aria-label="Bedürfnisse durchsuchen">
+    <div class="card" id="needbox"></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="gefliste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="raten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bedürfnisse vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 3c Überraschungsrunde -->
+  <section class="panel" id="p-mix" role="tabpanel" hidden>
+    <h2>Überraschungsrunde</h2>
+    <p class="note">Sieben Aufgaben, bunt gemischt aus dem Quiz und „Gefühle zuordnen“. Jede Antwort färbt ein Blütenblatt. Die fertige Blume kommt in deinen Garten.</p>
+    <div class="card" id="mxbox" aria-live="polite"></div>
+    <div class="garden" id="gar-mix" hidden></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 3b Gefühle zuordnen -->
+  <section class="panel" id="p-smiley" role="tabpanel" hidden>
+    <h2>Gefühle zuordnen</h2>
+    <p class="note">Ein Gesicht zeigt nur einen Eindruck. Welche Gefühle könnten dahinterstecken? Tippe an, was dir einfällt. Beim Zuordnen gibt es keine Noten, nur kleine Hinweise. In jeder Runde warten sieben von <span id="smpoolN">11</span> Gesichtern auf dich.</p>
+    <div class="card" id="smbox"></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 4a Gefühle vermuten -->
+  <section class="panel" id="p-gefuehl" role="tabpanel" hidden>
+    <h2>Gefühle vermuten</h2>
+    <p class="note">Du siehst oder hörst, was jemand sagt oder tut. Wie es ihm geht, steht nirgends. Vermute es und stell die Vermutung als Frage. Dasselbe Verhalten passt oft zu mehreren Gefühlen. In jeder Runde warten sieben von <span id="gpoolN">18</span> Situationen auf dich. Zu jeder sammelst du einen Smiley.</p>
+    <div class="card" id="gbox"></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="raten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bedürfnisse vermuten</button></div>
+    </div>
+  </section>
+
+  <!-- 4b Bedürfnis erraten -->
+  <section class="panel" id="p-raten" role="tabpanel" hidden>
+    <h2>Bedürfnisse vermuten</h2>
+    <p class="note">Du kennst die Situation und das Gefühl der Person. Was könnte sie brauchen? Eine richtige Lösung gibt es nicht, nur die Person selbst weiß es. Vermute es als Frage. In jeder Runde warten sieben von <span id="rpoolN">18</span> Situationen auf dich. Zu jeder sammelst du eine Blume.</p>
+    <div class="card" id="ratenbox"></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
+    <div class="row xl"><span class="note">Weiter:</span><button class="btn prac" data-go="bitten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bitten üben</button></div>
+    </div>
+  </section>
+
+  <!-- 5 Wolf & Giraffe -->
+  <section class="panel" id="p-wolf" role="tabpanel" hidden>
+    <h2>Wolf und Giraffe</h2>
+    <p class="note">Dieselbe Situation, zwei Sprachen. Die Wolfssprache wirft vor und fordert. Die Giraffensprache beschreibt, fühlt und bittet. Schalte um und frag dich: Wie würde ich das hören?</p>
+    <div class="seg" role="group" aria-label="Sprache wählen">
+      <button class="w" id="m-wolf" aria-pressed="false"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 5 L18 14 H30 L41 5 L42 22 C42 34 34 43 24 43 C14 43 6 34 6 22 Z" fill="#8d97a6"/><path d="M10 10 L16 15 L10 20 Z M38 10 L32 15 L38 20 Z" fill="#4f5868"/><path d="M6 26 L13 28 L7 33 Z M42 26 L35 28 L41 33 Z" fill="#d9dee6"/><path d="M16 29 C16 23 32 23 32 29 L29 38 C27 42 21 42 19 38 Z" fill="#e8ebf0"/><path d="M20.5 29 H27.5 L24 34 Z" fill="#1d2330"/><path d="M24 34 V37 M21 38 Q24 40 27 38" stroke="#1d2330" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M11 18 L20 21" stroke="#4f5868" stroke-width="2" stroke-linecap="round"/><path d="M37 18 L28 21" stroke="#4f5868" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="23" rx="3.4" ry="2.2" transform="rotate(14 16 23)" fill="#f2c14e"/><ellipse cx="32" cy="23" rx="3.4" ry="2.2" transform="rotate(-14 32 23)" fill="#f2c14e"/><circle cx="16.4" cy="23.2" r="1.1" fill="#1d2330"/><circle cx="31.6" cy="23.2" r="1.1" fill="#1d2330"/></svg>Wolf</button>
+      <button class="g" id="m-giraffe" aria-pressed="true"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 47 L23 20 L35 22 L38 47 Z" fill="#f1c15a"/><path d="M35 22 L40 47" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="29" r="2.6" fill="#c9822a"/><circle cx="32" cy="37" r="3" fill="#c9822a"/><circle cx="26" cy="41" r="2.4" fill="#c9822a"/><circle cx="31" cy="26" r="1.8" fill="#c9822a"/><path d="M23 8 L22 2 M29 9 L31 3" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="2.4" r="2" fill="#8a5a2b"/><circle cx="31" cy="2.8" r="2" fill="#8a5a2b"/><ellipse cx="35" cy="13" rx="5" ry="2.3" transform="rotate(-25 35 13)" fill="#e6a93b"/><path d="M9 17 C8 11 15 7 23 8 C31 9 36 14 34 20 C32 25 22 25 15 23 C11 22 9 20 9 17 Z" fill="#f1c15a"/><ellipse cx="11.5" cy="18.5" rx="5.5" ry="4.4" fill="#f7dfa6"/><circle cx="9.5" cy="18" r="0.9" fill="#8a5a2b"/><circle cx="13" cy="19.5" r="0.9" fill="#8a5a2b"/><circle cx="21" cy="14" r="1.8" fill="#1d2330"/><circle cx="21.5" cy="13.4" r="0.55" fill="#fff"/><circle cx="27" cy="17" r="1.5" fill="#c9822a"/></svg>Giraffe</button>
+    </div>
+    <div id="pairs" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="row"><button type="button" class="btn" id="wmore">Weiter zur nächsten Situation →</button></div>
+    <div class="navblock">
+    <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="stolper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Häufige Stolpersteine</button></div>
+    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="umwandler"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Satz-Umwandler</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  /* ---------- Daten ---------- */
+  var SCEN=[
+    {id:"meeting",title:"Unterbrochen im Meeting",who:"Im Teammeeting",wolf:"Du lässt mich nie ausreden! Du bist so respektlos.",
+     ex:{b:"In den letzten drei Meetings hast du mich unterbrochen, bevor ich meinen Gedanken beenden konnte.",g:"frustriert und ein wenig entmutigt",n:"Gehör und die Möglichkeit, zum Ergebnis beizutragen",r:"Wärst du bereit, mich im nächsten Meeting ausreden zu lassen und danach deine Sicht zu ergänzen?"}},
+    {id:"freitag",title:"Aufgaben am Freitag",who:"Mit der Teamleitung",wolf:"Ständig kommst du freitags mit neuen Aufgaben. Du planst einfach nicht.",
+     ex:{b:"In den letzten zwei Monaten hast du mir freitags nach 16 Uhr neue Aufgaben mit Frist Montag gegeben.",g:"gestresst und besorgt",n:"Erholung und verlässliche Planung",r:"Könnten wir vereinbaren, dass neue Aufgaben mit kurzer Frist bis Donnerstag bei mir ankommen, oder wir sie gemeinsam priorisieren?"}},
+    {id:"mails",title:"Keine Antwort auf Mails",who:"Unter Kolleginnen",wolf:"Du ignorierst meine Mails sowieso immer.",
+     ex:{b:"Auf meine drei Mails zur Budgetfrage seit Montag habe ich noch keine Antwort erhalten.",g:"unsicher und etwas ungeduldig",n:"Klarheit und Verlässlichkeit in der Zusammenarbeit",r:"Kannst du mir bis Mittwoch kurz schreiben, wie du die Budgetfrage siehst?"}},
+    {id:"kritik",title:"Kritik vor dem Team",who:"In der Teamrunde",wolf:"Du hast mich vor allen bloßgestellt. Das war unterirdisch!",
+     ex:{b:"In der Teamrunde hast du meine Folien als „unbrauchbar“ bezeichnet, während alle zugehört haben.",g:"verletzt und beschämt",n:"Respekt und eine Rückmeldung, mit der ich arbeiten kann",r:"Wärst du bereit, mir Kritik künftig zuerst unter vier Augen zu sagen?"}},
+    {id:"homeoffice",title:"Erreichbarkeit im Homeoffice",who:"Im Remote-Team",wolf:"Man kann dich im Homeoffice ja nie erreichen. Du bist wohl wieder abgetaucht.",
+     ex:{b:"Meine Nachricht im Teamchat von Montag ist bis Mittwochmittag unbeantwortet geblieben.",g:"unsicher und ein wenig ungeduldig",n:"Klarheit und Verbindung im Team",r:"Wärst du bereit, mir zu antworten oder kurz Bescheid zu geben, wann du dazu kommst?"}},
+    {id:"lob",title:"Lob geht an andere",who:"Im Projektteam",wolf:"Typisch, den Erfolg heimst wieder ein anderer ein. Meine Arbeit sieht ja keiner.",
+     ex:{b:"In der Teamrunde hat die Leitung das Ergebnis gelobt und nur meinen Kollegen namentlich genannt.",g:"bedrückt und ein wenig traurig",n:"Anerkennung für meinen Anteil an der Arbeit",r:"Könntest du bei der nächsten Rückmeldung alle Beteiligten nennen, die am Ergebnis mitgearbeitet haben?"}},
+    {id:"frist",title:"Frist wird überschritten",who:"Mit einer Kollegin",wolf:"Du hältst Fristen sowieso nie ein. Auf dich kann man sich nicht verlassen.",
+     ex:{b:"Die Frist für den Bericht war Freitag, und ich habe ihn erst am Dienstag bekommen.",g:"gestresst und besorgt",n:"Verlässlichkeit und Planbarkeit",r:"Kannst du mir bitte frühzeitig Bescheid geben, sobald sich eine Frist verschiebt?"}},
+    {id:"handy",title:"Handy in der Besprechung",who:"In einer Besprechung",wolf:"Du bist ja nur am Handy! Dich interessiert das Thema offensichtlich null.",
+     ex:{b:"Während meiner Präsentation hast du dreimal auf dein Handy geschaut.",g:"verunsichert und ein wenig bedrückt",n:"Aufmerksamkeit und Respekt für meine Arbeit",r:"Wärst du bereit, das Handy während der Präsentationen wegzulegen?"}},
+    {id:"entscheidung",title:"Entscheidung ohne Rücksprache",who:"Mit dem Vorgesetzten",wolf:"Du entscheidest immer über unsere Köpfe hinweg. Uns fragt ja keiner!",
+     ex:{b:"Die neue Aufgabenverteilung wurde beschlossen, bevor das Team sie besprechen konnte.",g:"bedrückt und besorgt",n:"Gehör und Mitsprache bei Entscheidungen, die meine Arbeit betreffen",r:"Wärst du bereit, uns bei der nächsten Planung vorher kurz anzuhören?"}},
+    {id:"kunde",title:"Kunde ändert Anforderungen",who:"Mit dem Kunden",wolf:"Sie wissen einfach nie, was Sie wollen! So kann kein Mensch arbeiten.",
+     ex:{b:"In dieser Woche wurden die Anforderungen zweimal geändert, nachdem wir mit der Umsetzung begonnen hatten.",g:"angespannt und ein wenig ratlos",n:"Planbarkeit und Klarheit über den Umfang",r:"Wären Sie bereit, Änderungen künftig gesammelt am Freitag mit uns zu besprechen?"}},
+    {id:"video",title:"Kamera aus im Videocall",who:"Im Videocall",wolf:"Bei euch ist ja nie jemand wirklich dabei. Ich rede hier gegen eine Wand!",
+     ex:{b:"In der Videokonferenz hatten sieben von zehn Personen die Kamera aus, und auf meine Frage kam keine Reaktion.",g:"verunsichert und ein wenig einsam",n:"Kontakt und Rückmeldung im Team",r:"Wärt ihr bereit, bei Fragen kurz ein Zeichen zu geben, zum Beispiel per Chat oder Mikrofon?"}},
+    {id:"release",title:"Veröffentlichung ohne Information",who:"Im Support",wolf:"Ständig veröffentlicht ihr einfach Neuerungen, ohne uns was zu sagen. Euch ist der Support völlig egal!",
+     ex:{b:"Bei den letzten drei Software-Neuerscheinungen habe ich von der Veröffentlichung erst durch Kundenanfragen erfahren.",g:"verärgert und frustriert",n:"Verlässlichkeit und Information, um Kunden gut zu beraten",r:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren, damit wir den Support vorbereiten können?"}},
+    {id:"ueberstunden",title:"Überstunden ohne Rücksprache",who:"Im Team",wolf:"Ihr entscheidet einfach über meine Überstunden, als wäre ich gar nicht da!",
+     ex:{b:"Meine Überstunden aus den letzten Wochen wurden ausbezahlt, ohne dass wir vorher darüber gesprochen haben.",g:"verärgert und erschöpft",n:"Wahlfreiheit, Austausch und Erholung",r:"Wärst du bereit, künftig vorher mit mir zu besprechen, ob ich meine Überstunden ausbezahlt bekomme oder als freie Tage nehme?"}},
+    {id:"falsch",title:"Falsch verstanden",who:"Im Team",wolf:"Das hast du falsch verstanden! Hör doch mal richtig zu!",
+     ex:{b:"Du hast gerade gesagt, ich wolle das Projekt verschieben. Ich meinte den Starttermin im Mai.",g:"besorgt und verunsichert",n:"Klarheit und Verständigung",r:"Wärst du bereit, in deinen eigenen Worten zu wiederholen, was bei dir angekommen ist?"}}
+  ];
+  var POOL=[
+    {t:"Das hast du falsch verstanden.",a:"bew",e:"„Falsch“ ist ein Urteil über das Verstehen des anderen. Beobachtung wäre: „Du hast gesagt, ich wolle das Projekt verschieben. Ich meinte den Starttermin im Mai.“"},
+    {t:"Du bist ständig zu spät.",a:"bew",e:"„Ständig“ verallgemeinert. Beobachtung wäre: „Du bist diese Woche dreimal nach 9:15 Uhr ins Meeting gekommen.“"},
+    {t:"Das Projekt wurde am 12. um zwei Tage überschritten.",a:"beo",e:"Datum und Zeitraum lassen sich überprüfen. Das ist eine Beobachtung."},
+    {t:"Du bist unzuverlässig.",a:"bew",e:"Ein Urteil über die Person. Beobachtung wäre: „Die Zusage für Dienstag hast du nicht eingehalten.“"},
+    {t:"In der Besprechung hast du dreimal auf dein Handy geschaut.",a:"beo",e:"Eine Kamera hätte das aufgenommen. Du erzählst nur, was zu sehen war, ohne zu deuten, warum."},
+    {t:"Dein Bericht ist schlampig.",a:"bew",e:"„Schlampig“ ist ein Urteil. Beobachtung wäre: „Im Bericht fehlen auf Seite 3 und 5 die Quellenangaben.“"},
+    {t:"In deinem Bericht fehlen auf Seite 3 und 5 die Quellenangaben.",a:"beo",e:"Konkret, prüfbar und ohne Wertung."},
+    {t:"Der Chef ignoriert mich.",a:"bew",e:"„Ignorieren“ unterstellt eine Absicht. Beobachtung wäre: „Auf meine letzten zwei Fragen in der Besprechung hat er nicht geantwortet.“"},
+    {t:"In deiner letzten Mail stand keine Frist.",a:"beo",e:"Der Inhalt der Mail lässt sich nachlesen. Das ist eine Beobachtung."},
+    {t:"Du hörst mir nie zu.",a:"bew",e:"„Nie“ verallgemeinert und unterstellt dem Gegenüber eine Haltung. Beobachtung wäre: „Als ich vorhin meine Idee erklärt habe, hast du auf den Bildschirm geschaut.“"},
+    {t:"Das Team ist total chaotisch.",a:"bew",e:"„Chaotisch“ ist ein Urteil. Beobachtung wäre: „Diese Woche wurden dreimal Termine kurzfristig verschoben.“"},
+    {t:"Du übertreibst mal wieder.",a:"bew",e:"„Übertreiben“ bewertet, was die andere Person sagt, und „mal wieder“ verallgemeinert. Beobachtung wäre: „Du hast gesagt, das Projekt sei komplett gescheitert, obwohl zwei von fünf Zielen erreicht sind.“"},
+    {t:"Das Meeting war reine Zeitverschwendung.",a:"bew",e:"Ein Urteil. Beobachtung wäre: „Das Meeting hat 90 Minuten gedauert, und wir haben keine Entscheidung getroffen.“"},
+    {t:"Du machst das absichtlich.",a:"bew",e:"Eine Absicht lässt sich von außen nicht beobachten. Beobachtung wäre: „Die Datei kam zum zweiten Mal ohne Anhang bei mir an.“"},
+    {t:"Deine Präsentation war langweilig.",a:"bew",e:"„Langweilig“ ist ein Urteil. Beobachtung wäre: „Auf den Folien standen pro Seite etwa 200 Wörter.“"},
+    {t:"Das Meeting hat 90 Minuten gedauert, und wir haben keine Entscheidung getroffen.",a:"beo",e:"Dauer und Ergebnis lassen sich prüfen. Wie du das findest, steht nicht im Satz."},
+    {t:"Seit Montag liegt die Aufgabe unbearbeitet im Ticketsystem.",a:"beo",e:"Der Zustand ist prüfbar. Der Satz deutet nicht, warum das so ist."},
+    {t:"In der Mail von gestern fehlte der Anhang.",a:"beo",e:"Das lässt sich nachsehen und enthält kein Urteil."},
+    {t:"Du hast in dieser Woche zweimal einen Termin kurzfristig abgesagt.",a:"beo",e:"Zeitraum und Anzahl sind konkret. Der Satz wertet nicht."},
+    {t:"Auf meine Frage vorhin hast du nicht geantwortet.",a:"beo",e:"Das ist beschreibbar. Eine Deutung wie „du ignorierst mich“ steckt nicht darin."},
+    {t:"Die Folien enthielten pro Seite etwa 200 Wörter.",a:"beo",e:"Zählbar und ohne Wertung."},
+    {t:"Im Homeoffice arbeitest du ja kaum.",a:"bew",e:"„Kaum“ ist eine Vermutung ohne Beleg. Beobachtung wäre: „Im gemeinsamen Dokument gab es von dir seit Montag keine Änderung.“"},
+    {t:"Du warst gestern zwischen 10 und 14 Uhr im Teamchat nicht erreichbar.",a:"beo",e:"Zeitraum und Status lassen sich prüfen. Warum das so war, steht nicht im Satz."},
+    {t:"In der Videokonferenz hatten sieben von zehn Personen die Kamera aus.",a:"beo",e:"Zählbar und ohne Deutung. Ob die Kamera aus Desinteresse aus war, bleibt offen."},
+    {t:"Du führst das Team schlecht.",a:"bew",e:"Ein Urteil. Beobachtung wäre: „In den letzten vier Wochen gab es kein Teamgespräch.“"},
+    {t:"Meine Anfrage zu den Urlaubstagen liegt seit zwei Wochen bei dir.",a:"beo",e:"Zeitraum und Zustand sind prüfbar. Der Satz sagt nichts darüber, wie du das findest."},
+    {t:"Du triffst Entscheidungen ohne Rücksicht auf uns.",a:"bew",e:"„Ohne Rücksicht“ unterstellt eine Haltung. Beobachtung wäre: „Die neue Schichtplanung wurde beschlossen, bevor das Team sie besprechen konnte.“"},
+    {t:"Der Kunde ist unmöglich.",a:"bew",e:"Ein Urteil über die Person. Beobachtung wäre: „Der Kunde hat die Anforderungen in dieser Woche zweimal geändert.“"},
+    {t:"Der Kunde hat die Anforderungen in dieser Woche zweimal geändert.",a:"beo",e:"Anzahl und Zeitraum lassen sich prüfen."},
+    {t:"Du hast dich dem Kunden gegenüber unprofessionell verhalten.",a:"bew",e:"„Unprofessionell“ ist ein Urteil. Beobachtung wäre: „Du hast den Kunden im Gespräch zweimal unterbrochen.“"}
+  ];
+  var FOR_BIT=[
+    {t:"Du meldest dich ab sofort immer sofort, wenn etwas schiefläuft.",a:"for",e:"„Ab sofort“ und „immer“ lassen keinen Raum für ein Nein. Eine Bitte wäre: „Wärst du bereit, dich bei Problemen noch am selben Tag zu melden?“"},
+    {t:"Wenn du mich wirklich magst, kommst du morgen mit.",a:"for",e:"Hier steckt Schuld im Satz. Wer Nein sagt, bekommt ein schlechtes Gewissen. Das ist Druck, keine Bitte."},
+    {t:"Kannst du nicht einmal pünktlich sein?",a:"for",e:"Die Frageform täuscht. Es ist ein Vorwurf, auf den es keine gute Antwort gibt."},
+    {t:"Ich erwarte, dass die Unterlagen heute noch fertig sind.",a:"for",e:"„Ich erwarte“ lässt kein Nein zu. Eine Bitte würde fragen, ob es heute machbar ist."},
+    {t:"Schick mir die Datei, und zwar sofort!",a:"for",e:"Der Befehl und das Ausrufezeichen zeigen: Ein Nein ist nicht vorgesehen."},
+    {t:"Räum jetzt auf, sonst gibt es Ärger.",a:"for",e:"Die Drohung macht daraus eine Forderung. Eine Bitte bleibt auch bei einem Nein freundlich."},
+    {t:"Sei bitte nicht so empfindlich.",a:"for",e:"Das Wort „bitte“ macht noch keine Bitte daraus. Der andere soll sich ändern und bekommt dabei ein Urteil über sich."},
+    {t:"Du musst mir das jetzt einfach glauben.",a:"for",e:"„Du musst“ und „einfach“ schließen ein Nein aus."},
+    {t:"Komm schon, sag Ja, sonst bin ich enttäuscht.",a:"for",e:"Die Enttäuschung wird hier als Druckmittel eingesetzt. Bei einer Bitte darf der andere frei antworten."},
+    {t:"Wärst du bereit, mir bis Donnerstag eine kurze Rückmeldung zu geben?",a:"bit",e:"Konkret, machbar und als Frage gestellt. Ein Nein wäre möglich."},
+    {t:"Magst du mir in der nächsten Teamrunde zehn Minuten für mein Thema geben?",a:"bit",e:"Die Bitte nennt Ort und Zeit und lässt dem anderen die Wahl."},
+    {t:"Wärst du einverstanden, wenn wir das Meeting auf 15 Uhr verschieben?",a:"bit",e:"Die Frage ist offen. Der andere kann auch einen anderen Vorschlag machen."},
+    {t:"Hättest du morgen kurz Zeit, mir die Auswertung zu zeigen?",a:"bit",e:"Konkret und leicht zu beantworten, auch mit Nein."},
+    {t:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren?",a:"bit",e:"Die Frage nennt eine klare Handlung und einen klaren Zeitpunkt."},
+    {t:"Würdest du mir sagen, wie meine Worte bei dir angekommen sind?",a:"bit",e:"Auch eine Bitte um Rückmeldung ist eine Bitte, solange der andere frei antworten darf."},
+    {t:"Magst du mir erzählen, was dir daran am wichtigsten ist?",a:"bit",e:"Offen und einladend. Der andere entscheidet, wie viel er sagt."},
+    {t:"Können wir morgen früh fünf Minuten über die Aufgabenverteilung sprechen? Wenn es nicht passt, sag es gern.",a:"bit",e:"Der zweite Satz lädt ausdrücklich zu einem Nein ein."},
+    {t:"Wärst du bereit, die Kamera im Meeting anzuschalten, wenn das für dich in Ordnung ist?",a:"bit",e:"Die Bitte ist konkret und lässt die Entscheidung beim anderen."}
+  ];
+  var STR_NEED=[
+    {t:"Ich brauche ein eigenes Büro.",a:"str",e:"Ein Büro ist ein Weg. Dahinter könnte Ruhe oder Konzentration stehen."},
+    {t:"Ich brauche einen Tag Homeoffice pro Woche.",a:"str",e:"Das ist ein konkreter Weg. Das Bedürfnis dahinter könnte Autonomie oder Erholung sein."},
+    {t:"Ich brauche eine neue Software.",a:"str",e:"Eine Software ist ein Mittel. Dahinter stehen vielleicht Effizienz oder Verlässlichkeit."},
+    {t:"Ich möchte, dass du mich jeden Tag anrufst.",a:"str",e:"Der tägliche Anruf ist ein Weg. Dahinter könnte Nähe oder Verbundenheit stehen."},
+    {t:"Ich brauche ein Lob vom Chef.",a:"str",e:"Ein Lob ist ein Weg zu Anerkennung oder Wertschätzung."},
+    {t:"Wir sollten eine Wochenbesprechung einführen.",a:"str",e:"Das ist ein Vorschlag. Das Bedürfnis dahinter könnte Orientierung oder Austausch sein."},
+    {t:"Ich brauche mehr Gehalt.",a:"str",e:"Mehr Gehalt ist ein Mittel. Dahinter könnten Sicherheit oder Wertschätzung stehen."},
+    {t:"Ich möchte, dass du dich entschuldigst.",a:"str",e:"Eine Entschuldigung ist ein Weg. Dahinter könnten Verständnis oder Respekt stehen."},
+    {t:"Ich brauche eine Liste mit allen Aufgaben für nächste Woche.",a:"str",e:"Die Liste ist ein Weg. Dahinter steht vielleicht Klarheit oder Orientierung."},
+    {t:"Mir ist Ruhe wichtig.",a:"bed",e:"Ruhe ist ein Bedürfnis. Es nennt keine Person und keinen Weg."},
+    {t:"Mir ist Verlässlichkeit wichtig.",a:"bed",e:"Verlässlichkeit ist ein Bedürfnis und kann auf vielen Wegen erfüllt werden."},
+    {t:"Ich wünsche mir Wertschätzung für meine Arbeit.",a:"bed",e:"Wertschätzung ist ein Bedürfnis. Wie sie gezeigt wird, bleibt offen."},
+    {t:"Mir ist Klarheit wichtig.",a:"bed",e:"Klarheit ist ein Bedürfnis, ganz ohne bestimmten Weg."},
+    {t:"Ich brauche Erholung.",a:"bed",e:"Erholung ist ein Bedürfnis. Ob durch Urlaub, Pausen oder Schlaf, bleibt offen."},
+    {t:"Mir ist Zugehörigkeit wichtig.",a:"bed",e:"Zugehörigkeit ist ein Bedürfnis, das auf viele Arten erfüllt werden kann."},
+    {t:"Ich sehne mich nach Selbstbestimmung.",a:"bed",e:"Selbstbestimmung ist ein Bedürfnis und nennt keine Handlung."},
+    {t:"Ich möchte gesehen und gehört werden.",a:"bed",e:"Das ist ein Bedürfnis. Es sagt nicht, wer was tun soll."},
+    {t:"Mir ist Vertrauen wichtig.",a:"bed",e:"Vertrauen ist ein Bedürfnis, ohne Ort, Zeit oder Handlung."}
+  ];
+  var GEF_GED=[
+    {t:"Ich fühle mich ignoriert.",a:"ged",e:"„Ignoriert“ beschreibt, was der andere tut. Ein Gefühl dahinter könnte traurig oder einsam sein."},
+    {t:"Du hast mich übergangen.",a:"ged",e:"„Übergangen“ beschreibt, was der andere getan hat, und ist ein Vorwurf. Das Gefühl dahinter könnte verärgert oder bedrückt sein."},
+    {t:"Ich fühle mich übergangen.",a:"ged",e:"„Übergangen“ sagt etwas über das Verhalten anderer. Dahinter könnte verärgert oder bedrückt stehen."},
+    {t:"Ich habe das Gefühl, dass du mir nicht zuhörst.",a:"ged",e:"„Das Gefühl, dass“ leitet einen Gedanken ein. Ein Gefühl dahinter könnte frustriert oder einsam sein."},
+    {t:"Ich fühle mich von dir manipuliert.",a:"ged",e:"„Manipuliert“ ist ein Vorwurf an den anderen. Dahinter könnte verunsichert oder angespannt stehen."},
+    {t:"Ich fühle mich im Stich gelassen.",a:"ged",e:"„Im Stich gelassen“ beschreibt, was der andere getan hat. Dahinter könnte verunsichert oder einsam stehen."},
+    {t:"Ich fühle mich nicht ernst genommen.",a:"ged",e:"Das ist ein Urteil über das Verhalten anderer. Dahinter könnte bedrückt oder verletzt stehen."},
+    {t:"Ich fühle, dass du das absichtlich gemacht hast.",a:"ged",e:"Hier steckt eine Vermutung über die Absicht des anderen. Ein Gefühl wäre zum Beispiel „Ich bin verärgert“."},
+    {t:"Ich fühle mich unterschätzt.",a:"ged",e:"„Unterschätzt“ ist eine Bewertung durch andere. Dahinter könnte frustriert oder bedrückt stehen."},
+    {t:"Ich fühle mich wie der letzte Depp.",a:"ged",e:"Das ist ein Bild und eine Bewertung. Dahinter könnte beschämt oder verärgert stehen."},
+    {t:"Ich bin traurig.",a:"gef",e:"„Traurig“ beschreibt, wie es mir geht, ohne etwas über den anderen zu sagen."},
+    {t:"Ich bin erleichtert.",a:"gef",e:"„Erleichtert“ ist ein Gefühl und sagt nur etwas über mich."},
+    {t:"Ich bin frustriert.",a:"gef",e:"„Frustriert“ beschreibt meinen inneren Zustand, ohne jemanden zu beschuldigen."},
+    {t:"Ich bin gespannt.",a:"gef",e:"„Gespannt“ ist ein Gefühl. Es zeigt, wie es mir gerade geht."},
+    {t:"Ich fühle mich erschöpft.",a:"gef",e:"Hier steht „Ich fühle mich“, und es ist trotzdem ein Gefühl. „Erschöpft“ beschreibt mich und keine Handlung des anderen."},
+    {t:"Ich bin verunsichert.",a:"gef",e:"„Verunsichert“ beschreibt, wie es mir geht, ohne etwas über den anderen zu sagen."},
+    {t:"Ich bin dankbar.",a:"gef",e:"„Dankbar“ ist ein Gefühl, und zwar ein schönes."},
+    {t:"Ich fühle mich gestresst.",a:"gef",e:"„Gestresst“ beschreibt meinen Zustand. Auch hier gilt: „Ich fühle mich“ ist nicht das Problem, sondern was danach kommt."},
+    {t:"Ich bin ein wenig nervös.",a:"gef",e:"„Nervös“ beschreibt, wie es mir geht, und ist ein Gefühl."},
+    {t:"Ich bin verärgert.",a:"gef",e:"„Verärgert“ beschreibt, wie es mir geht, ohne dem anderen etwas vorzuwerfen."}
+  ];
+  var WOLF_GIR=[
+    {t:"Das hättest du doch wissen müssen.",a:"wolf",e:"„Hättest … müssen“ macht aus einer fehlenden Information einen Vorwurf. Die Giraffe würde sagen, was fehlte und was sie sich wünscht."},
+    {t:"Typisch, schon wieder kommst du zu spät.",a:"wolf",e:"„Typisch“ und „schon wieder“ sind Urteile über die Person, keine Beobachtung."},
+    {t:"Du musst endlich lernen, im Team zu arbeiten.",a:"wolf",e:"Das ist eine Forderung ohne Wahl und ein Urteil über den anderen. Ein Nein ist hier nicht vorgesehen."},
+    {t:"Wenn du das nicht änderst, gibt es Konsequenzen.",a:"wolf",e:"Das ist eine Drohung. Der andere soll aus Angst handeln, nicht freiwillig."},
+    {t:"Niemand außer mir denkt hier mit.",a:"wolf",e:"„Niemand“ verallgemeinert und beschuldigt alle anderen. Das Bedürfnis dahinter, etwa Unterstützung oder Verlässlichkeit, bleibt unsichtbar."},
+    {t:"Wie kann man nur so unorganisiert sein?",a:"wolf",e:"Die Frage ist ein Vorwurf. Sie will keine Antwort, sondern zeigt Ablehnung."},
+    {t:"Die Unterlagen waren gestern nicht da. Ich mache mir Sorgen, weil mir Verlässlichkeit wichtig ist.",a:"gir",e:"Beobachtung, Gefühl und Bedürfnis in einem Satz, ohne dem anderen etwas vorzuwerfen."},
+    {t:"Wenn ich mehrere Aufgaben gleichzeitig bekomme, fühle ich mich überfordert. Ich brauche Klarheit über die Reihenfolge.",a:"gir",e:"Hier spricht jemand über sich: Auslöser, Gefühl und Bedürfnis. Das ist Giraffensprache."},
+    {t:"Ich bin genervt, weil ich Ruhe zum Arbeiten brauche. Wärst du bereit, Telefonate im Nebenraum zu führen?",a:"gir",e:"Gefühl, Bedürfnis und eine konkrete Bitte, bei der der andere Nein sagen darf."},
+    {t:"Mir fehlt die Information, was sich ändert. Magst du mir sagen, was geplant ist?",a:"gir",e:"Der Satz beschreibt, was fehlt, und stellt eine echte Frage. Es steckt kein Vorwurf darin."},
+    {t:"Du hast heute zweimal meinen Vorschlag unterbrochen. Ich möchte ihn gern zu Ende bringen.",a:"gir",e:"Die Beobachtung lässt sich überprüfen („zweimal“), und der Wunsch wird als eigener Wunsch formuliert."},
+    {t:"Ich bin enttäuscht, weil mir Austausch wichtig ist. Hast du Zeit für ein kurzes Gespräch?",a:"gir",e:"Gefühl, Bedürfnis und eine Bitte, die der andere erfüllen kann oder auch nicht."}
+  ];
+  var FRAGE_VOR=[
+    {t:"Warum machst du das immer so kompliziert?",a:"vor",e:"„Immer“ und „kompliziert“ machen aus der Frage einen Vorwurf. Eine echte Frage wäre: „Was brauchst du bei dieser Lösung?“"},
+    {t:"Muss das wirklich jedes Mal sein?",a:"vor",e:"Die Frage will keine Antwort. Sie sagt: „Ich bin genervt, und du bist schuld.“"},
+    {t:"Hast du eigentlich zugehört?",a:"vor",e:"Hinter der Frage steckt die Behauptung „Du hast nicht zugehört“. Eine Frage würde nachfragen, was angekommen ist."},
+    {t:"Wie kann man das nur vergessen?",a:"vor",e:"Das ist ein Vorwurf in Frageform. Auf „Wie kann man …“ gibt es keine gute Antwort."},
+    {t:"Fällt dir sonst nichts ein?",a:"vor",e:"Die Frage bewertet den Vorschlag des anderen und macht ihn klein."},
+    {t:"Warum bist du schon wieder zu spät?",a:"vor",e:"„Schon wieder“ macht aus der Frage einen Vorwurf. Der andere soll sich rechtfertigen."},
+    {t:"Wie ist das Meeting für dich gelaufen?",a:"fra",e:"Eine offene Frage aus echtem Interesse. Der andere kann antworten, wie er möchte."},
+    {t:"Hast du Zeit, die Unterlagen bis Freitag zu prüfen?",a:"fra",e:"Eine Bitte als Frage. Ja und Nein sind beide möglich."},
+    {t:"Bist du verärgert, weil dir Absprachen wichtig sind?",a:"fra",e:"Eine Vermutung als Frage. Der andere entscheidet, ob sie stimmt."},
+    {t:"Was brauchst du, damit du dich gut vorbereitet fühlst?",a:"fra",e:"Die Frage fragt nach dem Bedürfnis des anderen, ohne zu bewerten."},
+    {t:"Wie geht es dir mit dem neuen Zeitplan?",a:"fra",e:"Eine offene Frage nach dem Befinden, ohne Vorwurf."},
+    {t:"Wärst du bereit, mich vorher zu informieren?",a:"fra",e:"Eine Bitte als Frage. Der andere darf auch Nein sagen."}
+  ];
+  var QSETS={
+    beo:{label:"Beobachtung oder Bewertung",k:["beo","bew"],l:["Beobachtung","Bewertung"],pool:POOL,seen:{},
+      note:"Eine Beobachtung kannst du sehen oder hören, ein Urteil steckt nicht drin."},
+    geg:{label:"Gefühl oder Gedanke",k:["gef","ged"],l:["Gefühl","Gedanke"],pool:GEF_GED,seen:{},
+      note:"Ein Gefühl beschreibt, wie es dir geht, zum Beispiel traurig, froh oder nervös. Ein Gedanke steckt dahinter, wenn „Ich fühle mich …“ etwas über das Verhalten anderer sagt, etwa „ignoriert“ oder „übergangen“."},
+    str:{label:"Strategie oder Bedürfnis",k:["str","bed"],l:["Strategie","Bedürfnis"],pool:STR_NEED,seen:{},
+      note:"Ein Bedürfnis ist das, was dir wichtig ist, ohne Person, Ort oder Handlung. Eine Strategie ist ein konkreter Weg, es zu erfüllen."},
+    bit:{label:"Forderung oder Bitte",k:["for","bit"],l:["Forderung","Bitte"],pool:FOR_BIT,seen:{},
+      note:"Bei einer Bitte darf der andere Nein sagen. Eine Forderung lässt das nicht zu, auch wenn sie freundlich klingt."},
+    wg:{label:"Wolf oder Giraffe",k:["wolf","gir"],l:["Wolf","Giraffe"],pool:WOLF_GIR,seen:{},
+      note:"Der Wolf urteilt, droht und fordert. Die Giraffe sagt, was sie sieht, wie es ihr geht, was sie braucht und worum sie bittet."},
+    fv:{label:"Frage oder Vorwurf",k:["fra","vor"],l:["Frage","Vorwurf"],pool:FRAGE_VOR,seen:{},
+      note:"Eine echte Frage will eine Antwort und lässt jede zu. Ein Vorwurf in Frageform will, dass sich der andere rechtfertigt."}
+  };
+  var qcat=null;
+  var ROUND=7, QUIZ=[];
+  var FEEL_OK=["erleichtert","zuversichtlich","begeistert","dankbar","gelassen","motiviert","neugierig","froh","inspiriert","erfreut","glücklich","beschwingt","erfüllt","zufrieden","entspannt","gespannt","berührt"];
+  var FEEL_NO=["frustriert","besorgt","gestresst","bedrückt","betrübt","wehmütig","verunsichert","unsicher","überfordert","verärgert","ungeduldig","erschöpft","entmutigt","traurig","beschämt","angespannt","verwirrt","ratlos","nervös","unruhig","genervt","verletzt","einsam"];
+  var NEEDS=[
+    ["Autonomie",["Selbstbestimmung","Wahlfreiheit","Freiheit","Unabhängigkeit","Raum","Spontaneität"]],
+    ["Verbindung",["Nähe","Zugehörigkeit","Gemeinschaft","Unterstützung","Zuneigung","Liebe","Wärme","Vertrauen","Kontakt","Austausch","Intimität"]],
+    ["Anerkennung",["Akzeptanz","Wertschätzung","Respekt","Fairness","Verständnis","Empathie","Gesehen- und Gehörtwerden","Rücksichtnahme"]],
+    ["Körperliches Wohlbefinden",["Luft","Wasser","Nahrung","Ruhe","Schlaf","Erholung","Bewegung","Berührung","Schutz","Unterkunft","Gesundheit"]],
+    ["Sicherheit und Frieden",["Sicherheit","Frieden","Geborgenheit","Stabilität","Verlässlichkeit","Ordnung","Harmonie","Ausgeglichenheit","Entspannung"]],
+    ["Spiel und Freude",["Spaß","Lachen","Humor","Leichtigkeit","Feiern","Trauern"]],
+    ["Sinn und Entfaltung",["Beitrag leisten","Wirksamkeit","Effizienz","Kompetenz","Entfaltung","Wachstum","Lernen","Kreativität","Selbstausdruck","Herausforderung","Klarheit","Orientierung","Sinn","Inspiration","Hoffnung"]],
+    ["Authentizität",["Authentizität","Ehrlichkeit","Offenheit","Echtheit","Integrität","Selbstwert","Würde"]]
+  ];
+  var NEEDHINT={};
+  var CATIC=[
+    ['<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>','#1478A6','#DCEFF7','#5BB8E0','#123344'],
+    ['<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','#C0476B','#F9DEE6','#F08AA8','#3A1F2B'],
+    ['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','#A8710F','#FDF1CC','#F4B942','#3A3216'],
+    ['<circle cx="12" cy="4.6" r="2"/><path d="M8.6 13c.3-3 1.5-4.6 3.4-4.6s3.1 1.600 3.4 4.600M8.800 11.500L6 16M15.200 11.500L18 16M3.500 19.500c3-1.800 5.500-2.700 8.500-2.700s5.500.9 8.500 2.700M5 20.500c4.500 1.200 9.500 1.200 14 0"/>','#1F7A6B','#D8F0EA','#6CCDB9','#12332D'],
+    ['<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12l-6.4 6.4M12 12l6.4 6.4"/>','#5A55B8','#E4E3F7','#A29CF0','#25224A'],
+    ['<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9.5v.5M15 9.5v.5"/>','#C25F14','#FCE3CF','#F2A66A','#3A2615'],
+    ['<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>','#3F8A3F','#DDF0D6','#8BD28B','#1B3318'],
+    ['<path d="M6 4h12l4 5-10 11L2 9z"/><path d="M2 9h20"/>','#8A4FB0','#EEE0F6','#C79BE8','#2D1D3A']
+  ];
+  var FEELIC={
+    ok:['<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>','#A8710F','#FDF1CC','#F4B942','#3A3216'],
+    no:['<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5a4.8 4.8 0 0 1 0 9.5z"/>','#4F6877','#E3EBF0','#9DB2BF','#223545']
+  };
+  function icSpan(c){return '<span class="ic" style="--c:'+c[1]+';--bgc:'+c[2]+';--cd:'+c[3]+';--bgd:'+c[4]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+c[0]+'</svg></span>'}
+
+  var $=function(id){return document.getElementById(id)};
+
+  /* ---------- Tabs ---------- */
+  var TABS=["start","wissen","ueben","schritte","quiz","umwandler","listen","raten","wolf","stolper","gefuehl","gefliste","bedliste","zuhoeren","bitten","smiley","mix"];
+  var PARENT={gefliste:"listen",bedliste:"listen"};
+  var SECTION={wissen:"wissen",schritte:"wissen",listen:"wissen",gefliste:"wissen",bedliste:"wissen",wolf:"wissen",stolper:"wissen",ueben:"ueben",quiz:"ueben",gefuehl:"ueben",raten:"ueben",umwandler:"ueben",zuhoeren:"wissen",bitten:"ueben",smiley:"ueben",mix:"ueben"};
+  function focusOn(){document.body.classList.add("focus")}
+  function focusOff(){document.body.classList.remove("focus")}
+  function show(id){
+    focusOff();
+    if(TABS.indexOf(id)<0)id=TABS[0];
+    var cur=PARENT[id]||id;
+    TABS.forEach(function(t){
+      $("p-"+t).hidden=(t!==id);
+      var tb=$("t-"+t);
+      if(!tb)return;
+      if(t===cur){tb.setAttribute("aria-current","page");$("menulabel").textContent=tb.textContent;}
+      else tb.removeAttribute("aria-current");
+    });
+    $("lede").hidden=(id!=="start");
+    closeMenu();
+    window.scrollTo(0,0);
+  }
+  function closeMenu(){ $("menulist").hidden=true; $("menubtn").setAttribute("aria-expanded","false"); }
+  $("menubtn").addEventListener("click",function(e){
+    e.stopPropagation();
+    var open=$("menulist").hidden;
+    $("menulist").hidden=!open;
+    $("menubtn").setAttribute("aria-expanded",String(open));
+  });
+  document.addEventListener("click",function(e){ if(!$("menulist").hidden&&!$("menulist").contains(e.target))closeMenu(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!$("menulist").hidden){closeMenu();$("menubtn").focus();} });
+  function go(id){ show(id); try{ if(location.hash!=="#"+id) location.hash=id; }catch(e){} }
+  TABS.forEach(function(t){ var tb=$("t-"+t); if(tb)tb.addEventListener("click",function(){go(t)}); });
+  $("focusexit").addEventListener("click",function(){go("ueben")});
+  document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){go(b.getAttribute("data-go"))}); });
+  window.addEventListener("hashchange",function(){ show(location.hash.slice(1)); });
+
+  /* ---------- Quiz ---------- */
+  var qi=0, answered=false, petals=[];
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function drawRound(){
+    correctCount=0;
+    var S=QSETS[qcat], P=S.pool, seen=S.seen, by={};
+    by[S.k[0]]=[]; by[S.k[1]]=[];
+    P.forEach(function(q,i){q.id=i;by[q.a].push(q)});
+    function pick(list,k){
+      return shuffle(list).sort(function(x,y){return (seen[x.id]||0)-(seen[y.id]||0)}).slice(0,k);
+    }
+    var n=Math.min(ROUND,P.length), half=Math.floor(n/2);
+    var chosen=pick(by[S.k[0]],half).concat(pick(by[S.k[1]],half));
+    var rest=P.filter(function(q){return chosen.indexOf(q)<0});
+    chosen=chosen.concat(pick(rest,n-chosen.length));
+    chosen.forEach(function(q){seen[q.id]=(seen[q.id]||0)+1});
+    QUIZ=shuffle(chosen);
+    $("qnote").innerHTML=S.note+" Sortiere die Aussagen. Mit jeder Frage färbt sich ein Blütenblatt. Jede Runde zieht sieben von "+P.length+" Aussagen.";
+  }
+  var QSHORT={beo:["Beobachtung","oder Bewertung"],geg:["Gefühl","oder Gedanke"],str:["Bedürfnis","oder Strategie"],bit:["Bitte","oder Forderung"],wg:["Wolf","oder Giraffe"],fv:["Frage","oder Vorwurf"]};
+  function showPicker(keepBox){
+    $("qpick").hidden=false; $("qhead").hidden=true; $("qnote").hidden=true;
+    if(!keepBox)$("quizbox").hidden=true;
+  }
+  function showQuiz(){
+    $("qpick").hidden=true; $("qhead").hidden=false; $("qnote").hidden=false; $("quizbox").hidden=false;
+    $("qhname").textContent=QSETS[qcat].label;
+  }
+  (function(){
+    var box=$("qcats");
+    Object.keys(QSETS).forEach(function(k){
+      var b=document.createElement("button"); b.type="button"; b.className="btn"; b.setAttribute("data-c",k);
+      b.innerHTML="<b>"+QSHORT[k][0]+"</b><small>"+QSHORT[k][1]+"</small>";
+      b.addEventListener("click",function(){
+        qcat=k; qi=0; petals=[]; drawRound(); renderQuiz(); showQuiz();
+      });
+      box.appendChild(b);
+    });
+    $("qchange").addEventListener("click",function(){showPicker(false)});
+  })();
+  $("quizbox").hidden=true; $("qnote").hidden=true;
+  var correctCount=0;
+  function giraffeWalk(all){
+    try{
+      if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      var old=document.querySelector(".giraffe-run"); if(old)old.remove();
+      var leg=function(x,c){return '<rect class="gl '+c+'" x="'+x+'" y="98" width="7" height="40" rx="3" fill="#E8A92F"/>'};
+      var sp=function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#9A6A24"/>'};
+      var star=all?'<g fill="#F4B942"><path class="gsp" style="transform-box:fill-box;transform-origin:center" d="M100 -6l2.2 5.8 5.8 2.2-5.8 2.2L100 10l-2.2-5.8-5.8-2.2 5.8-2.2z"/><path class="gsp" style="transform-box:fill-box;transform-origin:center;animation-delay:.4s" d="M122 8l1.6 4.2 4.2 1.6-4.2 1.6L122 19.6l-1.6-4.2-4.2-1.6 4.2-1.6z"/></g>':'';
+      var svg='<svg viewBox="-10 -12 150 152" aria-hidden="true">'+
+        leg(20,"a")+leg(31,"b")+leg(58,"b")+leg(69,"a")+
+        '<path d="M14 84 Q2 88 4 106" fill="none" stroke="#9A6A24" stroke-width="3" stroke-linecap="round"/>'+
+        '<ellipse cx="50" cy="86" rx="38" ry="19" fill="#F4B942"/>'+
+        '<path d="M72 78 L90 24 L104 28 L90 92 Z" fill="#F4B942"/>'+
+        '<ellipse cx="102" cy="22" rx="17" ry="10" transform="rotate(-12 102 22)" fill="#F4B942"/>'+
+        '<ellipse cx="116" cy="26" rx="6" ry="5" fill="#E8A92F"/>'+
+        '<path d="M96 14 l-2 -9 M104 12 l1 -9" stroke="#9A6A24" stroke-width="2.5" stroke-linecap="round"/>'+
+        '<circle cx="94" cy="3" r="2.8" fill="#9A6A24"/><circle cx="105" cy="3" r="2.8" fill="#9A6A24"/>'+
+        '<ellipse cx="91" cy="19" rx="4" ry="2.6" transform="rotate(30 91 19)" fill="#E8A92F"/>'+
+        '<circle cx="104" cy="20" r="2.2" fill="#2B2B2B"/>'+
+        (all?'<path d="M100 28 q5 4 10 0" fill="none" stroke="#2B2B2B" stroke-width="1.6" stroke-linecap="round"/>':'')+
+        sp(34,82,6)+sp(52,92,5)+sp(60,78,5)+sp(44,76,3.5)+sp(84,56,4)+sp(88,40,3.2)+sp(80,70,3.6)+
+        star+'</svg>';
+      var d=document.createElement("div");
+      d.className="giraffe-run"+(all?" big":"");
+      d.innerHTML=svg;
+      d.addEventListener("animationend",function(e){if(e.target===d)d.remove()});
+      document.body.appendChild(d);
+    }catch(e){}
+  }
+  function randColor(){return "hsl("+Math.floor(Math.random()*360)+","+(65+Math.floor(Math.random()*20))+"%,"+(55+Math.floor(Math.random()*10))+"%)"}
+  function flowerSVG(size){
+    var n=QUIZ.length, s='<svg class="flower" viewBox="-100 -100 200 200" width="'+size+'" height="'+size+'" role="img" aria-label="Blume mit '+n+' Blütenblättern">';
+    for(var i=0;i<n;i++){
+      s+='<g transform="rotate('+(i*360/n)+')"><ellipse class="petal" data-i="'+i+'" cx="0" cy="-52" rx="22" ry="40" style="fill:'+(petals[i]||"#ffffff")+'"/></g>';
+    }
+    return s+'<circle class="fcenter" r="20"/></svg>';
+  }
+  function flowerFrom(cols,size){
+    var n=cols.length, t='<svg class="flower" viewBox="-100 -100 200 200" width="'+size+'" height="'+size+'" aria-hidden="true">';
+    for(var i=0;i<n;i++)t+='<g transform="rotate('+(i*360/n)+')"><ellipse class="petal" cx="0" cy="-52" rx="22" ry="40" style="fill:'+cols[i]+'"/></g>';
+    return t+'<circle class="fcenter" r="20"/></svg>';
+  }
+  var gardenList=[], gardenOpen=false, gardenNew=-1;
+  function gHsl(c){return typeof c==="string"&&/^hsl\(\d+,\d+%,\d+%\)$/.test(c)}
+  function gPlace(existing){
+    var best=null,bd=-1;
+    for(var t=0;t<40;t++){
+      var x=7+Math.random()*86, y=14+Math.random()*72, d=1e9;
+      existing.forEach(function(f){var dx=(f.x-x)*3.4, dy=(f.y-y)*3;d=Math.min(d,Math.sqrt(dx*dx+dy*dy))});
+      if(d>bd){bd=d;best={x:x,y:y}}
+    }
+    return {x:best.x,y:best.y,s:0.85+Math.random()*0.55,r:Math.round(-20+Math.random()*40)};
+  }
+  function gardenLoad(){
+    var raw=[]; try{raw=JSON.parse(localStorage.getItem("gfk-garten")||"[]");if(!Array.isArray(raw))raw=[]}catch(e){raw=[]}
+    var out=[], fixed=false;
+    raw.forEach(function(f){
+      var cols=Array.isArray(f)?f:(f&&Array.isArray(f.c)?f.c:null);
+      if(!cols||!cols.length||!cols.every(gHsl))return;
+      var ok=f&&!Array.isArray(f)&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.s)&&isFinite(f.r);
+      if(ok)out.push({c:cols,x:+f.x,y:+f.y,s:+f.s,r:+f.r});
+      else{fixed=true;var pl=gPlace(out);out.push({c:cols,x:pl.x,y:pl.y,s:pl.s,r:pl.r})}
+    });
+    out=out.slice(-200);
+    if(fixed)try{localStorage.setItem("gfk-garten",JSON.stringify(out))}catch(e){}
+    return out;
+  }
+  function gardenSave(){try{localStorage.setItem("gfk-garten",JSON.stringify(gardenList.slice(-200)))}catch(e){}}
+  function gardenAdd(cols){
+    var c=(cols||[]).filter(Boolean); if(!c.length)return;
+    var shown=gardenList.slice(-59), pl=gPlace(shown);
+    gardenList.push({c:c,x:pl.x,y:pl.y,s:pl.s,r:pl.r}); gardenNew=gardenList.length-1;
+    gardenSave(); gardenRender();
+  }
+  var gmodal=document.createElement("div");
+  gmodal.className="gmodal"; gmodal.hidden=true; gmodal.setAttribute("role","dialog"); gmodal.setAttribute("aria-modal","true"); gmodal.setAttribute("aria-label","Dein Garten");
+  document.body.appendChild(gmodal);
+  var gOpener=null;
+  function gardenClose(){
+    if(gmodal.hidden)return;
+    gardenOpen=false; gmodal.hidden=true; gmodal.innerHTML="";
+    document.body.style.overflow="";
+    if(gOpener&&document.body.contains(gOpener))try{gOpener.focus({preventScroll:true})}catch(e){}
+    gOpener=null; gardenRender();
+  }
+  gmodal.addEventListener("click",function(e){if(e.target===gmodal)gardenClose()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!gmodal.hidden)gardenClose()});
+  var GICON=["hsl(8,75%,72%)","hsl(38,85%,68%)","hsl(90,50%,68%)","hsl(170,50%,66%)","hsl(205,70%,72%)","hsl(265,60%,76%)","hsl(325,70%,76%)"];
+  function gardenRender(){
+    var list=gardenList, n=list.length;
+    document.querySelectorAll(".garden").forEach(function(el){
+      if(!n){el.hidden=true;el.innerHTML="";return}
+      el.hidden=false;
+      var recent=list.slice(-3).reverse(), spots=recent.length===1?[[50,52,50]]:recent.length===2?[[36,52,48],[68,60,38]]:[[50,48,50],[24,62,38],[77,62,38]];
+      el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><span class="gwin" aria-hidden="true">'+recent.map(function(f,k){
+        var sp=spots[k];return '<span class="gf" style="left:'+sp[0]+'%;top:'+sp[1]+'%;width:'+sp[2]+'px;height:'+sp[2]+'px;transform:translate(-50%,-50%) rotate('+f.r+'deg)">'+flowerFrom(f.c,sp[2])+'</span>';
+      }).join("")+'</span><span>Genieße deinen Garten</span></button>';
+      el.querySelector(".gtoggle").addEventListener("click",function(e){gOpener=e.currentTarget;gardenOpen=true;gardenShow()});
+    });
+    if(!n&&!gmodal.hidden)gardenClose();
+  }
+  function gardenShow(){
+    var list=gardenList, n=list.length, label=(n===1?"1 Blume":n+" Blumen"), base=Math.max(0,n-60);
+    gmodal.innerHTML='<div class="gsheet"><h3>Dein Garten</h3>'+
+      '<div class="gfield" role="img" aria-label="Garten mit '+label+'">'+list.slice(-60).map(function(f,k){
+        var sz=Math.round(46*f.s);
+        return '<span class="gf'+(base+k===gardenNew?' n':'')+'" style="left:'+f.x.toFixed(1)+'%;top:'+f.y.toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;transform:translate(-50%,-50%) rotate('+f.r+'deg)">'+flowerFrom(f.c,sz)+'</span>';
+      }).join("")+'</div>'+
+      '<p class="note">Jede fertige Runde pflanzt eine Blume. Der Garten bleibt in diesem Browser gespeichert.'+(n>60?' Gezeigt werden die neuesten 60.':'')+'</p>'+
+      '<div class="grow"><button type="button" class="btn primary gclose">Pflanze weiter</button><button type="button" class="btn gclear">Garten leeren</button></div></div>';
+    gardenNew=-1;
+    gmodal.hidden=false; document.body.style.overflow="hidden";
+    var close=gmodal.querySelector(".gclose"); close.addEventListener("click",gardenClose); close.focus({preventScroll:true});
+    gmodal.querySelector(".gclear").addEventListener("click",function(){
+      var row=gmodal.querySelector(".grow");
+      row.innerHTML='<span class="note">Alle Blumen entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+      row.querySelector('[data-y="1"]').addEventListener("click",function(){gardenList=[];gardenNew=-1;gardenSave();gardenClose();gardenRender()});
+      row.querySelector('[data-y="0"]').addEventListener("click",gardenShow);
+    });
+  }
+  function renderQuiz(){
+    var box=$("quizbox");
+    if(qi>=QUIZ.length)focusOff(); else if(qi>0)focusOn(); else focusOff();
+    if(qi>=QUIZ.length){
+      box.innerHTML='<div style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center"><div class="flowerwrap">'+flowerSVG(150)+'</div><p style="max-width:48ch">Geschafft! Deine Blume ist vollständig. Mit jeder Frage hat sich ein Blütenblatt gefärbt, auch wenn du etwas anders gesehen hast. Welche Aussage hat dich überrascht? Möchtest du weiter forschen?</p><div class="row" style="justify-content:center"><button class="btn primary" id="qrestart">Weiter forschen</button></div></div>';
+      $("qrestart").addEventListener("click",function(){qi=0;petals=[];drawRound();renderQuiz();showQuiz()});
+      gardenAdd(petals.slice());
+      showPicker(true);
+      giraffeWalk(correctCount===QUIZ.length);
+      return;
+    }
+    var q=QUIZ[qi]; answered=false;
+    box.innerHTML='<div style="display:flex;flex-direction:column;gap:14px">'+
+      '<div class="flowerwrap">'+flowerSVG(100)+'</div>'+
+      '<div class="qmeta"><span>Frage '+(qi+1)+' von '+QUIZ.length+'</span></div>'+
+      '<div class="statement">„'+q.t+'“</div>'+
+      '<div class="choices"><button class="btn" data-a="'+QSETS[qcat].k[0]+'">'+QSETS[qcat].l[0]+'</button><button class="btn" data-a="'+QSETS[qcat].k[1]+'">'+QSETS[qcat].l[1]+'</button></div>'+
+      '<div id="qfb"></div></div>';
+    box.querySelectorAll(".choices .btn").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(answered)return; answered=true;
+        var pick=b.getAttribute("data-a"), ok=pick===q.a;
+        if(ok)correctCount++;
+        petals[qi]=randColor();
+        var pe=box.querySelector('.petal[data-i="'+qi+'"]');
+        if(pe)pe.style.fill=petals[qi];
+        box.querySelectorAll(".choices .btn").forEach(function(x){
+          x.disabled=true;
+          if(x.getAttribute("data-a")===q.a)x.classList.add("right");
+        });
+        if(!ok)b.classList.add("wrong");
+        var last=qi===QUIZ.length-1;
+        $("qfb").innerHTML='<div class="feedback '+(ok?"ok":"bad")+'"><strong>'+(ok?"Genau.":"Hier lohnt ein zweiter Blick.")+'</strong>'+q.e+'</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qnext">'+(last?"Meine Blume ansehen":"Weiter")+'</button></div>';
+        $("qnext").addEventListener("click",function(){qi++;renderQuiz();window.scrollTo(0,0)});
+        $("qnext").focus();
+      });
+    });
+  }
+  /* ---------- Satz-Umwandler ---------- */
+  var cur=0;
+  var RULES={
+    b:[
+      [/\b(immer|nie|niemals|ständig|dauernd|ewig|typisch|faul|unfähig|respektlos|unzuverlässig|schlampig|egoistisch|rücksichtslos|arrogant|inkompetent|nervig|bloßgestellt)\b/i,function(m){return "„"+m[0]+"“ ist schon ein Urteil. Versuch es so, wie eine Kamera es gesehen hätte: Wer hat wann was getan?"}],
+      [/^\s*(du|er|sie|ihr)\s+(bist|ist|seid)\b/i,function(){return "„Du bist …“ ist ein Urteil über die Person. Beschreib lieber, was konkret passiert ist."}]
+    ],
+    g:[
+      [/(ignoriert|abgelehnt|manipuliert|übergangen|im stich gelassen|nicht ernst genommen|angegriffen|missachtet|ausgenutzt|nicht wertgeschätzt|schlecht behandelt|unter druck gesetzt|bloßgestellt|respektlos)/i,function(m){return "„"+m[0]+"“ sagt eher, was jemand mit dir tut. Wie geht es dir dabei? Vielleicht bedrückt, besorgt oder gestresst?"}],
+      [/\bdass\b/i,function(){return "Nach „dass“ kommt meist ein Gedanke. Probier ein einzelnes Gefühlswort."}]
+    ],
+    n:[
+      [/\b(du|dich|dir|dein|deine|deinem|deiner|ihr|euch)\b/i,function(){return "Ein Bedürfnis gehört dir. Sag es ohne „du“, etwa: „Mir ist Verlässlichkeit wichtig.“"}]
+    ],
+    r:[
+      [/\b(nicht|nie|niemals|aufhören|unterlassen|lass das|hör auf)\b/i,function(){return "Sag, was du dir wünschst, nicht was wegfallen soll. Das ist leichter zu erfüllen."}],
+      [/\b(respektvoller|mehr|besser|öfter|rücksichtsvoller|freundlicher|zuverlässiger|aufmerksamer)\b/i,function(){return "Noch etwas vage. Woran merkst du, dass die Bitte erfüllt ist? Nenne eine Handlung oder einen Zeitpunkt."}]
+    ]
+  };
+  var MINLEN={b:20,g:4,n:6,r:15};
+  function check(k,val){
+    val=val.trim();
+    if(!val)return {cls:"",msg:""};
+    var list=RULES[k];
+    for(var i=0;i<list.length;i++){
+      var m=val.match(list[i][0]);
+      if(m)return {cls:"warn",msg:list[i][1](m)};
+    }
+    if(val.length<MINLEN[k]){
+      var short={b:"Noch ein bisschen knapp. Wann und wo war das?",g:"Nenne ein Gefühlswort.",n:"Nenne ein Bedürfnis, zum Beispiel Respekt oder Klarheit.",r:"Stell die Bitte als ganze Frage."};
+      return {cls:"warn",msg:short[k]};
+    }
+    return {cls:"good",msg:"Sieht gut aus."};
+  }
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function end(s,p){s=s.trim();return /[.!?]$/.test(s)?s:s+p}
+  function compose(b,g,n,r){
+    var bb=b.trim(),gg=g.trim(),nn=n.trim(),rr=r.trim();
+    var parts=[];
+    parts.push(bb?esc(end(bb,".")):'<span class="ph">[Beobachtung]</span>');
+    parts.push("Ich bin "+(gg?esc(gg):'<span class="ph">[Gefühl]</span>')+", weil mir "+(nn?esc(nn):'<span class="ph">[Bedürfnis]</span>')+(/ und |,/.test(nn||"")?" wichtig sind.":" wichtig ist."));
+    var q=/^(wärst|wärest|wärt|könntest|könntet|könnten|kannst|kannst|würdest|würden|wären|bist du|bist ihr|sind sie)/i.test(rr)?"?":".";
+    parts.push(rr?esc(end(rr,q)):'<span class="ph">[Bitte]</span>');
+    return parts.join(" ");
+  }
+  function update(){
+    var v={b:$("f-b").value,g:$("f-g").value,n:$("f-n").value,r:$("f-r").value};
+    var allgood=true;
+    ["b","g","n","r"].forEach(function(k){
+      var c=check(k,v[k]);
+      var h=$("h-"+k);
+      h.className="hint"+(c.cls?" "+c.cls:""); h.textContent=c.msg;
+      if(c.cls!=="good")allgood=false;
+    });
+    $("outtext").innerHTML=compose(v.b,v.g,v.n,v.r);
+    var d=$("alldone");
+    if(allgood){d.className="hint good";d.textContent="Alle vier Schritte stehen. Lies den Satz laut: Würdest du ihn selbst gern hören?";}
+    else{d.className="hint";d.textContent="";}
+  }
+  function setScen(i){
+    cur=i;
+    $("wolftext").textContent="„"+SCEN[i].wolf+"“";
+    ["b","g","n","r"].forEach(function(k){$("f-"+k).value=""});
+    $("scentitle").textContent="Situation: "+SCEN[i].title;
+    document.querySelectorAll("#scenlist button[data-i]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-i")===i))});
+    update();
+  }
+  var sseen={};
+  function nextScen(){
+    var idx=SCEN.map(function(_,i){return i}).filter(function(i){return SCEN.length<2||i!==cur});
+    idx=shuffle(idx).sort(function(a,b){return (sseen[a]||0)-(sseen[b]||0)});
+    var i=idx[0];
+    sseen[i]=(sseen[i]||0)+1;
+    setScen(i);
+  }
+  function buildScenList(){
+    var box=$("scenlist"); box.innerHTML="";
+    SCEN.forEach(function(sc,i){
+      var b=document.createElement("button"); b.type="button"; b.textContent=sc.title; b.setAttribute("data-i",i);
+      b.addEventListener("click",function(){
+        sseen[i]=(sseen[i]||0)+1; setScen(i); $("uwork").hidden=false;
+        box.hidden=true; $("scenpick").setAttribute("aria-expanded","false");
+      });
+      box.appendChild(b);
+    });
+    if($("spoolN"))$("spoolN").textContent=SCEN.length;
+  }
+  $("scenpick").addEventListener("click",function(){
+    var box=$("scenlist"); box.hidden=!box.hidden;
+    $("scenpick").setAttribute("aria-expanded",String(!box.hidden));
+  });
+  $("scenrand").addEventListener("click",function(){
+    nextScen(); $("uwork").hidden=false; $("scenlist").hidden=true; $("scenpick").setAttribute("aria-expanded","false");
+  });
+  $("scennext").addEventListener("click",function(){
+    nextScen(); $("scenlist").hidden=true; $("scenpick").setAttribute("aria-expanded","false");
+  });
+  ["b","g","n","r"].forEach(function(k){$("f-"+k).addEventListener("input",update)});
+  $("showex").addEventListener("click",function(){
+    var e=SCEN[cur].ex;
+    $("f-b").value=e.b;$("f-g").value=e.g;$("f-n").value=e.n;$("f-r").value=e.r;update();
+  });
+  $("resetf").addEventListener("click",function(){
+    ["b","g","n","r"].forEach(function(k){$("f-"+k).value=""});update();
+  });
+  buildScenList();
+
+  /* ---------- Bitten üben ---------- */
+  var BIT=[
+    {t:"Pünktlich zum Meeting",s:"Ein Kollege kommt seit Wochen zehn Minuten zu spät zum Montagsmeeting. Ihr fangt oft ohne ihn an.",i:"Sei endlich mal pünktlicher!",e:"Wärst du bereit, ab nächster Woche um 9:00 Uhr im Meeting zu sein, damit wir pünktlich starten können?"},
+    {t:"Ausreden lassen",s:"In Besprechungen redet eine Kollegin dazwischen, sobald du eine Idee erklärst.",i:"Hör auf, mich ständig zu unterbrechen!",e:"Wärst du bereit, mich ausreden zu lassen und danach deine Sicht zu ergänzen?"},
+    {t:"Rückmeldung auf Mails",s:"Du wartest seit drei Tagen auf eine Antwort, ohne die du nicht weiterarbeiten kannst.",i:"Antworte gefälligst schneller auf meine Mails!",e:"Könntest du mir bis Donnerstag, 12 Uhr, kurz Bescheid geben, ob die Zahlen so passen?"},
+    {t:"Aufgaben verteilen",s:"Im Projekt landen die unbeliebten Aufgaben meistens bei dir.",i:"Ich will nicht immer alles machen müssen.",e:"Wärst du bereit, am Montag mit mir die Aufgaben im Team neu zu verteilen?"},
+    {t:"Feedback von der Chefin",s:"Deine Chefin gibt Rückmeldung zu deiner Arbeit nur zwischen Tür und Angel, meist kurz vor Feierabend.",i:"Nehmen Sie sich mal mehr Zeit für Feedback.",e:"Wären Sie bereit, sich einmal im Monat 20 Minuten Zeit für ein Feedbackgespräch mit mir zu nehmen?"},
+    {t:"Nachrichten am Abend",s:"Im Homeoffice kommen abends noch Nachrichten, und du hast das Gefühl, sofort antworten zu müssen.",i:"Schreibt abends nicht mehr!",e:"Wärt ihr bereit, nach 18 Uhr nur bei Dringendem zu schreiben und erst am nächsten Morgen zu antworten?"},
+    {t:"Laut im Großraumbüro",s:"Im Großraumbüro telefoniert ein Kollege laut an dem Platz neben dir. Du kannst dich kaum konzentrieren.",i:"Sei nicht so laut!",e:"Könntest du längere Telefonate im Besprechungsraum führen?"},
+    {t:"Kunde ruft ständig an",s:"Ein Kunde ruft mehrmals am Tag an und ändert dabei jedes Mal die Anforderungen.",i:"Rufen Sie nicht dauernd an.",e:"Wären Sie bereit, Änderungswünsche gesammelt einmal am Tag, zum Beispiel bis 11 Uhr, per Mail zu schicken?"},
+    {t:"Kameras im Videocall",s:"In Videocalls sind alle bis auf zwei Personen mit ausgeschalteter Kamera. Du sprichst oft ins Leere.",i:"Macht doch mal eure Kameras an!",e:"Wärt ihr bereit, in den ersten zehn Minuten des Calls die Kamera einzuschalten, damit wir uns sehen können?"},
+    {t:"Zuarbeit kurz vor Schluss",s:"Eine Kollegin schickt ihre Zuarbeiten oft erst kurz vor der Deadline. Dir bleibt kaum Zeit zum Prüfen.",i:"Du musst früher liefern, so geht das nicht!",e:"Wärst du bereit, mir die Unterlagen bis Mittwoch zu schicken, damit ich bis Freitag in Ruhe prüfen kann?"},
+    {t:"Frühzeitig informiert",s:"Du arbeitest im Support. Bei Software-Neuerscheinungen werden diese mehrfach veröffentlicht, ohne dass du vorher Bescheid bekommst.",i:"Informiert uns gefälligst vorher!",e:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren, damit wir den Support vorbereiten können?"},
+    {t:"Überstunden besprechen",s:"Deine Überstunden wurden ausbezahlt, ohne dass jemand vorher mit dir gesprochen hat. Du hättest sie lieber als freie Tage genommen.",i:"Entscheidet nicht einfach über meine Überstunden!",e:"Wärst du bereit, künftig vorher mit mir zu besprechen, ob ich meine Überstunden ausbezahlt bekomme oder als freie Tage nehme?"},
+    {t:"Verstanden, was gemeint war",s:"In einer Besprechung erklärst du deinen Vorschlag. Dein Kollege fasst ihn zusammen, aber so, wie du ihn gar nicht gemeint hast.",i:"Das hast du falsch verstanden!",e:"Wärst du bereit, in deinen eigenen Worten zu wiederholen, was bei dir angekommen ist?"}
+  ];
+  var bcur=-1, bseen={};
+  function bCheck(v){
+    v=v.trim();
+    if(!v)return {cls:"",msg:""};
+    if(/\b(muss|musst|müssen|müsst|müsstest|sollst|sollt|solltest|sollten|gefälligst|endlich)\b/i.test(v))
+      return {cls:"warn",msg:"Das klingt nach einer Forderung. Frag lieber, ob der andere bereit ist. Dann darf er auch Nein sagen."};
+    if(/\b(nicht|nie|niemals|nichts|kein|keine|aufhören|unterlassen|lass das|hör auf)\b/i.test(v))
+      return {cls:"warn",msg:"Sag, was du dir wünschst, nicht was wegfallen soll. Das ist leichter zu erfüllen."};
+    if(/\b(mehr|besser|öfter|immer|mal|einfach|respektvoller|rücksichtsvoller|zuverlässiger|aufmerksamer|pünktlicher|freundlicher|ordentlicher|schneller|früher|ruhiger|leiser)\b/i.test(v)&&!/\d|montag|dienstag|mittwoch|donnerstag|freitag|morgen|woche|monat|uhr|täglich|jeden|minute|stunde|zehn|fünf|zwanzig/i.test(v))
+      return {cls:"warn",msg:"Noch etwas vage. Woran merkst du, dass die Bitte erfüllt ist? Nenne eine Handlung oder einen Zeitpunkt."};
+    if(!/\?\s*$/.test(v))
+      return {cls:"warn",msg:"Stell die Bitte als Frage, zum Beispiel: „Wärst du bereit, …?“"};
+    if(v.length<25)
+      return {cls:"warn",msg:"Noch ein bisschen knapp. Wer tut was, und bis wann?"};
+    return {cls:"good",msg:"Sieht gut aus. Prüf noch: Darf der andere auch Nein sagen?"};
+  }
+  function bUpdate(){
+    var c=bCheck($("f-bit").value), h=$("h-bit");
+    h.className="hint"+(c.cls?" "+c.cls:""); h.textContent=c.msg;
+  }
+  function setBit(i){
+    bcur=i;
+    $("btitle").textContent="Situation: "+BIT[i].t;
+    $("bsit").textContent=BIT[i].s;
+    $("bimp").textContent="„"+BIT[i].i+"“";
+    $("f-bit").value="";
+    document.querySelectorAll("#blist button[data-i]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-i")===i))});
+    bUpdate();
+  }
+  function nextBit(){
+    var idx=BIT.map(function(_,i){return i}).filter(function(i){return BIT.length<2||i!==bcur});
+    idx=shuffle(idx).sort(function(a,b){return (bseen[a]||0)-(bseen[b]||0)});
+    bseen[idx[0]]=(bseen[idx[0]]||0)+1;
+    setBit(idx[0]);
+  }
+  (function(){
+    var box=$("blist");
+    BIT.forEach(function(x,i){
+      var b=document.createElement("button"); b.type="button"; b.textContent=x.t; b.setAttribute("data-i",i);
+      b.addEventListener("click",function(){
+        bseen[i]=(bseen[i]||0)+1; setBit(i); $("bwork").hidden=false;
+        box.hidden=true; $("bpick").setAttribute("aria-expanded","false");
+      });
+      box.appendChild(b);
+    });
+    $("bpoolN").textContent=BIT.length;
+    $("bpick").addEventListener("click",function(){
+      box.hidden=!box.hidden; $("bpick").setAttribute("aria-expanded",String(!box.hidden));
+    });
+    $("brand").addEventListener("click",function(){
+      nextBit(); $("bwork").hidden=false; box.hidden=true; $("bpick").setAttribute("aria-expanded","false");
+    });
+    $("bnext").addEventListener("click",function(){
+      nextBit(); box.hidden=true; $("bpick").setAttribute("aria-expanded","false");
+    });
+    $("f-bit").addEventListener("input",bUpdate);
+    $("bshowex").addEventListener("click",function(){$("f-bit").value=BIT[bcur].e;bUpdate()});
+    $("breset").addEventListener("click",function(){$("f-bit").value="";bUpdate()});
+  })();
+
+  /* ---------- Listen ---------- */
+  var lopen={};
+  function chips(arr,q,cls){
+    return arr.filter(function(x){return !q||x.toLowerCase().indexOf(q)>=0}).map(function(x){return '<span class="chip'+(cls?" "+cls:"")+'">'+x+(NEEDHINT[x]?' <small>('+NEEDHINT[x]+')</small>':'')+'</span>'}).join("");
+  }
+  function renderLists(){
+    var q=$("q").value.trim().toLowerCase();
+    var qf=$("qf").value.trim().toLowerCase();
+    var a=chips(FEEL_OK,qf,"need"),b=chips(FEEL_NO,qf);
+    var f='';
+    f+='<div class="group"><h3 style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500">'+icSpan(FEELIC.ok)+'<span>Wenn Bedürfnisse erfüllt sind</span></h3><div class="chips">'+(a||'<span class="note">Kein Treffer</span>')+'</div></div>';
+    f+='<div class="group"><h3 style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500">'+icSpan(FEELIC.no)+'<span>Wenn Bedürfnisse unerfüllt sind</span></h3><div class="chips">'+(b||'<span class="note">Kein Treffer</span>')+'</div></div>';
+    $("feelbox").innerHTML=f;
+    var n='',any=false;
+    NEEDS.forEach(function(g,gx){
+      var c=chips(g[1],q,"need");
+      if(c){
+        any=true;
+        var cnt=(c.match(/<span class/g)||[]).length;
+        n+='<details class="cat" data-g="'+g[0]+'"'+((q||lopen[g[0]])?' open':'')+'><summary>'+icSpan(CATIC[gx])+'<span>'+g[0]+'</span><small>'+cnt+'</small></summary><div class="chips">'+c+'</div></details>';
+      }
+    });
+    if(!any)n+='<p class="note" style="margin-top:10px">Kein Treffer</p>';
+    $("needbox").innerHTML=n;
+  }
+  $("needbox").addEventListener("toggle",function(e){
+    var d=e.target;
+    if(d.tagName==="DETAILS"&&!$("q").value.trim())lopen[d.getAttribute("data-g")]=d.open;
+  },true);
+  $("q").addEventListener("input",renderLists);
+  $("qf").addEventListener("input",renderLists);
+  renderLists();
+
+  /* ---------- Bedürfnis erraten ---------- */
+  var RPOOL=[
+    {s:"Du sitzt an einer wichtigen Auswertung. Zum dritten Mal in einer Stunde klingelt das Telefon einer Kollegin im Großraumbüro.",f:"genervt",
+     p:[["Ruhe","um mich konzentrieren zu können"],["Effizienz","damit ich die Auswertung ohne weitere Unterbrechung fertigbekomme"],["Selbstbestimmung","um selbst zu entscheiden, wann ich erreichbar bin"]]},
+    {s:"Die Teamleitung kündigt in einer kurzen Mail eine Umstrukturierung an. Details soll es „bald“ geben.",f:"verunsichert",
+     p:[["Klarheit","um zu wissen, was auf mich zukommt"],["Sicherheit","weil es um meine Rolle und meine Aufgaben geht"],["Orientierung","um meine Arbeit planen zu können"],["Vertrauen","dass die Veränderung offen kommuniziert wird"]]},
+    {s:"Beim Kundentermin stellt ein Kollege das gemeinsam erarbeitete Konzept als sein eigenes Ergebnis dar. Du hast zwei Wochen daran mitgearbeitet.",f:"bedrückt",
+     p:[["Wertschätzung","für meinen Anteil an der Arbeit"],["Gesehen- und Gehörtwerden","damit meine Leistung im Team sichtbar ist"],["Fairness","dass die Zusammenarbeit ausgewogen gewürdigt wird"]]},
+    {s:"Heute hast du drei Meetings hintereinander. Deine eigentliche Arbeit liegt seit Montag unberührt.",f:"gestresst",
+     p:[["Ausgeglichenheit","zwischen Abstimmung und eigener Arbeit"],["Effizienz","um Aufgaben tatsächlich abzuschließen"],["Selbstbestimmung","um meinen Tag selbst einzuteilen"],["Erholung","weil ich zwischen den Terminen kaum Zeit zum Durchatmen habe"]]},
+    {s:"In der Teamrunde machst du einen Vorschlag. Das Gespräch geht ohne Rückfrage direkt mit dem nächsten Thema weiter.",f:"frustriert",
+     p:[["Gesehen- und Gehörtwerden","damit mein Vorschlag wahrgenommen wird"],["Beitrag leisten","dass meine Ideen etwas bewirken können"],["Respekt","dass meine Beiträge ernst genommen werden"]]},
+    {s:"Du hast wochenlang an einem Projekt gearbeitet. Heute lobt die Teamleitung das Ergebnis vor allen und bedankt sich ausdrücklich.",f:"erfreut",
+     p:[["Wertschätzung","weil meine Arbeit gesehen und gewürdigt wird"],["Kompetenz","weil ich zeigen konnte, was ich kann"],["Beitrag leisten","weil mein Ergebnis dem Team nützt"],["Sinn","weil sich der Aufwand gelohnt hat"]]},
+    {s:"Kurz vor Feierabend sagt eine Kollegin, sie brauche bis morgen früh noch deine Zuarbeit.",f:"überfordert",
+     p:[["Verlässlichkeit","dass Absprachen rechtzeitig kommen"],["Ausgeglichenheit","zwischen Arbeit und Feierabend"],["Selbstbestimmung","um meinen Tag selbst planen zu können"],["Respekt","für meine Zeit"]]},
+    {s:"Im Homeoffice bekommst du seit zwei Tagen keine Antwort auf deine Nachricht im Teamchat.",f:"unsicher",
+     p:[["Klarheit","ob meine Frage angekommen ist"],["Zugehörigkeit","um mich im Team eingebunden zu fühlen"],["Verlässlichkeit","dass Rückmeldungen kommen"],["Orientierung","um mit meiner Arbeit weiterzukommen"]]},
+    {s:"Dein Vorgesetzter gibt dir eine neue Aufgabe und lässt dir dabei freie Hand.",f:"motiviert",
+     p:[["Vertrauen","weil mir etwas zugetraut wird"],["Selbstbestimmung","weil ich den Weg selbst wählen darf"],["Kompetenz","weil ich meine Stärken einsetzen kann"]]},
+    {s:"Nachdem du einem Kollegen Feedback gegeben hast, schweigt er den Rest des Tages.",f:"besorgt",
+     p:[["Verständnis","um zu wissen, wie es bei ihm angekommen ist"],["Zugehörigkeit","dass die Beziehung trotz Kritik gut bleibt"],["Klarheit","ob etwas offen geblieben ist"]]},
+    {s:"In der Retrospektive greift das Team deinen Vorschlag auf und setzt ihn um.",f:"zufrieden",
+     p:[["Gesehen- und Gehörtwerden","weil mein Beitrag ankam"],["Beitrag leisten","weil meine Idee dem Team hilft"],["Wertschätzung","weil mein Vorschlag ernst genommen wird"]]},
+    {s:"Ein Kollege fragt dich zum vierten Mal in dieser Woche nach derselben Information.",f:"ungeduldig",
+     p:[["Effizienz","damit Dinge nicht doppelt erklärt werden"],["Verständnis","dafür, dass auch meine Zeit begrenzt ist"],["Unterstützung","dass Wissen im Team geteilt wird"]]},
+    {s:"Dein Team plant ein Treffen vor Ort an einem Tag, an dem du einen festen privaten Termin hast.",f:"angespannt",
+     p:[["Ausgeglichenheit","zwischen Beruf und Privatleben"],["Verständnis","dass meine Situation berücksichtigt wird"],["Selbstbestimmung","um meinen Tag selbst einteilen zu können"]]},
+    {s:"Nach vier Stunden Videokonferenzen am Stück hattest du noch keine Pause.",f:"erschöpft",
+     p:[["Erholung","um wieder Kraft zu tanken"],["Gesundheit","weil mein Körper Pausen braucht"],["Ausgeglichenheit","zwischen Zuhören und eigener Arbeit"],["Raum","für kurze Auszeiten"]]},
+    {s:"Du hast deiner Vorgesetzten Feedback gegeben. Sie hört zu, macht sich Notizen und sagt, sie denke darüber nach.",f:"gespannt",
+     p:[["Gesehen- und Gehörtwerden","weil mein Feedback aufgenommen wird"],["Offenheit","weil sie sich auf Kritik einlässt"],["Klarheit","was daraus folgt"]]},
+    {s:"Dein Vorgesetzter beschließt die neue Aufgabenverteilung, ohne das Team vorher zu fragen.",f:"verärgert",
+     p:[["Gesehen- und Gehörtwerden","um bei Entscheidungen mitreden zu können"],["Respekt","für die Erfahrung im Team"],["Fairness","dass Entscheidungen nachvollziehbar sind"],["Selbstbestimmung","über meine eigene Arbeit"]]},
+    {s:"Ein Kunde ruft zum dritten Mal an, um denselben Punkt zu klären, und wird dabei laut.",f:"nervös",
+     p:[["Respekt","im Umgang miteinander"],["Sicherheit","um ruhig und sachlich bleiben zu können"],["Unterstützung","vom Team in schwierigen Gesprächen"],["Verständnis","für meine Rolle"]]},
+    {s:"Ein Kunde lobt in einer Mail ausdrücklich deine schnelle Hilfe.",f:"froh",
+     p:[["Wertschätzung","für meinen Einsatz"],["Beitrag leisten","weil meine Arbeit dem Kunden wirklich geholfen hat"],["Sinn","weil sich der Aufwand gelohnt hat"],["Kompetenz","weil ich mein Können zeigen konnte"]]},
+    {s:"Du arbeitest im Support. Bei Software-Neuerscheinungen werden diese mehrfach veröffentlicht, ohne dass du vorher informiert wirst. Du erfährst es zuerst durch Kundenanfragen.",f:"verärgert",
+     p:[["Verlässlichkeit","damit ich mich auf Absprachen stützen kann"],["Information","um Kundenanfragen gut vorbereitet zu beantworten"],["Transparenz","um zu wissen, was wann veröffentlicht wird"]]},
+    {s:"Du hast in den letzten Wochen viele Überstunden gemacht. Auf deiner Abrechnung siehst du, dass sie ausbezahlt wurden. Vorher hat niemand mit dir darüber gesprochen.",f:"verärgert",
+     p:[["Wahlfreiheit","damit ich selbst entscheiden kann, ob ich Geld oder freie Tage möchte"],["Austausch","um vorher gemeinsam zu klären, was für uns beide passt"],["Erholung","um nach den langen Wochen wieder Kraft zu tanken"]]},
+    {s:"Du erklärst in einer Besprechung deinen Vorschlag. Dein Kollege fasst ihn zusammen, aber so, wie du ihn gar nicht gemeint hast.",f:"besorgt",
+     p:[["Klarheit","um zu wissen, ob mein Vorschlag so ankommt, wie ich ihn meine"],["Verständigung","um gemeinsam auf dem gleichen Stand zu sein"],["Zusammenarbeit","um die Idee gemeinsam weiterzuentwickeln"]]}
+  ];
+  var RATEN=[], RROUND=7, rseen={};
+  function drawRaten(){
+    var idx=RPOOL.map(function(_,i){return i});
+    var pickIdx=shuffle(idx).sort(function(a,b){return (rseen[a]||0)-(rseen[b]||0)}).slice(0,Math.min(RROUND,RPOOL.length));
+    pickIdx.forEach(function(i){rseen[i]=(rseen[i]||0)+1});
+    RATEN=shuffle(pickIdx).map(function(i){return RPOOL[i]});
+    if($("rpoolN"))$("rpoolN").textContent=RPOOL.length;
+  }
+  drawRaten();
+  var ALLN=[]; NEEDS.forEach(function(g){g[1].forEach(function(x){ALLN.push(x)})});
+  var ri=0, rsel={}, rdone=false;
+  var RR=[
+    [/^\s*(du|sie)\s+(brauchst|brauchen|willst|wollen|musst|müssen|bist|sind)\b/i,"Als Aussage klingt es wie eine Diagnose. Stell es lieber als Frage: „Brauchst du gerade …?“"],
+    [/\b(solltest|solltet|musst|müsst|am besten|ich rate|mach doch|versuch mal)\b/i,"Das klingt nach einem Ratschlag. Bleib erst mal beim Vermuten."],
+    [/\b(absichtlich|extra|mit absicht|willst mich|will mich)\b/i,"Das unterstellt eine Absicht. Bleib bei dem, was die Person fühlt und braucht."]
+  ];
+  function joinDe(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a[a.length-1]}
+  function rHint(){
+    var v=$("r-txt").value.trim(), h=$("r-hint");
+    if(!v){h.className="hint";h.textContent="";return}
+    for(var i=0;i<RR.length;i++){ if(RR[i][0].test(v)){h.className="hint warn";h.textContent=RR[i][1];return} }
+    if(!/\?\s*$/.test(v)){h.className="hint warn";h.textContent="Mach eine Frage daraus: Eine Vermutung ist eine Einladung.";return}
+    h.className="hint good";h.textContent="Sieht gut aus.";
+  }
+  function rUpdate(){
+    var any=ALLN.some(function(n){return rsel[n]})||$("r-txt").value.trim().length>0;
+    $("r-check").disabled=!any;
+  }
+  var rfl=[];
+  function rMeadow(){
+    var n=RATEN.length, c=["hsl(8,75%,72%)","hsl(38,85%,68%)","hsl(90,50%,68%)","hsl(170,50%,66%)","hsl(205,70%,72%)","hsl(265,60%,76%)","hsl(325,70%,76%)"];
+    if(ri===0||rfl.length!==n){
+      rfl=[];
+      for(var j=0;j<n;j++){
+        var np=[7,8,9,10][Math.floor(Math.random()*4)];
+        rfl.push({n:np,rx:(np>8?14:16)+Math.random()*10,ry:32+Math.random()*12,pt:false,hr:17+Math.random()*9,w:36+Math.random()*20,rot:Math.random()*360/np});
+      }
+    }
+    var s='<div class="gmeadow" role="img" aria-label="Blumenreihe: '+(ri+1)+' von '+n+' Blumen">';
+    for(var i=0;i<n;i++){
+      s+='<div class="gslot'+(i===ri?' gnew':'')+'">'+(i<=ri?gFlower(c[i%c.length],rfl[i]):'')+'</div>';
+    }
+    return s+'</div>';
+  }
+  function renderRaten(){
+    var r=RATEN[ri]; rsel={}; rdone=false;
+    var groups=NEEDS.map(function(g,gx){
+      return '<details class="cat" data-rg="'+gx+'"><summary>'+icSpan(CATIC[gx])+'<span>'+g[0]+'</span><small></small></summary><div class="chips">'+
+        g[1].map(function(n){return '<button type="button" class="nchip" data-n="'+n+'"'+(NEEDHINT[n]?' title="'+NEEDHINT[n]+'"':'')+' aria-pressed="false">'+n+'</button>'}).join("")+'</div></details>';
+    }).join("");
+    $("ratenbox").innerHTML='<div style="display:flex;flex-direction:column;gap:16px">'+rMeadow()+
+      '<div class="qmeta"><span>Situation '+(ri+1)+' von '+RATEN.length+'</span></div>'+
+      '<div class="scene"><p class="rsit">'+r.s+'</p><div class="speech"><b>Gefühl</b><p>„Ich bin '+r.f+'.“</p></div></div>'+
+      '<h3>Was könnte dahinterstecken?</h3>'+
+      '<div class="field"><label for="r-txt" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Vermutung als Frage</label><textarea id="r-txt" rows="2" placeholder="Brauchst du gerade …?"></textarea><div class="hint" id="r-hint" aria-live="polite"></div></div>'+
+      '<div class="oder">oder</div>'+
+      '<details class="cat" data-all="1"><summary><span>Markiere passende Bedürfnisse in den Listen</span><small></small></summary><p class="note" style="margin:0 0 4px">Ich formuliere daraus die Frage für dich.</p><p class="qprev empty" id="r-prev" aria-live="polite"></p>'+groups+'</details>'+
+      '<div class="row"><button class="btn primary" id="r-check" disabled>Mal schauen</button></div>'+
+      '<div id="r-res" aria-live="polite"></div></div>';
+    function rSum(){
+      NEEDS.forEach(function(g,gx){
+        var d=$("ratenbox").querySelector('details[data-rg="'+gx+'"] small');
+        var k=g[1].filter(function(n){return rsel[n]}).length;
+        if(d){d.textContent=k?k+" gewählt":g[1].length;d.className=k?"sel":""}
+      });
+      var all=$("ratenbox").querySelector('details[data-all] > summary small'), tot=ALLN.filter(function(n){return rsel[n]}).length;
+      if(all){all.textContent=tot?tot+" gewählt":"";all.className=tot?"sel":""}
+    }
+    rSum();
+    $("ratenbox").querySelectorAll(".nchip").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(rdone)return;
+        var n=b.getAttribute("data-n"); rsel[n]=!rsel[n];
+        $("r-txt").value=""; rHint();
+        b.setAttribute("aria-pressed",String(!!rsel[n])); rUpdate(); rSum(); rPrev();
+      });
+    });
+    function rPrev(){
+      var pk=ALLN.filter(function(n){return rsel[n]}), el=$("r-prev");
+      el.hidden=!pk.length;
+      el.textContent=pk.length?"Deine Frage: Geht es dir um "+joinDe(pk)+"?":"";
+    }
+    rPrev();
+    var rdet=$("ratenbox").querySelector("details[data-all]");
+    rdet.addEventListener("toggle",function(){
+      $("ratenbox").querySelector(".field").hidden=rdet.open;
+      $("ratenbox").querySelector(".oder").hidden=rdet.open;
+    });
+    $("r-txt").addEventListener("input",function(){rHint();rUpdate()});
+    $("r-check").addEventListener("click",revealRaten);
+  }
+  function revealRaten(){
+    var r=RATEN[ri], txt=$("r-txt").value.trim();
+    var picked=ALLN.filter(function(n){return rsel[n]});
+    var names=r.p.map(function(x){return x[0]});
+    var hit=r.p.filter(function(x){return rsel[x[0]]});
+    var other=picked.filter(function(n){return names.indexOf(n)<0});
+    var miss=r.p.filter(function(x){return !rsel[x[0]]});
+    var q=txt?esc(end(txt,"?")):"Geht es dir um "+joinDe(picked)+"?";
+    var li=function(a){return "<ul>"+a.map(function(x){return "<li><b>"+x[0]+"</b>, "+x[1]+"</li>"}).join("")+"</ul>"};
+    var h='<div style="display:flex;flex-direction:column;gap:0"><div class="myq">„'+q+'“</div><div style="height:10px"></div>';
+    if(hit.length)h+='<div class="feedback ok"><strong>Das liegt hier nahe</strong>'+li(hit)+'</div>';
+    if(other.length)h+='<div class="feedback neutral"><strong>Auch denkbar</strong>'+joinDe(other)+'. Ob es stimmt, zeigt nur die Nachfrage.</div>';
+    if(picked.length&&miss.length)h+='<div class="feedback neutral"><strong>Noch nicht dabei</strong>'+li(miss)+'</div>';
+    if(!picked.length)h+='<div class="feedback neutral"><strong>Mögliche Bedürfnisse</strong>'+li(r.p)+'</div>';
+    h+='<p class="note" style="margin-top:12px">Nur die Person selbst weiß, was wirklich dahintersteckt. Mit einer Frage lädst du sie ein, es selbst zu sagen.</p>';
+    var last=ri===RATEN.length-1;
+    h+='<div class="row" style="margin-top:12px"><button class="btn primary" id="r-next">'+(last?"Neue Runde":"Weiter")+'</button></div></div>';
+    $("r-res").innerHTML=h; rdone=true;
+    $("r-check").disabled=true; $("r-txt").disabled=true;
+    $("ratenbox").querySelectorAll(".nchip").forEach(function(b){b.disabled=true});
+    $("r-next").addEventListener("click",function(){ri++;if(ri>=RATEN.length){ri=0;drawRaten();}renderRaten();window.scrollTo(0,0)});
+    $("r-next").focus();
+  }
+  renderRaten();
+
+  /* ---------- Gefühle vermuten ---------- */
+  var GPOOL=[
+    {s:"Zum dritten Mal in einer Stunde klingelt im Großraumbüro das Telefon einer Kollegin. Ein Kollege, der gerade an einer Auswertung arbeitet, seufzt hörbar und setzt Kopfhörer auf.",q:"„Na toll.“",
+     p:[["genervt","wenn das Telefon zum dritten Mal in einer Stunde klingelt"],["gestresst","wenn er sich auf die Auswertung konzentrieren will"],["angespannt","wenn Gespräche im Büro seine Arbeit unterbrechen"]]},
+    {s:"Die Teamleitung kündigt in einer kurzen Mail eine Umstrukturierung an. Details soll es „bald“ geben. Eine Kollegin liest die Mail und sagt leise:",q:"„Okay … mal sehen.“",
+     p:[["verunsichert","wenn Details erst „bald“ kommen"],["besorgt","wenn offen ist, was sich für ihre Aufgaben ändert"],["gespannt","wenn sie auf die Details wartet"]]},
+    {s:"Beim Kundentermin stellt ein Kollege das gemeinsam erarbeitete Konzept als sein eigenes Ergebnis dar. Anna, die zwei Wochen daran mitgearbeitet hat, bleibt still.",q:"Anna schaut auf ihre Notizen und sagt nichts.",
+     p:[["bedrückt","wenn das gemeinsame Konzept als Ergebnis eines Kollegen vorgestellt wird"],["verärgert","wenn ihre zwei Wochen Arbeit nicht erwähnt werden"],["verletzt","wenn sie im Termin nicht genannt wird"]]},
+    {s:"Ein Kollege hat heute drei Meetings hintereinander. Zwischen zwei Terminen sagt er im Flur:",q:"„Ich komme heute wirklich zu nichts.“",
+     p:[["gestresst","wenn seine eigene Arbeit liegen bleibt"],["erschöpft","wenn drei Meetings ohne Pause aufeinander folgen"],["frustriert","wenn er nichts abschließen kann"]]},
+    {s:"In der Teamrunde macht eine Kollegin einen Vorschlag. Das Gespräch geht ohne Rückfrage mit dem nächsten Thema weiter.",q:"Sie lehnt sich zurück und sagt für den Rest der Runde nichts mehr.",
+     p:[["frustriert","wenn auf ihren Vorschlag keine Rückfrage kommt"],["betrübt","wenn das Gespräch direkt beim nächsten Thema weitergeht"],["entmutigt","wenn sie überlegt, ob sich ein neuer Vorschlag lohnt"]]},
+    {s:"Nach wochenlanger Projektarbeit lobt die Teamleitung das Ergebnis vor allen. Der Kollege lächelt und sagt:",q:"„Danke, das freut mich.“",
+     p:[["erfreut","über das Ergebnis seiner Arbeit"],["dankbar","für die Anerkennung"],["zufrieden","weil sich der Aufwand gelohnt hat"],["erleichtert","dass das Projekt gut ankommt"]]},
+    {s:"Kurz vor Feierabend bittet eine Kollegin einen Kollegen um Zuarbeit bis morgen früh.",q:"„Ja … ich schau, was geht.“ Er packt seine Tasche langsamer ein.",
+     p:[["überfordert","wenn sein Tag schon voll war und noch Zuarbeit dazukommt"],["verärgert","wenn die Bitte kurz vor Feierabend kommt"],["gestresst","wenn die Frist bis morgen früh gilt"]]},
+    {s:"Eine Kollegin im Homeoffice hat seit zwei Tagen keine Antwort auf ihre Nachricht im Teamchat bekommen. Sie schreibt in den Chat:",q:"„Hat das eigentlich jemand gesehen?“",
+     p:[["verunsichert","wenn nach zwei Tagen keine Antwort kommt"],["ungeduldig","wenn sie auf eine Antwort wartet"],["einsam","wenn sie im Homeoffice nichts vom Team hört"]]},
+    {s:"Ein Vorgesetzter gibt einem Mitarbeiter eine neue Aufgabe und lässt ihm dabei freie Hand.",q:"„Okay, das nehme ich gern.“ Er notiert sich sofort erste Ideen.",
+     p:[["motiviert","weil er die Aufgabe selbst gestalten darf"],["beschwingt","weil ihm etwas zugetraut wird"],["neugierig","auf das, was er ausprobieren kann"]]},
+    {s:"Ein Kollege hat einem anderen Feedback zu dessen Bericht gegeben. Der Empfänger schweigt den Rest des Tages.",q:"Auf weitere Fragen antwortet er nur noch mit „Ok.“",
+     p:[["verletzt","wenn er Feedback zu seinem Bericht bekommt"],["verunsichert","wenn offen ist, wie es weitergeht"],["beschämt","wenn Kritik an seinem Bericht kommt"]]},
+    {s:"In der Retrospektive greift das Team den Vorschlag eines Kollegen auf und setzt ihn um.",q:"„Schön, dass das ankommt.“",
+     p:[["zufrieden","weil sein Beitrag gewirkt hat"],["froh","dass das Team mitzieht"],["glücklich","weil seine Idee umgesetzt wird"]]},
+    {s:"Ein Kollege fragt zum vierten Mal in dieser Woche nach derselben Information. Die Kollegin antwortet freundlich, aber knapp:",q:"„Steht im Wiki.“",
+     p:[["ungeduldig","wenn sie dieselbe Antwort schon mehrfach gegeben hat"],["genervt","wenn dieselbe Frage zum vierten Mal kommt"],["erschöpft","wenn ihr Tag ohnehin voll ist"]]},
+    {s:"Das Team plant ein Treffen vor Ort an einem Tag, an dem ein Kollege einen festen privaten Termin hat.",q:"„Ich schau mal, ob das geht.“",
+     p:[["angespannt","wenn sich Treffen und privater Termin überschneiden"],["besorgt","wenn das Team enttäuscht sein könnte"],["verunsichert","wenn offen ist, wie er es ansprechen kann"]]},
+    {s:"Nach vier Stunden Videokonferenzen am Stück reibt sich eine Kollegin die Augen und schaltet die Kamera aus.",q:"„Ich brauche kurz den Kopf frei.“",
+     p:[["erschöpft","weil sie vier Stunden Videokonferenzen am Stück hatte"],["überfordert","wenn viele Informationen aufeinander folgen"],["gestresst","wenn noch Aufgaben warten"]]},
+    {s:"Eine Mitarbeiterin hat ihrer Vorgesetzten Feedback gegeben. Die Vorgesetzte hört zu, macht Notizen und sagt, sie denke darüber nach.",q:"Die Mitarbeiterin wartet ab und sagt: „Gut, danke fürs Zuhören.“",
+     p:[["gespannt","wenn sie auf die Reaktion wartet"],["nervös","wenn sie Feedback gibt"],["zuversichtlich","wenn die Vorgesetzte zuhört und Notizen macht"]]},
+    {s:"Ein Vorgesetzter beschließt die neue Aufgabenverteilung, ohne das Team vorher zu fragen. Ein Mitarbeiter sagt trocken:",q:"„Dann wissen wir ja Bescheid.“",
+     p:[["verärgert","wenn die Aufgaben verteilt werden, ohne dass das Team gefragt wurde"],["bedrückt","wenn er bei der Entscheidung nicht mitreden konnte"],["frustriert","wenn sich so etwas wiederholt"]]},
+    {s:"Ein Kunde ruft zum dritten Mal an, um denselben Punkt zu klären, und wird dabei laut. Der Mitarbeiter antwortet mit gepresster Stimme:",q:"„Ich verstehe, ich kümmere mich darum.“",
+     p:[["nervös","wenn das Gespräch lauter wird"],["angespannt","wenn er ruhig bleiben möchte"],["verunsichert","wenn offen ist, wie er den Kunden beruhigen kann"]]},
+    {s:"Ein Kunde lobt in einer Mail ausdrücklich die schnelle Hilfe einer Kollegin. Sie liest die Mail zweimal und sagt leise:",q:"„Das tut gut.“",
+     p:[["froh","über die freundliche Rückmeldung"],["dankbar","für die Wertschätzung"],["erfüllt","weil ihre Arbeit geholfen hat"],["berührt","weil das Lob persönlich war"]]},
+    {s:"Eine Mitarbeiterin aus dem Software-Support erfährt von einem Kunden, dass es wieder Neuerungen gegeben hat. Sie wurde vorher nicht informiert. Sie lehnt sich zurück und sagt:",q:"„Aha. Das erfahren wir also auch zuerst von den Kunden.“",
+     p:[["verärgert","wenn Änderungen ohne Absprache veröffentlicht werden"],["frustriert","wenn sich das wiederholt, ohne dass sich etwas ändert"],["genervt","wenn sie Kundenanfragen ohne Vorwissen beantworten muss"]]},
+    {s:"Ein Mitarbeiter sieht auf seiner Abrechnung, dass seine Überstunden ausbezahlt wurden. Vorher hat niemand mit ihm darüber gesprochen. Er legt die Abrechnung auf den Tisch und sagt:",q:"„Das war dann also schon entschieden.“",
+     p:[["verletzt","wenn über seine Überstunden entschieden wird, ohne ihn zu fragen"],["verärgert","wenn er erst auf der Abrechnung davon erfährt"],["erschöpft","wenn er in den letzten Wochen viele Überstunden gemacht hat"]]},
+    {s:"Eine Kollegin erklärt in der Besprechung ihren Vorschlag. Ihr Kollege fasst ihn zusammen, aber anders, als sie ihn gemeint hat. Sie sagt:",q:"„Das hast du falsch verstanden.“",
+     p:[["besorgt","wenn ihr Vorschlag anders ankommt, als sie ihn meinte"],["verunsichert","wenn sie nicht weiß, ob sie sich klar genug ausgedrückt hat"],["angespannt","wenn die Besprechung weitergeht, ohne dass es geklärt ist"]]}
+  ];
+  var GROUND=7, GRAT=[], gseen={}, gi=0, gsel={}, gdone=false;
+  function drawGef(){
+    var idx=GPOOL.map(function(_,i){return i});
+    var pickIdx=shuffle(idx).sort(function(a,b){return (gseen[a]||0)-(gseen[b]||0)}).slice(0,Math.min(GROUND,GPOOL.length));
+    pickIdx.forEach(function(i){gseen[i]=(gseen[i]||0)+1});
+    GRAT=shuffle(pickIdx).map(function(i){return GPOOL[i]});
+    if($("gpoolN"))$("gpoolN").textContent=GPOOL.length;
+  }
+  drawGef();
+  var ALLF=FEEL_OK.concat(FEEL_NO);
+  var GR=[
+    [/^\s*(du|sie)\s+(bist|fühlst|wirst|musst)\b/i,"Als Aussage klingt es wie eine Diagnose. Stell es lieber als Frage: „Bist du gerade …?“"],
+    [/\b(ignoriert|abgelehnt|manipuliert|übergangen|im stich gelassen|nicht ernst genommen|angegriffen|missachtet|ausgenutzt|nicht wertgeschätzt|schlecht behandelt|unter druck gesetzt|bloßgestellt|respektlos)\b/i,"Das beschreibt eher, was jemand getan haben soll. Probier ein Gefühlswort wie bedrückt oder verletzt."],
+    [/\b(solltest|solltet|musst|müsst|mach doch|versuch mal|beruhig dich)\b/i,"Das klingt nach einem Ratschlag. Bleib erst mal beim Vermuten."],
+    [/\b(absichtlich|extra|mit absicht|willst mich|will mich)\b/i,"Das unterstellt eine Absicht. Bleib bei dem, was die Person fühlen könnte."]
+  ];
+  function gHint(){
+    var v=$("g-txt").value.trim(), h=$("g-hint");
+    if(!v){h.className="hint";h.textContent="";return}
+    var q=/\?\s*$/.test(v);
+    for(var i=0;i<GR.length;i++){ if(GR[i][0].test(v)&&!(i===0&&q)){h.className="hint warn";h.textContent=GR[i][2]||GR[i][1];return} }
+    if(!q){h.className="hint warn";h.textContent="Mach eine Frage daraus: Eine Vermutung ist eine Einladung.";return}
+    h.className="hint good";h.textContent="Sieht gut aus.";
+  }
+  function gUpdate(){
+    var any=ALLF.some(function(n){return gsel[n]})||$("g-txt").value.trim().length>0;
+    $("g-check").disabled=!any;
+  }
+  var GCOL=["hsl(8,75%,72%)","hsl(38,85%,68%)","hsl(90,50%,68%)","hsl(170,50%,66%)","hsl(205,70%,72%)","hsl(265,60%,76%)","hsl(325,70%,76%)"];
+  function gFlower(col,o){
+    o=o||{n:8,rx:20,ry:42,pt:false,hr:22,w:56,rot:0};
+    var p="", step=360/o.n, f=function(x){return Math.round(x*10)/10};
+    for(var k=0;k<o.n;k++){
+      var a=f(o.rot+k*step);
+      if(o.pt)p+='<path class="gf-petal" d="M100 96 C'+f(100-o.rx*1.3)+' '+f(100-o.ry*0.7)+' '+f(100-o.rx*0.5)+' '+f(100-o.ry*2)+' 100 '+f(94-o.ry*2)+' C'+f(100+o.rx*0.5)+' '+f(100-o.ry*2)+' '+f(100+o.rx*1.3)+' '+f(100-o.ry*0.7)+' 100 96 Z" transform="rotate('+a+' 100 100)"/>';
+      else p+='<ellipse class="gf-petal" cx="100" cy="'+f(94-o.ry)+'" rx="'+f(o.rx)+'" ry="'+f(o.ry)+'" transform="rotate('+a+' 100 100)"/>';
+    }
+    return '<svg viewBox="0 0 200 300" aria-hidden="true" style="--pc:'+col+';max-width:'+o.w+'px">'+
+      '<path class="gf-stem" pathLength="1" d="M100 285 C96 265 100 235 100 200"/>'+
+      '<path class="gf-leaf gf-l1" d="M99 250 C70 250 52 236 46 216 C72 214 92 226 99 250 Z"/>'+
+      '<path class="gf-leaf gf-l2" d="M101 262 C128 262 146 250 152 232 C128 230 108 242 101 262 Z"/>'+
+      '<g class="gf-bloom">'+p+'<circle class="gf-heart" cx="100" cy="100" r="'+f(o.hr)+'"/></g></svg>';
+  }
+  var SM_E='<circle class="sm-d" cx="35" cy="42" r="5"/><circle class="sm-d" cx="65" cy="42" r="5"/>';
+  var FACES=[
+    SM_E+'<path class="sm-i" d="M30 62 Q50 80 70 62"/>',
+    SM_E+'<path class="sm-i" style="fill:#fff" d="M28 60 Q50 90 72 60 Z"/>',
+    '<circle class="sm-d" cx="35" cy="42" r="5"/><path class="sm-i" d="M58 43 Q65 36 72 43"/><path class="sm-i" d="M30 62 Q50 80 70 62"/>',
+    SM_E+'<ellipse class="sm-i" cx="50" cy="70" rx="7" ry="9"/>',
+    SM_E+'<path class="sm-i" d="M36 68 L64 68"/>',
+    SM_E+'<path class="sm-i" d="M32 74 Q50 56 68 74"/>',
+    '<path class="sm-i" d="M27 44 Q35 52 43 44"/><path class="sm-i" d="M57 44 Q65 52 73 44"/><path class="sm-i" d="M36 64 Q50 74 64 64"/>',
+    '<path class="sm-i" d="M27 46 Q35 36 43 46"/><path class="sm-i" d="M57 46 Q65 36 73 46"/><path class="sm-i" style="fill:#fff" d="M28 58 Q50 92 72 58 Z"/>',
+    '<path class="sm-i" d="M27 32 L43 37"/><path class="sm-i" d="M73 32 L57 37"/>'+SM_E+'<path class="sm-i" d="M36 72 Q50 62 64 72"/>',
+    '<path class="sm-heart" d="M35 52 L26 43 A5.5 5.5 0 0 1 35 36 A5.5 5.5 0 0 1 44 43 Z"/><path class="sm-heart" d="M65 52 L56 43 A5.5 5.5 0 0 1 65 36 A5.5 5.5 0 0 1 74 43 Z"/><path class="sm-i" d="M30 62 Q50 80 70 62"/>',
+    '<path class="sm-d" d="M24 36 H46 V46 A8 8 0 0 1 38 54 H32 A8 8 0 0 1 24 46 Z"/><path class="sm-d" d="M54 36 H76 V46 A8 8 0 0 1 68 54 H62 A8 8 0 0 1 54 46 Z"/><path class="sm-i" d="M46 40 H54"/><path class="sm-i" d="M32 66 Q50 80 68 66"/>',
+    '<circle class="sm-d" cx="35" cy="42" r="5"/><path class="sm-i" d="M58 43 Q65 36 72 43"/><ellipse cx="58" cy="72" rx="7" ry="8" fill="#E8737A" stroke="#5B3B12" stroke-width="3"/><path class="sm-i" d="M30 60 Q50 76 70 60"/>',
+    '<path class="sm-i" d="M28 44 H42"/><path class="sm-i" d="M58 44 H72"/><path class="sm-i" d="M40 68 Q50 74 60 68"/>',
+    '<path class="sm-i" d="M27 33 L43 36"/><path class="sm-i" d="M57 36 Q65 26 74 33"/>'+SM_E+'<path class="sm-i" d="M38 68 Q52 64 64 70"/>',
+    SM_E+'<path class="sm-i" d="M34 69 L42 64 L50 69 L58 64 L66 69"/><path class="sm-heart" style="fill:#7FB7E6" d="M80 24 Q88 36 80 42 Q72 36 80 24 Z"/>'
+  ];
+  var gfaces=[];
+  function gSmiley(k){
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="sm-head" cx="50" cy="50" r="44"/>'+FACES[k]+'</svg>';
+  }
+  function gMeadow(){
+    var n=GRAT.length;
+    if(gi===0||gfaces.length!==n){
+      var idx=[];for(var q=0;q<FACES.length;q++)idx.push(q);
+      gfaces=shuffle(idx).slice(0,n);
+    }
+    var s='<div class="gfaces" role="img" aria-label="Smileys: '+(gi+1)+' von '+n+'">';
+    for(var i=0;i<n;i++){
+      s+='<div class="gslot'+(i===gi?' gnew':'')+'">'+(i<=gi?gSmiley(gfaces[i]):'<span class="gdot"></span>')+'</div>';
+    }
+    return s+'</div>';
+  }
+  function renderGef(){
+    var r=GRAT[gi]; gsel={}; gdone=false;
+    var chip=function(n){return '<button type="button" class="nchip" data-n="'+n+'" aria-pressed="false">'+n+'</button>'};
+    var groups='<details class="cat" data-list="ok" open><summary>'+icSpan(FEELIC.ok)+'<span>Wenn Bedürfnisse erfüllt sind</span><small></small></summary><div class="chips">'+FEEL_OK.map(chip).join("")+'</div></details>'+
+      '<details class="cat" data-list="no" open><summary>'+icSpan(FEELIC.no)+'<span>Wenn Bedürfnisse unerfüllt sind</span><small></small></summary><div class="chips">'+FEEL_NO.map(chip).join("")+'</div></details>';
+    $("gbox").innerHTML='<div style="display:flex;flex-direction:column;gap:16px">'+gMeadow()+
+      '<div class="qmeta"><span>Situation '+(gi+1)+' von '+GRAT.length+'</span></div>'+
+      '<div class="scene"><p class="rsit">'+r.s+'</p><div class="speech"><b>Was zu hören und zu sehen ist</b><p>'+r.q+'</p></div></div>'+
+      '<h3>Wie könnte es der Person gehen?</h3>'+
+      '<div class="field"><label for="g-txt" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Vermutung als Frage</label><textarea id="g-txt" rows="2" placeholder="Bist du gerade …?"></textarea><div class="hint" id="g-hint" aria-live="polite"></div></div>'+
+      '<div class="oder">oder</div>'+
+      '<details class="cat" data-gall="1"><summary><span>Markiere passende Gefühle in den Listen</span><small></small></summary><p class="note" style="margin:0 0 4px">Ich formuliere daraus die Frage für dich.</p><p class="qprev empty" id="g-prev" aria-live="polite"></p>'+groups+'</details>'+
+      '<div class="row"><button class="btn primary" id="g-check" disabled>Mal schauen</button></div>'+
+      '<div id="g-res" aria-live="polite"></div></div>';
+    function gSum(){
+      [["ok",FEEL_OK],["no",FEEL_NO]].forEach(function(p){
+        var d=$("gbox").querySelector('details[data-list="'+p[0]+'"] small');
+        var k=p[1].filter(function(n){return gsel[n]}).length;
+        if(d){d.textContent=k?k+" gewählt":p[1].length;d.className=k?"sel":""}
+      });
+      var ga=$("gbox").querySelector('details[data-gall] > summary small'), gt=ALLF.filter(function(n){return gsel[n]}).length;
+      if(ga){ga.textContent=gt?gt+" gewählt":"";ga.className=gt?"sel":""}
+    }
+    gSum();
+    $("gbox").querySelectorAll(".nchip").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(gdone)return;
+        var n=b.getAttribute("data-n"); gsel[n]=!gsel[n];
+        $("g-txt").value=""; gHint();
+        b.setAttribute("aria-pressed",String(!!gsel[n])); gUpdate(); gSum(); gPrev();
+      });
+    });
+    function gPrev(){
+      var pk=ALLF.filter(function(n){return gsel[n]}), el=$("g-prev");
+      el.hidden=!pk.length;
+      el.textContent=pk.length?"Deine Frage: Bist du gerade "+joinDe(pk)+"?":"";
+    }
+    gPrev();
+    var gdet=$("gbox").querySelector("details[data-gall]");
+    gdet.addEventListener("toggle",function(){
+      $("gbox").querySelector(".field").hidden=gdet.open;
+      $("gbox").querySelector(".oder").hidden=gdet.open;
+    });
+    $("g-txt").addEventListener("input",function(){gHint();gUpdate()});
+    $("g-check").addEventListener("click",revealGef);
+  }
+  function revealGef(){
+    var r=GRAT[gi], txt=$("g-txt").value.trim();
+    var picked=ALLF.filter(function(n){return gsel[n]});
+    var names=r.p.map(function(x){return x[0]});
+    var hit=r.p.filter(function(x){return gsel[x[0]]});
+    var other=picked.filter(function(n){return names.indexOf(n)<0});
+    var miss=r.p.filter(function(x){return !gsel[x[0]]});
+    var q=txt?esc(end(txt,"?")):"Bist du gerade "+joinDe(picked)+"?";
+    var li=function(a){return "<ul>"+a.map(function(x){return "<li><b>"+x[0]+"</b>, "+x[1]+"</li>"}).join("")+"</ul>"};
+    var h='<div style="display:flex;flex-direction:column;gap:0"><div class="myq">„'+q+'“</div><div style="height:10px"></div>';
+    if(hit.length)h+='<div class="feedback ok"><strong>Das liegt hier nahe</strong>'+li(hit)+'</div>';
+    if(other.length)h+='<div class="feedback neutral"><strong>Auch denkbar</strong>'+joinDe(other)+'. Ob es stimmt, zeigt nur die Nachfrage.</div>';
+    if(picked.length&&miss.length)h+='<div class="feedback neutral"><strong>Noch nicht dabei</strong>'+li(miss)+'</div>';
+    if(!picked.length)h+='<div class="feedback neutral"><strong>Mögliche Gefühle</strong>'+li(r.p)+'</div>';
+    h+='<p class="note" style="margin-top:12px">Nur die Person selbst weiß, wie es ihr geht. Dasselbe Verhalten passt oft zu mehreren Gefühlen. Mit einer Frage lädst du sie ein, es selbst zu sagen.</p>';
+    var last=gi===GRAT.length-1;
+    h+='<div class="row" style="margin-top:12px"><button class="btn primary" id="g-next">'+(last?"Neue Runde":"Weiter")+'</button></div></div>';
+    $("g-res").innerHTML=h; gdone=true;
+    $("g-check").disabled=true; $("g-txt").disabled=true;
+    $("gbox").querySelectorAll(".nchip").forEach(function(b){b.disabled=true});
+    $("g-next").addEventListener("click",function(){gi++;if(gi>=GRAT.length){gi=0;drawGef();}renderGef();window.scrollTo(0,0)});
+    $("g-next").focus();
+  }
+  renderGef();
+
+  /* ---------- Gefühle zuordnen ---------- */
+  var SMD={
+    0:{ok:["froh","zufrieden","gelassen"],maybe:["zuversichtlich","erfreut"],no:["traurig","verärgert","erschöpft","besorgt","enttäuscht"]},
+    1:{ok:["begeistert","glücklich","erfreut"],maybe:["froh","dankbar"],no:["traurig","genervt","niedergeschlagen","besorgt","gelangweilt"]},
+    3:{ok:["überrascht","erstaunt","verblüfft"],maybe:["neugierig","gespannt"],no:["gelangweilt","traurig","müde","gelassen","enttäuscht"]},
+    5:{ok:["traurig","bedrückt","enttäuscht"],maybe:["einsam","niedergeschlagen"],no:["begeistert","froh","übermütig","dankbar","zufrieden"]},
+    6:{ok:["zufrieden","entspannt","gelassen"],maybe:["erleichtert","geborgen"],no:["verärgert","besorgt","frustriert","angespannt","aufgeregt"]},
+    7:{ok:["begeistert","freudig","glücklich"],maybe:["erleichtert","dankbar"],no:["traurig","genervt","müde","besorgt","bedrückt"]},
+    8:{ok:["verärgert","genervt","frustriert"],maybe:["gereizt","wütend"],no:["froh","zufrieden","gelassen","dankbar","entspannt"]},
+    9:{ok:["verliebt","glücklich","gerührt"],maybe:["dankbar","berührt"],no:["verärgert","traurig","genervt","müde","enttäuscht"]},
+    12:{ok:["müde","erschöpft","kraftlos"],maybe:["entspannt","gelassen"],no:["begeistert","aufgeregt","wütend","verliebt","neugierig"]},
+    13:{ok:["skeptisch","zweifelnd","unsicher"],maybe:["verwirrt","ratlos"],no:["begeistert","dankbar","glücklich","erleichtert","verliebt"]},
+    14:{ok:["verunsichert","nervös","besorgt"],maybe:["angespannt","ängstlich"],no:["begeistert","zufrieden","gelassen","verliebt","dankbar"]}
+  };
+  var SMK=Object.keys(SMD).map(Number), SMROUND=7, smseen={}, smq=[], smi=0, smsel={}, smdone=false, smopts=[];
+  function drawSm(){
+    var pick=shuffle(SMK.slice()).sort(function(a,b){return (smseen[a]||0)-(smseen[b]||0)}).slice(0,Math.min(SMROUND,SMK.length));
+    pick.forEach(function(k){smseen[k]=(smseen[k]||0)+1});
+    smq=shuffle(pick);
+    if($("smpoolN"))$("smpoolN").textContent=SMK.length;
+  }
+  drawSm();
+  function smCard(box,k,pre,post,nextLabel,onAnswer,onNext){
+    var d=SMD[k], sel={}, done=false;
+    var opts=shuffle(shuffle(d.ok.slice()).slice(0,2).concat(shuffle(d.maybe.slice()).slice(0,1)).concat(shuffle(d.no.slice()).slice(0,3)));
+    box.innerHTML='<div style="display:flex;flex-direction:column;gap:16px">'+pre+
+      '<div class="smbig pop" role="img" aria-label="Smiley">'+gSmiley(k)+'</div>'+post+
+      '<h3>Welche Gefühle könnten zu diesem Gesicht passen?</h3>'+
+      '<div class="chips" style="margin-top:0">'+opts.map(function(n){return '<button type="button" class="nchip" data-n="'+n+'" aria-pressed="false">'+n+'</button>'}).join("")+'</div>'+
+      '<div class="row sm-crow"><button class="btn primary sm-check" disabled>Mal schauen</button></div>'+
+      '<div class="sm-res" aria-live="polite"></div></div>';
+    var chk=box.querySelector(".sm-check");
+    box.querySelectorAll(".nchip").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(done)return;
+        var n=b.getAttribute("data-n"); sel[n]=!sel[n];
+        b.setAttribute("aria-pressed",String(!!sel[n]));
+        chk.disabled=!opts.some(function(x){return sel[x]});
+      });
+    });
+    chk.addEventListener("click",function(){
+      var picked=opts.filter(function(n){return sel[n]});
+      var fit=picked.filter(function(n){return d.ok.indexOf(n)>=0});
+      var maybe=picked.filter(function(n){return d.maybe.indexOf(n)>=0});
+      var off=picked.filter(function(n){return d.no.indexOf(n)>=0});
+      var rest=opts.filter(function(n){return !sel[n]&&(d.ok.indexOf(n)>=0||d.maybe.indexOf(n)>=0)});
+      box.querySelectorAll(".nchip").forEach(function(b){
+        var n=b.getAttribute("data-n"); b.disabled=true;
+        b.classList.add(d.ok.indexOf(n)>=0?"fit":d.maybe.indexOf(n)>=0?"maybe":"off");
+        if(sel[n])b.classList.add("pk");
+      });
+      var h='<div style="display:flex;flex-direction:column;gap:0">';
+      if(fit.length)h+='<div class="feedback ok"><strong>Das liegt nahe</strong>'+joinDe(fit)+'.</div>';
+      if(maybe.length)h+='<div class="feedback neutral"><strong>Auch möglich</strong>'+joinDe(maybe)+'.</div>';
+      if(off.length)h+='<div class="feedback neutral"><strong>Eher nicht</strong>'+joinDe(off)+'. Das Gesicht wirkt hier anders. Es kann aber sein, dass du etwas anderes darin siehst.</div>';
+      if(rest.length)h+='<div class="feedback neutral"><strong>Das passt ebenfalls</strong>'+joinDe(rest)+'.</div>';
+      h+='<p class="note" style="margin-top:12px">Ein Gesicht zeigt nur einen Eindruck. Wie es der Person wirklich geht, weiß nur sie selbst. Frag nach.</p>';
+      h+='<div class="row" style="margin-top:12px"><button class="btn primary sm-next">'+nextLabel+'</button></div></div>';
+      box.querySelector(".sm-res").innerHTML=h; done=true; box.querySelector(".sm-crow").hidden=true;
+      if(onAnswer)onAnswer();
+      var nx=box.querySelector(".sm-next"); nx.addEventListener("click",onNext); nx.focus();
+    });
+  }
+  function renderSm(){
+    if(smi>0)focusOn(); else focusOff();
+    var last=smi===smq.length-1;
+    smCard($("smbox"),smq[smi],'','<div class="qmeta"><span>Gesicht '+(smi+1)+' von '+smq.length+'</span></div>',last?"Neue Runde":"Weiter",null,function(){
+      smi++;if(smi>=smq.length){smi=0;drawSm();}renderSm();window.scrollTo(0,0);
+    });
+  }
+  renderSm();
+
+  /* ---------- Überraschungsrunde ---------- */
+  var mxTasks=[], mxi=0, mxpet=[], mxQ=0, mxOk=0;
+  function drawMix(){
+    var keys=Object.keys(QSETS), tasks=[], used={};
+    var order=[]; while(order.length<5)order=order.concat(shuffle(keys)); order=order.slice(0,5);
+    order.forEach(function(key){
+      var S=QSETS[key]; S.pool.forEach(function(q,i){q.id=i});
+      var cand=shuffle(S.pool).filter(function(q){return !used[key+q.id]}).sort(function(a,b){return (S.seen[a.id]||0)-(S.seen[b.id]||0)});
+      var q=cand[0]; used[key+q.id]=1; S.seen[q.id]=(S.seen[q.id]||0)+1;
+      tasks.push({t:"q",key:key,q:q});
+    });
+    shuffle(SMK.slice()).sort(function(a,b){return (smseen[a]||0)-(smseen[b]||0)}).slice(0,2).forEach(function(k){
+      smseen[k]=(smseen[k]||0)+1; tasks.push({t:"sm",k:k});
+    });
+    mxTasks=shuffle(tasks); mxi=0; mxpet=[]; mxQ=0; mxOk=0;
+  }
+  function renderMix(){
+    var box=$("mxbox");
+    if(mxi>0&&mxi<mxTasks.length)focusOn(); else focusOff();
+    if(mxi>=mxTasks.length){
+      box.innerHTML='<div style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center"><div class="flowerwrap">'+flowerFrom(mxpet,150)+'</div><p style="max-width:48ch">Geschafft! Deine bunte Blume ist vollständig. Mit jeder Aufgabe hat sich ein Blütenblatt gefärbt, auch wenn du etwas anders gesehen hast. Welche Aufgabe hat dich überrascht? Möchtest du weiter forschen?</p><div class="row" style="justify-content:center"><button class="btn primary" id="mxrestart">Weiter forschen</button></div></div>';
+      $("mxrestart").addEventListener("click",function(){drawMix();renderMix();window.scrollTo(0,0)});
+      gardenAdd(mxpet.slice());
+      giraffeWalk(mxQ>0&&mxOk===mxQ);
+      return;
+    }
+    var t=mxTasks[mxi], last=mxi===mxTasks.length-1;
+    var pre='<div class="flowerwrap">'+flowerFrom(mxpet.concat(Array(mxTasks.length-mxpet.length).fill("#ffffff")),100)+'</div>'+
+      '<div class="qmeta"><span>Aufgabe '+(mxi+1)+' von '+mxTasks.length+'</span></div>'+
+      '<span class="mxtag">'+(t.t==="q"?QSETS[t.key].label:"Gefühle zuordnen")+'</span>';
+    var paint=function(){
+      var c=randColor(); mxpet[mxi]=c;
+      var pe=box.querySelectorAll(".petal")[mxi]; if(pe)pe.style.fill=c;
+    };
+    var next=function(){mxi++;renderMix();window.scrollTo(0,0)};
+    if(t.t==="sm"){
+      smCard(box,t.k,pre,'',last?"Meine Blume ansehen":"Weiter",paint,next);
+      return;
+    }
+    var S=QSETS[t.key], q=t.q, answered=false;
+    box.innerHTML='<div style="display:flex;flex-direction:column;gap:14px">'+pre+
+      '<div class="statement">„'+q.t+'“</div>'+
+      '<div class="choices"><button class="btn" data-a="'+S.k[0]+'">'+S.l[0]+'</button><button class="btn" data-a="'+S.k[1]+'">'+S.l[1]+'</button></div>'+
+      '<div class="mxfb"></div></div>';
+    box.querySelectorAll(".choices .btn").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(answered)return; answered=true;
+        var ok=b.getAttribute("data-a")===q.a; mxQ++; if(ok)mxOk++;
+        paint();
+        box.querySelectorAll(".choices .btn").forEach(function(x){x.disabled=true;if(x.getAttribute("data-a")===q.a)x.classList.add("right")});
+        if(!ok)b.classList.add("wrong");
+        box.querySelector(".mxfb").innerHTML='<div class="feedback '+(ok?"ok":"bad")+'"><strong>'+(ok?"Genau.":"Hier lohnt ein zweiter Blick.")+'</strong>'+q.e+'</div><div class="row" style="margin-top:12px"><button class="btn primary mxnext">'+(last?"Meine Blume ansehen":"Weiter")+'</button></div>';
+        var nx=box.querySelector(".mxnext"); nx.addEventListener("click",next); nx.focus();
+      });
+    });
+  }
+  drawMix(); renderMix();
+  gardenList=gardenLoad();
+  gardenRender();
+
+  /* ---------- Wolf & Giraffe ---------- */
+  var mode="wolf", wshown=[], wseen={};
+  function drawWolf(){
+    var idx=SCEN.map(function(_,i){return i});
+    wshown=shuffle(idx).sort(function(a,b){return (wseen[a]||0)-(wseen[b]||0)}).slice(0,1);
+    wshown.forEach(function(i){wseen[i]=(wseen[i]||0)+1});
+  }
+  drawWolf();
+  function renderPairs(){
+    $("m-wolf").setAttribute("aria-pressed",String(mode==="wolf"));
+    $("m-giraffe").setAttribute("aria-pressed",String(mode==="giraffe"));
+    $("pairs").innerHTML=wshown.map(function(i){var s=SCEN[i];
+      var text=mode==="wolf"?esc(s.wolf):compose(s.ex.b,s.ex.g,s.ex.n,s.ex.r);
+      return '<div class="card pair '+mode+'"><div class="who">'+s.who+': '+s.title+'</div><span class="tag">'+(mode==="wolf"?"Wolfssprache":"Giraffensprache")+'</span><p>'+text+'</p></div>';
+    }).join("");
+  }
+  $("wmore").addEventListener("click",function(){drawWolf();mode="wolf";renderPairs()});
+  $("m-wolf").addEventListener("click",function(){mode="wolf";renderPairs()});
+  $("m-giraffe").addEventListener("click",function(){mode="giraffe";renderPairs()});
+  renderPairs();
+
+  show(location.hash.slice(1));
+})();
+</script>
+
+</body>
+</html>
