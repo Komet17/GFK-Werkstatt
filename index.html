@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>GFK-Werkstatt</title>
+<meta name="claude:search" content="Interaktive Lernseite zur Gewaltfreien Kommunikation (GFK). Man liest kurze Erklärungen und übt mit Quiz, Smiley-Aufgaben, Situationen zu Gefühlen, Bedürfnissen und Bitten. Pro Runde wächst eine Blume im Garten, in Bedürfnisse vermuten entsteht eine persönliche Bedürfnis-Wolke. Ruhiges, helles Design in Blau und Gelb, auch als Lernspiel oder Übungswerkstatt gedacht.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap">
 <style>
@@ -180,6 +181,7 @@ td:first-child{font-weight:600;color:var(--wolf)}
 .seg button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;padding:10px 20px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"].w{background:var(--giraffe);color:var(--on-giraffe)}
 .seg button[aria-pressed="true"].g{background:var(--accent);color:var(--on-accent)}
+.gkopf{display:block;height:40px;width:auto;margin:-2px 0}
 .pair .tag{color:var(--muted)}
 .pair.wolf{border-left:4px solid var(--giraffe)}
 .pair.giraffe{border-left:4px solid var(--accent)}
@@ -318,6 +320,61 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
 @keyframes gsp{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.giraffe-run{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.startflower{animation:none!important}}
+  .wrapup{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--giraffe-soft);border-left:5px solid var(--accent)}
+  .wrapup .wq{font-size:1.05rem;line-height:1.5;margin:0 0 4px;font-weight:600}
+  .wrapup .wsrc{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+  .wrapup .wask{margin:0}
+  .ncloud{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;align-content:center;justify-content:center;height:340px;overflow:auto;padding:14px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin:10px 0}
+  .ncloud span,.gwin.nw span{border-radius:999px;padding:.05em .6em;background:var(--bgc);color:var(--c);line-height:1.35;font-family:var(--font-display)}
+  .ncloud span.v{writing-mode:vertical-rl;transform:rotate(180deg);padding:.6em .05em}
+  .ncloud span.new{box-shadow:0 0 0 2px var(--accent)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ncloud span,:root:not([data-theme="light"]) .gwin.nw span{background:var(--bgd);color:var(--cd)}}
+  :root[data-theme="dark"] .ncloud span,:root[data-theme="dark"] .gwin.nw span{background:var(--bgd);color:var(--cd)}
+  .chest{display:block;width:130px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));transition:transform .2s}
+  .gtoggle:hover .chest,.gtoggle:focus-visible .chest{transform:translateY(-2px) scale(1.04)}
+  @media (prefers-reduced-motion:reduce){.chest{transition:none}.gtoggle:hover .chest{transform:none}}
+  .gwin.nw{display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:3px 5px;padding:8px 14px;background:var(--surface)}
+  .gwin.nw span{font-size:.82rem;font-weight:600;padding:.05em .55em}
+  .wrapup .nrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .ncats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .ncats button{min-width:0;display:flex;align-items:center;gap:6px;text-align:left;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:.82rem;hyphens:auto;overflow-wrap:normal;cursor:pointer;min-height:48px}
+  .ncats button:hover,.ncats button:focus-visible{border-color:var(--giraffe)}
+  .ncats .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bgc);color:var(--c)}
+  .ncats .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ncats .ic{background:var(--bgd);color:var(--cd)}}
+  :root[data-theme="dark"] .ncats .ic{background:var(--bgd);color:var(--cd)}
+  .ncats .tl{display:flex;flex-direction:column;min-width:0}
+  .ncats .tl small{font-size:.72rem;color:var(--muted)}
+  .ncats .tl small:empty{display:none}
+  .ncats .tl small.sel{color:var(--giraffe);font-weight:700}
+  .ncats.lcats button{min-height:56px}
+  .modebtn{background:none;border:none;color:var(--giraffe);font:inherit;font-weight:600;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .mine-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px 26px;margin-top:18px;text-align:center}
+  .sky{position:relative;height:330px;border-radius:12px;overflow:hidden;margin:10px 0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 1px,transparent 1.5px) 0 0/46px 52px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.14) 0 1px,transparent 1.5px) 0 0/61px 47px,linear-gradient(180deg,#0E1A3A,#25386B);border:1px solid #1B2C58}
+  .sky .st{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;transform:translate(-50%,-50%);pointer-events:none}
+  .sky .st svg{display:block;animation:twk 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px var(--gl))}
+  .sky .st span{font-size:.76rem;color:#E8EEFF;white-space:nowrap;font-weight:500}
+  .sky .st.hi span{font-weight:700;color:#fff}
+  .sky .st.new svg{filter:drop-shadow(0 0 9px #fff)}
+  @keyframes twk{0%,100%{opacity:.8}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.sky .st svg{animation:none}}
+  .skywin{display:block;width:120px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));transition:transform .2s}
+  .gtoggle:hover .skywin,.gtoggle:focus-visible .skywin{transform:translateY(-2px) scale(1.04)}
+  @media (prefers-reduced-motion:reduce){.skywin{transition:none}.gtoggle:hover .skywin{transform:none}}
+  .qcard{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;column-gap:12px;row-gap:6px;align-items:start;max-width:46ch;width:100%;padding:14px 14px 14px 14px;border:1px solid var(--line);border-radius:16px;background:none;margin:-10px 0 22px}
+  .startq{margin-top:10px}
+  .qcard .startflower{width:32px;height:32px;margin-top:2px;grid-column:1;grid-row:1}
+  .qcard .startflower.fr{grid-column:3}
+  .dayq{display:contents}
+  .dayq .dt{grid-column:2;grid-row:1;text-align:center;font-size:.95rem;line-height:1.5;font-weight:400;font-style:italic;margin:0 0 4px}
+  .dayq .ds{grid-column:1/-1;grid-row:2;text-align:center;font-size:.85rem;color:var(--muted);margin:0}
+  .fbh{display:flex;align-items:center;gap:7px}
+  .fbh svg{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gcap{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+  .gcats .gcap:first-child{margin-top:0}
+  details.more{margin-top:10px}
+  details.more>summary{cursor:pointer;color:var(--giraffe);font-weight:600;padding:6px 0}
+  #p-quellen h3{margin:18px 0 6px}#p-quellen h3:first-child{margin-top:0}#p-quellen p{margin:0 0 8px}
 </style>
 
 </head>
@@ -334,13 +391,13 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menulist" aria-label="Menü"><span class="burger" aria-hidden="true"></span><span class="sr" id="menulabel">Start</span></button>
     <div class="menulist" id="menulist" hidden>
       <button type="button" class="menuhead" id="t-start" aria-current="page">Start</button>
-      <button type="button" class="menuhead" id="t-wissen">Wissen</button>
+      <button type="button" class="menuhead" id="t-wissen">Wissensschätze</button>
       <button type="button" class="sub" id="t-zuhoeren">Zuhören verbindet</button>
       <button type="button" class="sub" id="t-schritte">Die 4 Schritte</button>
       <button type="button" class="sub" id="t-listen">Gefühle &amp; Bedürfnisse</button>
       <button type="button" class="sub" id="t-wolf">Wolf &amp; Giraffe</button>
       <button type="button" class="sub" id="t-stolper">Häufige Stolpersteine</button>
-      <button type="button" class="menuhead" id="t-ueben">Üben</button>
+      <button type="button" class="menuhead" id="t-ueben">Meine Abenteuer</button>
       <button type="button" class="sub" id="t-quiz">Quiz</button>
       <button type="button" class="sub" id="t-mix">Überraschungsrunde</button>
       <button type="button" class="sub" id="t-smiley">Gefühle zuordnen</button>
@@ -348,6 +405,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
       <button type="button" class="sub" id="t-raten">Bedürfnisse vermuten</button>
       <button type="button" class="sub" id="t-bitten">Bitten üben</button>
       <button type="button" class="sub" id="t-umwandler">Satz-Umwandler</button>
+      <button type="button" class="menuhead" id="t-quellen">Quellen</button>
     </div>
   </nav>
     </div>
@@ -357,6 +415,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   <!-- 0 Start -->
   <section class="panel" id="p-start" role="tabpanel">
     <div class="startbox">
+      <div class="qcard">
       <svg class="startflower" viewBox="-100 -100 200 200" width="84" height="84" aria-hidden="true">
         <g><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(8,75%,72%)"/></g>
         <g transform="rotate(51.4)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(38,85%,68%)"/></g>
@@ -367,20 +426,33 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
         <g transform="rotate(308.4)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(325,70%,76%)"/></g>
         <circle class="fcenter" r="20"/>
       </svg>
+      <div class="dayq" id="dayq" hidden></div>
+      <svg class="startflower fr" viewBox="-100 -100 200 200" width="84" height="84" aria-hidden="true">
+        <g><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(8,75%,72%)"/></g>
+        <g transform="rotate(51.4)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(38,85%,68%)"/></g>
+        <g transform="rotate(102.8)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(90,50%,68%)"/></g>
+        <g transform="rotate(154.2)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(170,50%,66%)"/></g>
+        <g transform="rotate(205.6)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(205,70%,72%)"/></g>
+        <g transform="rotate(257)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(265,60%,76%)"/></g>
+        <g transform="rotate(308.4)"><ellipse class="sp" cx="0" cy="-52" rx="22" ry="40" style="fill:hsl(325,70%,76%)"/></g>
+        <circle class="fcenter" r="20"/>
+      </svg>
+      </div>
       <h2 class="startq">Was magst du heute tun?</h2>
       <p class="note">Such dir einfach etwas aus. Du kannst jederzeit wechseln.</p>
       <div class="bigchoices">
-        <button type="button" class="bigbtn know" data-go="wissen"><span class="bt">Wissen</span><span class="bs">Nachlesen und verstehen</span></button>
-        <button type="button" class="bigbtn practice" data-go="ueben"><span class="bt">Üben</span><span class="bs">Ausprobieren und formulieren</span></button>
+        <button type="button" class="bigbtn know" data-go="wissen"><span class="bt">Wissensschätze</span><span class="bs">Nachlesen und verstehen</span></button>
+        <button type="button" class="bigbtn practice" data-go="ueben"><span class="bt">Meine Abenteuer</span><span class="bs">Forschen und probieren</span></button>
       </div>
     </div>
     <div class="garden" id="gar-start" hidden style="text-align:center;margin-top:22px"></div>
+    <div class="mine-row"><div class="nwolke" id="nwin-start" hidden></div><div class="nwolke" id="sky-start" hidden></div></div>
   </section>
 
   <!-- 0a Wissen -->
   <section class="panel" id="p-wissen" role="tabpanel" hidden>
     <div class="row xl"><button type="button" class="back" data-go="start">← Zurück</button></div>
-    <h2>Wissen</h2>
+    <h2>Wissensschätze</h2>
     <p class="note">Nachlesen, verstehen, vergleichen.</p>
     <div class="links">
       <button type="button" class="rowlink" data-go="zuhoeren"><span><b>Zuhören verbindet</b><small>Lausche, bevor du antwortest</small></span><i aria-hidden="true">→</i></button>
@@ -394,7 +466,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   <!-- 0b Üben -->
   <section class="panel" id="p-ueben" role="tabpanel" hidden>
     <div class="row xl"><button type="button" class="back" data-go="start">← Zurück</button></div>
-    <h2>Üben</h2>
+    <h2>Meine Abenteuer</h2>
     <p class="note">Ausprobieren und selbst formulieren.</p>
     <div class="links">
       <button type="button" class="rowlink" data-go="quiz"><span><b>Quiz</b><small>Sieben Aussagen sortieren und eine Blume färben</small></span><i aria-hidden="true">→</i></button>
@@ -422,7 +494,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <p class="note">Die Formel ist ein Gerüst, kein Skript. Sag es gern in deinen eigenen Worten. Wichtiger als der Wortlaut ist die Haltung: Du willst verstehen und verstanden werden.</p>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Quiz</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Quiz</button></div>
     </div>
   </section>
 
@@ -453,7 +525,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
     </div>
   </section>
 
@@ -486,7 +558,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="zuhoeren"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Zuhören verbindet</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="bitten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bitten üben</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="bitten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bitten üben</button></div>
     </div>
   </section>
 
@@ -540,14 +612,14 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <div class="row"><button type="button" class="btn" id="bpick" aria-expanded="false" aria-controls="blist">Situation wählen</button><button type="button" class="btn" id="brand">Zufällige Situation</button></div>
     <div class="scen" id="blist" hidden></div>
     <div id="bwork" hidden>
-    <h3 id="btitle" style="margin-top:4px"></h3>
-    <p class="rsit" id="bsit"></p>
-    <div class="wolfline"><b>Der erste Impuls</b><p id="bimp"></p></div>
     <div class="card" style="display:flex;flex-direction:column;gap:16px">
-      <div class="field"><label for="f-bit">Deine Bitte <span>Was wünschst du dir ganz konkret? Stell sie als Frage.</span></label><textarea id="f-bit" rows="3"></textarea><div class="hint" id="h-bit" aria-live="polite"></div></div>
+      <div class="qmeta"><span id="btitle"></span></div>
+      <div class="scene"><p class="rsit" id="bsit"></p><div class="speech"><b>Der erste Impuls</b><p id="bimp"></p></div></div>
+      <h3>Welche Bitte steckt dahinter?</h3>
+      <div class="field"><label for="f-bit" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Bitte als Frage: konkret, machbar, positiv</label><textarea id="f-bit" rows="3" placeholder="Wärst du bereit, …?"></textarea><div class="hint" id="h-bit" aria-live="polite"></div></div>
       <div class="row"><button class="btn" id="bshowex">Beispiel zeigen</button><button class="btn" id="breset">Neu anfangen</button></div>
     </div>
-    <div class="row"><button class="btn primary" id="bnext">Weiter zur nächsten Situation →</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="bnext">Weiter zur nächsten Situation →</button></div>
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Nachlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
@@ -565,7 +637,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="wolf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Wolf &amp; Giraffe</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
     </div>
   </section>
 
@@ -591,7 +663,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="bedliste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Bedürfnisse</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
     </div>
   </section>
 
@@ -603,8 +675,24 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <div class="card" id="needbox"></div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="gefliste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="raten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bedürfnisse vermuten</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="raten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bedürfnisse vermuten</button></div>
     </div>
+  </section>
+
+  <!-- Quellen -->
+  <section class="panel" id="p-quellen" role="tabpanel" hidden>
+    <h2>Quellen</h2>
+    <p class="note">Woher die Gedanken und das Modell stammen.</p>
+    <div class="card">
+      <h3>Das Modell</h3>
+      <p>Die vier Schritte (Beobachtung, Gefühl, Bedürfnis, Bitte) und die Bilder von Wolf und Giraffe gehen auf die Gewaltfreie Kommunikation von Marshall B. Rosenberg zurück. Sein Hauptwerk heißt „Gewaltfreie Kommunikation: Eine Sprache des Lebens“ (Junfermann Verlag), im Original „Nonviolent Communication: A Language of Life“.</p>
+      <h3>Der Gedanke des Tages</h3>
+      <p>Die kurzen Sätze von Marshall B. Rosenberg stammen aus der Zitatsammlung des Center for Nonviolent Communication (englisch). Ich habe sie frei ins Deutsche übersetzt, sie sind also keine Wortlaute aus einer deutschen Ausgabe.</p>
+      <p><a href="https://nonviolentcommunication.com/resources/mbr-quotes" target="_blank" rel="noopener">Marshall Rosenberg’s NVC Quotes (CNVC)</a></p>
+      <h3>Situationen, Beispiele und Übungen</h3>
+      <p>Die Situationen, Formulierungen und Aufgaben der Werkstatt sind frei erfunden und für diese Seite geschrieben. Die Listen zu Gefühlen und Bedürfnissen sind eine eigene Auswahl im Sinne der GFK, keine Abschrift einer bestimmten Liste.</p>
+    </div>
+    <div class="navblock"><div class="row xl"><button class="btn know" data-go="start">Zur Startseite</button></div></div>
   </section>
 
   <!-- 3c Überraschungsrunde -->
@@ -658,13 +746,13 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <p class="note">Dieselbe Situation, zwei Sprachen. Die Wolfssprache wirft vor und fordert. Die Giraffensprache beschreibt, fühlt und bittet. Schalte um und frag dich: Wie würde ich das hören?</p>
     <div class="seg" role="group" aria-label="Sprache wählen">
       <button class="w" id="m-wolf" aria-pressed="false"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 5 L18 14 H30 L41 5 L42 22 C42 34 34 43 24 43 C14 43 6 34 6 22 Z" fill="#8d97a6"/><path d="M10 10 L16 15 L10 20 Z M38 10 L32 15 L38 20 Z" fill="#4f5868"/><path d="M6 26 L13 28 L7 33 Z M42 26 L35 28 L41 33 Z" fill="#d9dee6"/><path d="M16 29 C16 23 32 23 32 29 L29 38 C27 42 21 42 19 38 Z" fill="#e8ebf0"/><path d="M20.5 29 H27.5 L24 34 Z" fill="#1d2330"/><path d="M24 34 V37 M21 38 Q24 40 27 38" stroke="#1d2330" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M11 18 L20 21" stroke="#4f5868" stroke-width="2" stroke-linecap="round"/><path d="M37 18 L28 21" stroke="#4f5868" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="23" rx="3.4" ry="2.2" transform="rotate(14 16 23)" fill="#f2c14e"/><ellipse cx="32" cy="23" rx="3.4" ry="2.2" transform="rotate(-14 32 23)" fill="#f2c14e"/><circle cx="16.4" cy="23.2" r="1.1" fill="#1d2330"/><circle cx="31.6" cy="23.2" r="1.1" fill="#1d2330"/></svg>Wolf</button>
-      <button class="g" id="m-giraffe" aria-pressed="true"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 47 L23 20 L35 22 L38 47 Z" fill="#f1c15a"/><path d="M35 22 L40 47" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="29" r="2.6" fill="#c9822a"/><circle cx="32" cy="37" r="3" fill="#c9822a"/><circle cx="26" cy="41" r="2.4" fill="#c9822a"/><circle cx="31" cy="26" r="1.8" fill="#c9822a"/><path d="M23 8 L22 2 M29 9 L31 3" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="2.4" r="2" fill="#8a5a2b"/><circle cx="31" cy="2.8" r="2" fill="#8a5a2b"/><ellipse cx="35" cy="13" rx="5" ry="2.3" transform="rotate(-25 35 13)" fill="#e6a93b"/><path d="M9 17 C8 11 15 7 23 8 C31 9 36 14 34 20 C32 25 22 25 15 23 C11 22 9 20 9 17 Z" fill="#f1c15a"/><ellipse cx="11.5" cy="18.5" rx="5.5" ry="4.4" fill="#f7dfa6"/><circle cx="9.5" cy="18" r="0.9" fill="#8a5a2b"/><circle cx="13" cy="19.5" r="0.9" fill="#8a5a2b"/><circle cx="21" cy="14" r="1.8" fill="#1d2330"/><circle cx="21.5" cy="13.4" r="0.55" fill="#fff"/><circle cx="27" cy="17" r="1.5" fill="#c9822a"/></svg>Giraffe</button>
+      <button class="g" id="m-giraffe" aria-pressed="true"><img class="gkopf" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAACgCAYAAADZwJgjAABi+UlEQVR42u2dd5hdV3X2f3ufduuUO3000qiOepcsN1lykzvGRTY11BgnJJTkgxCCESIQQkISWiCE0AKmWO7GWMa2rMFNVu+9TNP0euf2c87e3x/nzlgGAyaJG/Z9nvvYj+Tx3LvXWWWv9b7vEry6XlIKoabMnj39xImWC2c2VP/92fNn12zeuqtj3oIFNZFItPfhRx+7o7KycqIVCv2wb3DEGuw+fS/gF39eAPql/oyA4lX+Ml5NRhWgNExrmljX/PY157995qT62HUXryRkmyVLmxqNc+c3lfQNDp1z61uum7Nr7763XrRs/k2haPRc3zBbympq/OTgYLJo3JfiZQJaCKHXrVsnodlobX3JH6LXvGFtIYQ3b/78d527eMHPk8ODFZefu0TVViREZ08ftYlSrd2CGBke1isWzdVTJjeqSQ31YuXiedSURqcdPtHynkQseokwrB/MmDGDrq4u/o88VxTfUkrhg6CiouL2np6e/JYtXYfPMDgvQ6R4zRlWCiE8rXV5JBL53F+uvXzm5KpybySZMtKpJJnUKIMDg8JXPkIaIpVMiqHBQTlj2jShpRSlsZhatWSeV1NeWv/Ilh2DLadOPfV/cMiiaDAlhMAwDK0U71mxYtlHFy5Y+I7HNm1+eNKkxlsvvHD1ycOHD/cWf594w7DF1y233GLt3LnTr0xUfvBNl19yZ1NdYhaZUYTAKORyZNJpspk0hUKeXDZHNp2mUCiQTo0yPDBAJjWK1oiyykpRGY+qUx3dS0byhY4pjfVWf/9gdzEf6v9hslcLFixcLaX87sTGxktXLlt426pFsxfOmzGlEI6Errz6skvOaWntuLS2tnZBJBrV/f39R9euXWscPHhQv54NKwB7x44dbiQSuewdV1/04+svWB6Nm0KOjCTFyMhIYNRshnw+j+d5eK5PwS1QKOQpFFzSqRTK91Ceh+v7Ihp2ZF6Y0f1HT94YMu2tA4ODu4rfT/0hYXft2rWGl0pN7h8eedPUhrrb3nXVhefOqE0suOaCs/yqshIdsaR1zvxZluXnPds0qiY3zVz68KZfPeDmc60HDx4srFq1ymhtbdWvW481DMP/8be/eXF3R+u333HVxfHjJ0/q4eFhmc1kyGdz5PI53IKL0hqlNJ7v4XkeSinQGqUUQghiJSUoX6E8j4NHj+spkyZq7PCn3vWuloHVq9fp5uZm/SKNqtetWye/8Y1vqPlLl31j+dIlt82tLa2b2VCjYpGIHhweMVylpe2EyObyGrSxsGmK2rv/ULazt2/ywvlzbznV2vbd97znPe7r0WOF1lrceeedExvq67+UyWa+Mn9idVkIX+RzeVnI5xlNJsnn8riui68UumhEz/PQquh8QhQzmsCybcLRKEjJBecs99s7Tht1NVUP/OO/7jm2Gozm1lb1Iq4vesGCBVOOHDnyiBMOz1q5bNE7/uzGK2R6oEck0xnp+b4UUuAWCmitkAKhtWA0kxWzJtVZYceaKAyz9tDe3ef1j6QbJ0+u6zt9urv/f5MK/i/uZC+rYYUQWilVMjQ8fNZwcuRgWon2p/cdoa2rF9/z8FwPz/fQWqOVwvf98bfSGq1BKR+tg/NyXRffdfF9H6Qh7VBIP/7s7g8vWLDgfFavVr/vO65atUped911Db0Dw+fd+q63L/3T66746MxEKLyleZORzeZEPpMlk0qRSaXIptOMjgzjugU8Nw+AkibzZ05XMUPrurLoRe/+k7d/dt++I5O01uIVON9XzGM1QH9/f9/Q8PB/HDpy7AdpEerWQl7z1PZdYvakOpHNZPH9wHBaa9AaDWitkUIGzioElmVhOyEikQi242DbDqFoXDTW1/hzZzU1bd9/tPynP/3JT4s577d5rdHa2uoXcrl/bO9of9ObLz6/ZmZNmRro75Wu54lCvjCeAsbSQiweBzSe62IYBuFYCeUVFWLhnFmiOu64j216XKUxf/kXH/zgvp/97EaxYcMrU0yZr0AoZsWKFXHDML554w3XrzaSvbVdJw7L86asppDPIw2JNIwglz7/ToTWCqUFhgAhJIZpFMOARJoGvu9TFouKPfsP+CdPHv+hEILfkWMFoBcvXtzY0tJS+qfvf9/ZM6ZM8g/teNZASJTSKF/hez5KqyDPez4QpAatNUiJ7TgIYZDzPPCVuWROE33Dye8Upk9/66OPll9f7IqJlzskvyKhItXZadqOs7yuproqOZoSZfE4tmXiK4VpWhiGPOPaIZFSIqQEIYLSVUhE8d8N0wQBUkikELq3v1/+4L5f+mY0epAgXP8uw6qa8vJovlC4aVJdtS/cvPSVAiHwCi6+H6QF1/VwXZd8Pkd7axsjI0mccAQpTYRhYpgmUoAWUkyfNlX/6Q1XhkoioYVP7dxZ+0rdb19uw2ohBIdOnx5s3rx5wa0f/NDGp7btxFdKqeLxm6aJIQ0Mw8A0zee/DRNDFo0qBFbxIRgL257niWgkzIL5821DiPIzDPhCLwWYGzdtOlhTV/eNudOnGP293b5pmkgh8f3AmJ7nFd8ubqFAPpdjeGiI5MgIoEkODZJKDuO5HkJAvuAKywn7FZVV4VRfX6UU4hVpXrzsHrtu3ToBUFlZOedtN994zfuuv0JXVSSk5TiEwuHg6TcMTMvCsiyMMwxr2RahSBjHcYhEI9iOjVYKoTVaCGzHVic7ukRvT3fb7Esu2a2CAuZ3VcVKay1OHT/+r3fec99QKBQyPbeg8/ncc+FWF11bKZRSSCN46EaTSYaKTZKhvj5SyREEAuX7KM81KsvjsrW19egr1W582Q27fv16rbWWixcvPnLvA7/YcsejT8nO3j4fBIZhFj1WYhgSw7IwDQMpJbZtE4/Hqaqqpqq6img0hmU7OKEwdjhMLBajKpFQ2/Yd0lv3Hvz8Ez/879xNN4nfd93QQgje8Y7rsnf+4pfHH3xiW3rq9CZtOyGEEDihME4oVAy1Z6QEQPmKdGoUt5BHa4VbKOC6BQzTFFLgT6ytScRKS6/Qr9A5v1LluOrr64uEQo7X2DS7e3d3yth18KiOhkPj3iqlAVqh0YRCIUzTJB6PEwqHCYUjOOEwoUiEWEkZpeUJ+oZHOXGqxawqLxVlZWVPa6WBtfyeMCgAWlr6YomKiu+LUMSdMnO2jJeWaicUIhQOYztOMXIYCCnRSlEoFCjkc+SyOfL5fFC8GQZu3gUhEYYhk0MD+Fq3vO46T729vZmhoaHvPf3MljueffqptzfVlEa8Qn7srgsCBAIpJIZpUlJaQjgcRhgmlmUTjkSoqKpmwsRJNNTV8tT23erL/71hSNjhNjsU/lJHR0fhpptuUr9mxF/3YA3Itra2warKyrZcLv8xQ/tmImqLVCodDBK1xld+sUr2Ub6PYQQVuOVYlJWXn2F8C9CYAnWkvUdu3b1vH0pt1VobL/cM9xW7QCulpNZaCCGiBw4cqC6YYWlYNqZl4oTDhMNhItEIsZI4iYoKItEohmmRKC+jpLSE0vIEDRMb2LZnLz+9/yHfdExpxyKf3bZ3/9e2bduWFEKIW265pXTx4sX1ZxhU/bYi6uTJk3079h95b9pD19ZNUHbIQRZzplYKIcAwZNAFc1201pSWlmFZ9hmPicLzXC2EkD0DQ+nqqiotxPjveF2E4rH8ps8///yBY20d7/73nz1wX2JCowg5jm87DvFoVEVjMSKxGJZtY1smsUiY/SfbsWNxvv/AY9z18K84NZinqmm29M2cevIXX/9EJBRZqD+tJaB+9rOf/WdLe/tbAFVaWlq+cOHCyYBctWqVeWaIXrVqFUIINaG26qxTPQPiZHe/X19bS1l5GdIIqnDDMLAsG9uxAY1t21i2XWyYgEajlI8lpWg73cXRE6eikVBoo++/MmCLV9SwAE8++WRfy8mTPyhPlB/MZtM9VTU1clLjJN05kpG5XB7HsqgqL1V7T3QwlC2w+1gb//QfP+LCS1biRhzOOnsJH/v4O8Q/fPIWXVNXVTtvzvRzWY+aM2fOohVnnXXTW669snfi3LnTJk6a9FQmk/uYEEI1Nzd7QghdbPvR3Nys1q1bJ8OWteGOO++6u6K6TiYqK5XSGsuyCIcjOI6DZVvFfzoopejr6SadSgf9bD+omg2BbjndpQuK9kRJSeMZw/rX3aBdrFq1yiybMGFPy+HD7121fGHpka4B77sPNh+cN2dWTXVlBYe6h8TRnmGOtXXw8Y+8lQmTa7jqkgW8533XsHBqFbmBLnJ5Xzoh089l/ZoHH92y8+o1F31sSl1V046du1ZNjNkfTMRjE1rbO2auunD13MaJk96qofIjH/nItluWLrV2dHUpwHh227bWmdOnn1NQ6tzU8KBfVRKVmVwOacjg2iMFUkoMw8QwDUzTwvM8SkpKicZjCAQGvuofzciOkcx7nn322YeKM1r/dYmgaG9v908cOlR+1ZVX/M2CJUvtf/2vn35qaGSwr71veHmosjb9/TvuPnn1ZcuqUumU/uu/uFmsvugsEpEobjqNUn5QYBkSv5AXy89dlj7eMjpijfa9Jd17Wra3d0QumDPZieKphrJoSOTSC2ZMmTR3MOv2XXzD+5q/e89PMgJoaW1l6dKlZll5+cEDh4+GV59/7rKIKVQmnZamUWxdIjDMwKiWZeM4DrGSUmLxOJFoFNO2yWZz/PN3bpfHW7v+s5DLnDp48KB8Xdxjf1v/2DTN2nhlTeSbP77nqR27d/zjhLq6hzOjyY23//hnP6mpKL37z99zLXd97/O+UIJk1yDZTA7f1+NHpgFDGmKouzO0b9fWW2K4ViJkiKvOXqiFYeny8nLZOKFOz59c6ydPn/Ii+ZF3pQ5tPnLxxRdvtEuqpgshVCwW083NzS1zZs+e1JfT8v5NT+nyslIM0yIUCge53nYIhSOEinfcaDwW9LY1KN/X4bIKYYRiXV4udWqst/F6GAK8YK7VWtPQ0DD6ne98tzmTybxz3bp1cv369Q8tW7YssmDRou4Pvf+Kv544oQ7lukIIME2j2HEKLKrRuK5LKBrn2Sd3m9NqKs3SsMPwqEuu4ArbFkjDACmFC8bkiRNorK8DdHXlxCmXJft7fp6vXrS0uqwsp7WWS5Ys6Tt+9Ej3pz7wjirLy2lXC+F7LrbjgChWylpjWTamaRGJRnAcW3u5tDd96Tlm7YS7fnbs2LFTn1m3zmT9eu/1Vjyded2gpaXlSGdn5+qhoaH2zZs3yzvuuMM4ePBo+to1y++/5Ipzr8uMpPB835BSBndcKRBSoNEY0qSkIoEojXGibYDKsKl95RONRTEMAyGCYYIgmPF6no8dDoNp654TR/IrZjbO3PvIIzdt2LDBnzt3rrl796531dbWHT/cNWTsP9nuV5SVYFsWlVWVJKqqCUWihCIRnJCDUB65bIatO3aIURzr549sFju2bimTUrJ+/fpX7FBfDR57puuOVan6ySee8H2l2gf6uxJ+MqW11kJoUMUZrfI1WiuckE1X9yD/+cP7+cAH307B1YwODYq6sgZ8LbAdB+0/h8TQSqME9PQPEg05wisUnDddewNOQ9N3vvf9H4weOHDgLiGE0Tcw8Hf/9q0fXFxZEv7kZecu1detWS327T9IbU0VVVUV5LMZLNshXjNBf/jTXxT7Dx48fs4FqxxTIOfMmfOlrVu3CiGE/4Zhn98sV8F4vabl8PH2TgPqxdiU5Nf6Rm6hQLwkxtPb9tPxqa/ScqKT+dUleL4CIZFCoiR4rotSKmhXomk53a13nWgXpYnygX2Z+58tr6gsjcfjFwB3NTY2Vo2kUrFV58xLdXQPmiWNc7ynj3eaO460cm1NHUf3HSarBDe+7U/40Cc+pT74528z7rnv4d179h/dUCgUmvr7+w8IIYwzGAqvy1D8gga+7bZPS+hJn2rtOpLLZrEdS40hKZTSwdXDlPi+Ih6L8eXP/z8yI2nOb5pIxLbwi16az+ef9yAIIfA0zJ1cz1Ur5uuQlN7PNz7y4A9/+MNLW1tbP2RIqUtKSvLzZ0764u3f/+zf//Nt79UnD281br55BR/5sxv42WNb8cpKONzdx5e/+TXOXlRr/OnbLtAP/Pgfr/3C5z/lDA4Ofu6OO9a+okZ9tVE8fu3VbLS2ovKumn71ZedcUF9bqfL5ghSA9hmHyAgEuUyahvoKwtEID2/ewYTyOK7rgdYYxavKGDBOCIlpGgjDEGUlMTG1ujQ2d2rDVTUTGt43kissvGDZsp1PPftsz3lnzf3bG69enaiMx/TNb75AVlbEsfGIWB4f+fDNhHWeNSvn864/fQvp/hEl8MxPrv/axOMnW79zx5y1rH9x6MjXncfS3BwYrr9/5Eh33yDYVjEPj7dl8f0AsmKYBhLNNW++lIqp04nWTKC0tATLtoP+rRsMyX0/gLa4rhtMaVwXYdq6tiTmXTynsXZSVeKmU8M5AFnIFzxcV/tak8kUSA1nqKxI8K53XMvo6X7etOYCFsyZyXBbF9GIo3sHsxxv6XoaUKs3b37Fz1W+ej02mJWapnX80LFWjcDwPRWEUyOoiFHBANw0Lb75g/uZtehatm/dyY59BxkaGkKI4JojDYltW8HA3raDobnvkc9myWXSwtXaHBoYcM+aUmO5I10fAPyQEypVINBKSFNimhLX9RgZGEZIyUgyRTabw7RMMA1G0z7hSEnh1XJ45qvYsAogmx3du2f/qV58VYPSGkMLaRpFoJki5Fg4pTFS2QLXX7wKK5tidHgQxwmhlUKaBpYR9PyVDnoFXiFP9/Ao5fEovu8RAexwxJzgOOLSlef8+cBIeuT6ay4ol2FH+/3DQhoGsjhGNA0DrXQA0Rl7wAyBwkdpnX/DsC/CY33fF0KITFfvSFshna8xLVNpMLRWhEM2sjJMe+tp9jxzkL2Huxjp7mJORRhDSqRpFpGNQf/HsU1GkqN4uQztQylOjWSZXHCZVl+F6/rYZkEc7x1k/2CuNDWa+sfDp/qp2X5QLJnfhMrnGU0HPeMiTv25YkwK0BAOWQitXjXn+WoOxdx0000SoL9/6HQ6kwOttW0ZROor6clk+Zev/oSvfvUn9He1s2bpVDpH8sxZdi5VlQkcQ+IWChhC4Hse+461IJWHEy+jduYc1n/qw6QyGfpGRtl08ATH2jowpc+ieY1suP2r5JJpvv5P/8anP//vbD3UQml1OfFIKMA8ownmrMWWpudjmwbpdMp+w2N5USgLATAwODSilCJaV0lLayf33/EQh7dt4+plk/nIOxdgxKMMdg0grptN84Gj1JRWcvT4XuZMrGRwaIQHtuxh6pQJDLVkONDRzwM/+SKhmIM0Je39g/zjp2/lG9+7h0TYxi9kuPZNK6ky81xd34VZFuZHP/wO9z84lSsvW8X5i5vwPI90OothGvheABtODg8RjYb1GzTKF/GaPHmybG1tZcmiRe+6/oYbZn3rOz9WG+++Ty4oyfDBaxYwZ3oN2XSG/PAwIdtgybx6ZlX66PRplIDH9rZRNamWmbOn0jOUZO3NVzB1xgQuuewcWlo72bHtAOUVZdx40+WUhwTP7DmO5djY0mP1tRdzbECRG2jnLefXU8Egv3xsC5u2n2Di1DomNDaQG82ilCbk2Op0V598aPPuLZ2dnQ9PntwqW1tfWTmDV5NhxzBJRpHOKB966CEf0OFoyd8eO7ivZl60l4/dvEzMmTUFr+CRz+UxpEIKFy002UyG+iqHuZPCNC0/G1FRw8c/9DYaJ9dTU53gfX9xMxeet4RH7/gpFZk2dp5IEo2GWDU5z+IJPiGpeXDHaTANDJ0hFI1ROecsDnRkQCnmTozipYb52S+P0NbewTlnzcMwJSZC9Q4My7t/8cyvuru7H508mVfcsK9EKBbr1q0TxQa5AIQGXwZ1zjguacOGDUgpmTJl2rqppfk5f3ddjWqcnJCpgWHIpjEEGEIF91opsUImEUMw0NPLlp4IE5fU8uGProHRQRYtm8Wi8+ajchnaW3poiOSZXxdBumnyBUUJSTBKuf6iRp453k++r5XzKmvZteMZjp+axMI1V1NbEaen/TTRptPcMHsVGx7Yxsc+8+98dt0tOPESpBSqr68n92phtouXyxNXrVolmpubVVFA5IVeMauyrilhcW7YECuqqqrL2zq7J6694fIFf35hKU1VmkzexxQKpIE2HKRhYpsGws/T2z/C8Z4co5EGFl6wirracrxUFsOy0Dpo/ktDUtCSR378Q66eH+Ivv7qFUeXwvQ8vIp3KYRgCww4xmMyTKIthS5/BoSTbTowSn7eKcy86B3wPsikomcEjj+znR9/9Cl/+1494cTtsnnfZXz6wdceeN61btcpc39yszuh/6z8mw8ri+9fnkXb1/GUNvSdPRGOOmFFdUnJRzDIWxULm1Khj1dXEw9SWl1BeP5FH9h3jnz/7flXV/4xsqC4lm8sh/QKmHcJ2bPK5Am3dQ3QkNSoxmWkLljB56kTwC+i8F1xFzrw/KYWIhDm67wjD2x/kvidPUFpewsfftZxk7wim1CAEVjiGrwV+PltETVrsPHCa7shsLnvzpYh8HuVmMStnsX17t/7Ot77Mv//7+i2XrHl/Ju961z3zzDOjxWnVmTcj84z7+UtubPMlMqYfeKZQzGyKlwyPXjExUXpxNGRPEV5uWlnUm2gunGKVR8NUxMOURsKYhsQrFPCV8hzbovVUq7j60uWiprpUdh0ZpbE2QtjUaBQDg4Oc7MkwSCmJ6UtZsGoOFdUJ8F10Jh2Qt8aN+hzRTUiJzuZomj+TU5bBvMH7aKpQZEcylCQSFHI5XNfF9XWRDFZE/Gc8lsyuZ/+Rgzx6n+KyG65GZARe/xGWLZummjdONKoqlvw8XF6lww5n67q6nXR2TiJaXtDpoQ5gZOwBP4N2ZxaNrF6tHjsOxBbFD6kB4uXn1MVCa2vi4eun15Q3zmhsQLl5TIKujWEaaPCVCtDFvq+k53lCa0U8EuaJwx187T/+jqnTqnj0wcew091I7aK0wI9U0jhrLlNnzsAK25DPo10vMKj4/V9JK4UIh/ALLrt27Geo4wRWqoe5dSZV1ZVoYZL3NCo7ikAjTAvf84nGQ+w51ElfeBqXXHclfjaPcCyOPvWk/v537uL2Jzs2TJ8+6/6zptXc0NbWdl0ylVEjo6l+Vxjd/cnU1uGM++Rgzt1Csv+oEGKs7S0AY9WqoD9+Bv5Z/4EOJdauXcuGDRs0oMT/1jtF8UnUAHa8qSoRf1NN3Lluck3FuZMrSoiaAts2fddT2nVdUXA9YRiGsG1bIASyiNkVQlBwXSKhEF0DQ0Smz+dfv/KX+IPtGE6IkZEsyvcI2Qbh8orgN+byRS0KyZg9xwnTRU4tZ4ZjTfHvgkG9lAIRCqE0nDx1msNbtxBKtdOQcJg6qRoLn5wHmA7kR/GVJhax2bHnBIXpl3LORStQmRyFQl7vfXKb+NRXfzE4a8qUf2+Ki9uGhoa0lFL4vg9CMjCSpHd4lKSr/K6h1P62/uS3ClZo02hX2xG0+n0R9YU8+7nzF88NR4oRQYr/aah97omqisUSrGkoi9wysSpx4cyGGntidQWmgJGRYW80lZYapGmY+L4X9Gu1wDQD1lrAVA+a9Z7nkSgrYVvbIF/8xr/ROCGL5bnPfadi41/7AVT3zByqi2IjOBZYVvAjBY9CwQNUYGQhg6a9IYtffQwMp8F2AEl/x2l2PvU0g63HWDQxxNTaOHa8nMzoKHgFlIZY2ODne0Y565q1VFeVoj0PEY7rUx2O+IfP/QtN4YLubGsR0ZISpJDakFILUJ6bF1JKI+96nOjspXMo5fWnc9tHc+6WssqqE6d7+rvyWvTmhH2M/vbuFzC4MaYpJYTwxx5gYGKkvGqOlCKcGujdJoQ4LX6HGtmvh+rnUSTCiZoVpaa+dmp99dsmVsQbm+qrKYtH8VzXy+TzwnU9I9COCEhMnlvAMC1s20JKUezYgGkYGKaJkBLfdXF9n9NWNbe+80IKI0fRToJzz19CLBoCP/BOhPlrmAsFkTD40N7azam2DtIDvZheFuFmae/L0FCXwDYFbj6HYZjFHq9Cmg5OvBxtBbIH8fIEU+ZMIzOcZNuzexhpPcwE2c/iOQ1IaeG5ecxIhJOneuivXMZZK5egUlm0n8eomKEffvgId/3g22JmuUNn52kikWign6FUAOspMiBMgTZM08hkcwwmU+R9jROJMDA8Qs/gSHIk5x0eyRaeSHt6V07LXYWhnoNjwbtozik1dXXvmlxdceXE2qq5UybWR+xQmH3H2wZ+8eim68Wv50pZfBLG6IIUQ5swDMzShtnVEX1TWci4tCERP29KdYK6ilKEVirvedr1lFRKCSkFWoNhmDjhEL7nMzjQj1YKxwmYc1orfKUwDIlt2UEI9Qq0D2Uxwh5f/uAySiIGJ3oKDCQWcM4Fi1HpbMDCKxo2+FwSrBD7du/n9IEdRHSWuFmgNgqlsTCmAVqYCNNEu3kKuTyur8i7KnhqpYEvJJ6v8RUMZDUtSZtzr7qGCdMmkktm2L5lF0OHtzK1XBOyBBFDsatTMXXVm5g1uxGVLSClxPOymIn5rPv770LHfrK9ndjhKELA2EOui7IHGrAdRwu00srXIdvBMKXQvhJCClnwNf1DIyRzBToHR/yuofSutOF8rbu7f0csJN96weJ5H1q5ZG585tQpxGJRlNYqEQ35/3n3w9b9zVuOiDPVXIquXQJUAOXFf3drJ02pK3eM95WZ6uKm+kqroaaKiGOTyWa9bD4vHSckTdMkm8kWvS8oYswxT/R8RoaH8VwX27ExiuRhrRTSkFimFcBHLYPDwz4fvKKcVcsnks9rhlIFWsOzWXHeIlQ2h5QmiCCEC1OS9SWP3n0fVemjzJlUSkksAtLExcDzgwMUvov2XdAaadkII8A9aa0QhoUwTYRWaM/FNCXp5Ci/2Jfigre8m5qqONgOg70jHN+3F3+kB8+KUT9tBtOmT0K77njBppRCRsPsP5Dmbz/yKZbUx8m6HqFQOIDp5HLFHB/oaYzlRqV0MTWZRV6uo03DUKZhaIEWyveMkVSGg23ddCUz+to1F4rzly5ACMPLa6RlmkJoX/zHd29nwaqLdDbvC7NYYyitdUnjpElfXbZgzuVV1TWJikTCqkiU09lykpHeThw/T0nIQiM80zSEdMKGdH1TFgpIISgU8iitiIRCCAGq+ITm02nyuRyu6yHlc+y1cWwuFtKWKN9DxEqIhJPMbSwl7wrscIihzhEi5XaQF89MDlJQ0AYP3X47S8sGaWyaSi7rkvZU8GCpQvGKY4I0EFqDCrSiNB6+7wYwDPJg2iACPm7OE8QS1Zw9OcfB7TuoufZy/GSSRGmIsy5ZWYyDAjwXlcsjiqNBIQL6h59KM29BgqnzZpMb7CFkB5xainWECGj0qCJIICB8Bfk+IHdBIZ8XOd83pGFgWRYIqePRqF4xa7IuuJ5RFTb94ydOyVhJiVkWj7Lv2Ak2Pruf1Zefzcc/8Vbx8Y9+Iai6dHmiZHpJ/KGP/skN506fNAGlFNGSUg3odMKhq7NUt548QSqdkYApXS8Ip8pH+QrXLaCUwgmFAi0I1wvyqufiui7K94OnZ4y4VFSF0SoIh65lYQjoS3tMr9JU1iVIJfNIIaiMSfa1t8CyeUWbisAzYlEev+M+FpYM0jhtMqnRDIZSwRxSn3FbUMU6T/vjBZP2CsF/I4I8K3y3eGEQGPjk83nisTAinQelkFKiPYUeTaNVYABpW8hI+LnfkXeLXQeJlj7nnzOde394nKbKCEoGtBBpGAEF0w9oKa7vYkijCBcJDI0I0lhwju6Y1wltmkIIQcHzdXtrixENhzg6OMixziH8inr+/l8+ydKlDZAbZGhoKGMKIVR92Pn2h9527bkzJtYXRlIZy/cK9Pf3CyGlcMIRymrq6O3tI1PUYMpms7jdnUW8kYlSioLrIQ2PQj5fNGaQPw1pIIUYv5KIonqAEEEBFeQml1g4TPtQmjedUwaGhSBLIZumKlFCaKCX7o4+auvKUHmFLImz65l9GJ17mLZyVmBUHRgw6PboonGLCm5aF9FvkuKpFe+88ozyUIGWIA0MQzKaB7u0KgiXjN0fBDIaQnuagb4Bhgf6KWiDWEkpEyfVIHwPWXARuQLnL2/i4V9swwpJhocGiZWUBGB11x0raxEIfOWjlS4y9vzAQ4uSDWPCJrbjjCvoxMKO6BsYZuehkxQi5Vyx9jr+4gNvxgkV8IcHlef5sqW956RpOs7br7/4gpuaGid4Q6m0bZkmaAMzEh2vVrVSyOLVIsARBeyzMZS97wets1w2G/Rli84SgMcgHIkQCofHdRA918NXPkKAaZgorQjFyzBTnSyZXk4hk0crPwiPlkHB9cYLOWFb9HYOsK/5Yd56dgPZrIeBAvXrDQoDxgrA8Q6eBKFeuC2jfLQUaMPGtCTHOtPMvmIqeN5z4TYU4uDeI7TvfZZUbwf1JRIZr6Ar57NdR1l97bWUl8Xw0lnqJk+grCJCcmAUrXwy6XQQqn2F5xXzshD4rlfEbZn4fvCgozVu8Rxt28ayLEKWQVfvADsPn6KkcSrXf/AWrr/6HBI1MUgNoUY1RnmJ3vn4NnbvPfFz88KVK//2g7feoo/v3iptGRhDGoFyCwHRKMiZxTBhmObzbkBF8D6mYeB6HkLIYh57rlEwpqqGBNO0kLJALpMZB5sZWtM5lGFytUF1ZQgvmyJqgbBsdu9vQ1YvoLahMqiKoyFGh5LMmRDGsi1yeVUU9DLGw68GhDTAMMD3i0Yn8FhpBH+nNdrLj99jFQZ2OIRtwTM7ThCduYq6SdXodCZ4YMIOu3ceZnDrA1w0txJr1gzwsmjfQ4RK6esfZuMPf8hFb30HNeURsC0mTqzkSNcgCccmk81j2TZK+WPK1uNnM6aMMyYTiRAY0sSxLRzbZjSTY8vJDrywxTv/6j28++1XYUTiQAbSSXJZj3wur0vLK9lwX7Pq70/+txmNxeb+14af03pon5hYFmZ+0xSQEtMOEY5EKORztJ06SV9PD+FwZFzXcExrSetA7zDInwGaQBgCQxjjBQWAaVkYhkE2k8ZzXUzLGu8SmdKgb3CINWfX0Z2ErgGF6/sMpTJEpizn/FVn42eyQa5zPWrqq9j+uMWcVJp42EEJE1+E8Hwf5XlBKBYy8EK/EHxO30NIDdIJQrR2iw+BwHJC2CGb3r5hdrRkKZt3MStWLkNnskXhMChkXHoO7uDS+dUUzDiur9F5jfY88PNU1NRxpT3IL++9hwuvu57KaJSmaRM4dbANRxuMJFMIKYJ2qm3j+/64MQ3TxCiq44AgZJtoX9HRO8jJnn4Sk+q44f1v4r3vfhPYlehkO1se386uvSc5drwVrZWOxaNua0uXvWPvie8K4R4SkybW+Xf96ItydDTH9374EF2n2lg2rY5JE2oZHkmSz+dJjSYRBBKynuuSyaSLTXKjSHIKRC2llOP5wzQDzxAi+DLhaBS3UCCTTmPZ9niTwvd9JJpD/Umuv3oBsxYvIlpeTtSxKS8vobQiDpkshB3Ie2glECGH1tYe9j71BFVymBI9SmWpQ1lJFNtxUMIKjO37+IVMsUjTCK1AjiEWNaZt4TgW/QNJDrYlSUYmsOTCS6hvqESPpoM0pDXCNuk8PUT7tkdZMVGQUTZS+2gvN56AtTAJOTa93T1sHSznTe/+E7pOneLTn/kvFtRUcvjgEWLxWKA8ZxoU8oUglUmBIQVWEXynlOJYWzftyRRNC5q46aZLuejy84AoB3ds4xe/3EJHZx8lMYfF8ybpC1ef5cfKEuY992ziY3/3zV+2tnnXr1t3a1ZMndLYvm3T1yckJk/WaCUfffQAX//yd5lYnmBmTZyujlZyuQJCGjjhML7v47nueCge81xZNOKZ/VrDNALuTNH4biG4yBumecbPCZLJNCOREF/80oeon1AJrhcEVKVQBQ9pWRw8dIoZUxuwQhG05yMci3zOo7tvmJ7Wk4z096BH+6l0CpQ5mmjIIhqNEAmHkJaF6/l4xf+vYRjYJowMJ9nTmiIVb6Rp8TKmTw9GfirvPi9UipDNsSMdZI8+xfxaSdYF4RcQRlDojCHYfS2IRm2e2N7CxJXXMXneLD75/76IndLk+k7j+pp4STwIxUKQyWQYHklRUJq80mBKkgWXKbOn8sEP3kTTvMVAiuZHtnDXvZsxhGL1+XP1ecumqMqptZB3jSeeOM73bn9s5FdP7Pvi8ZMn/1FKqbXWwjx56vQ/f/dHD33lre++2rdyGXnJpTO5ZOXf869fu5uNG7diZkaoLYlQUR4lFo2gPI9sVuP5gbHGRK0MQwZC0b4ftAmlxDKKxYKbwy34GFYRza98kEHoMaUgpyWLlzRRP7keNTCIjEXA07iuwgiFGOwb4uvfupuv/NtfB1cnKdB5F8eAxoYKGqfUgpBkRzO0t3bSN9BPR3KIXOcglpckLnNMqo6QiIfQyieZTHOodZB+q45Z513CBTMng/bGR35SyjMYgEEE8t0CjjcKogyUC8pFSyOIAjoI/YZp4nuaCWUGHa2tNM6dybvftoYvfX0jV196FU9vepi+gWGyeZeewWHyhkHdpFomTKplzpypTJ5cz7LFM4lUTmTw9Em+9fXvsHvPERIltn7ndUv18gvmKKQ2c31Z4+6fPM09Dz470tU5cuf5q8/+UuuPHzw8pgcNaNOyxFc/96UfX2lZ5mVr1pzn7rx3szVtagMf/eD13HzjRTzx9EGe3PwsJ3v78YZSeJkstu9SkyjFMCTpbBbbsvB9n1A4jOtregeHsMMBdT9eWkZ5ZT3Jvi6k76KFIO+62IZRpGbAQCrDooXTAYOkC8e2HmK0tws/PURFXR3CKWHipDqskgSkRvHdokdZVlBt5AI18rBt0TR7MhjTghDpK5LJNKdPd3OkvY3c0dagwo9XUH/2Ks6bPQ1haHQmXSy45G+dYwohyOWLTQ0pg4mz9kELtFtAhOJ4uQyGYxKNhgJtxVyapiVzmTp5C48d7iIbqSRU6jGjoYYL6spZsngmNVVlaF/R1z9Mb98Qd9z9OEePt9Pf28u5y6brz338Gr9ixgSTZF4803xY3rdxp7d7X/vWXz25+/Y5cxbes2fPs12PNT8NYAohxkENYu3atUZvb6/V3d3x7X/5h4+846o3X+Dvemar7OlLirLSOA0TaykvjZPL5ejq7qOrZ4jtOw5x4mg7uWwBwwzGbkqbREqrQCtsmSJRUY4TslEaRtN52k910XH4OE0Tqqkpi5JzXULhCNr3efp4G/c+8C8cP95Ox64nmVxhMaEEoqbme4+cZMX8idy1O8sH37mavrTFgpVnQz7DUM8gqVSGRHmcaF0VJFPPk8MVQgS9ZNsGLchncgghsMNOgLTKZvF9jWEXJz5ag1fUTDwzFBdzbOuWjZwzSTDqGgjlBR6qFNGYw7c3D7OgdJgVy6bT2dbL5s4Yb7/1nehCjtZT/Xzpm49y0YVz6Os4QTbvkc5kyWXzgbi20pSVxymLhSiJWXrO9Gq1YMlUiIaM/c+e4s4Htuode1t2bN125P7e3s67gQNSCorKosa6dev0+vXrnzcKMjds2KCEIKc177zhHZ9qXf+pP/u7v/nQGsgNeCdOdhstRw+J49rCCEWxpcGkibXMnjGJupoERiQUPL1aB5d7vyh6ZI/R4YI2HYUCuUyO7fta+f537uNQaydzGiqxLJMTp3uYv2w2LUeOkdr5S66aXwvSwPMFti351a42/vTqOfzs4f0cecJjxdq3cO+GX7Ju/dfZe+AUAPV1ldzynmv59N+9HzzvDBR8gONQmRwCjWMGzRGdywTNFcvEiIbIjmRIjo5imSYlJVHMaAiyufFZL76irDTKIREll+knXloG0iSXUyhlIAzJcF8vmbCDsCU9fcPESieAIXDTWSbPnUl1RTObNj7ElddeTGXEYsrkespKQlimAaoA0tWUhBUyZGS6h427H9jLfb/Y2v3Ipp0/6uo6/SNgz9iM2VdKCCEMrbUvhPBfiDkvzvBceeedd/pa67U33XDVNz/5sfdWzJ8RRvoDOphLWzqVM2Vf0hMjoznR0d7DrNlTKC+NEbJMIiEb0zLGmXDjs9KgC1FU/9Bg2/zd336XLQ9s5NLlc2ned4KmZU38+coYMyeWks76GKZBMuuRzWd5Ymc7xzuS3HrjMr5wbzsNUxr4+G3fYubM2Vx55RW0tbVy1113A5rPfvJ93Pb5v8QfShb7r78NQaERYYfR0Rx7t+8k191CVObwMBjxbMonTmfJ2csIRSzIZfHzLkY0ytYntrI4keH+X25BuBmuPH8Wtm0jDZ+v3XmAKZUmvUNpFixewORzr6SyMo6fd5FlcTb/4kn6+oe56V1/qsjuUqRG8T03GEg4EeFrx9j42C4eenTnyN4DrVufeGLrd0H9Ehgcm5ZprV80nObXvv1awzDu9n3fn1TbMOOvrrrsnLVzp5fVV5SZzJ1ezdw5kwmVloNtKy+ZU0eOtpPzFPlsgYLnC62FKGr9Ctu2tedrIaTEsU0mTayjvq5KE7L1rR/4os6ePMnSuU3yJ1uPyA9dP423rqwhlRUYKCzHpm84y8e/tokffuEabvu3x5iyYDGh8nrefsvn+PCHP8SXv/wVhoaGME2Ts85azrFjx5jSWMfhXT/FEOK5wftvSv0hww7HTnRx9KnHmBsbYkJFGNO00IaFWyhwtGOEllycxJTZzF64gER1GTqVQsTjfOpvv8qXv3U/yveYPTHOtz55NUvmT+N9n76Dz/3JfL5wx0G+/pWPQdkkyGWDiCYhmbG49UP/wPnnzqS+IsKihTNxnHLSrsXeQx3cd/8jnXfc+eDXc5nh7wHdY50+pbTxO+QC/yDMkyGF8NVzI7wZGLGGGVPrLluxrOmq6VPr6hsnVJizZkygsqIEtEF5ooJwyERKiVPsaxZcH0MGSMF01mPP3mPMnT+XO+9+nAcfeIbVi6aTt0t5ZtczfOeDCygJC3xhIwgk2mNRyVdv34Y2TD78/rP43h2H+Ld7D3HqVCejoym+8pUv8zd/8wkSiQR9fX14nkdFooRjO39CeVU52vV+w7CBp9qcaunjyBO/5OKpCikNctlcsSgKpi8hW5L3FJ0DWY4MGkSmLeHcC85l00OP8ucf+zbPbnkK0zSY1jQH38tx0eoV/PVNc8iNJHlyVwu3fvidJOqmY5tBK9L3PG2WVYi1N9/Wdedd979DWpHpkxvr50ejJeGRkUx3W8vh3cBjUoohENx2m5Lr149LCen/SzCbXLt2rbjrrjv95+6lQdsXaABjeml5xRyhVUwYOPV1tY0NdZWT47FwaShkRkNOJJrJZZOlUTMhhKcdO+S7vubIsfbc08/ua1m6ZNHpoeHkgVQ2P+Oj77v0T961zFShkCOLWgTgZglZUBAmt35hIzdetoiVZ82h7PzPIKXklltu4a677qKnp+d5H7q8LM7xXT8lUZNAF9znGVZrEKZkNOPy+N13ceVMGUBMNcHwHo0uZALhEmEgLQcnHIVCimcP9tC05mZufPc6Pr3+q1QkSln3mc/w+KZNjCSTCCF47N5/5PGHfskNS8r5/g6Pf/qXj2O4LtIJxm6EwuIzf/vV0Z8/srt2z57dGc/zn7fvoKiKbfxvjPmHoBTFmVAZKYQ/9hNK/dbfbQOhoJFJSfFDesX/R0FKI6eLY7XlyxZ++ZN/+eYPr0x0e7F4zPQUOCGLfYdP8/Czp/ibD6xkeCDPZ/97Jy1DivsffLIoRqnHq96xf2qtmTGtgQPbb8coUhufh+vRGpwQD995HwvDnVTVVuEWXIRpB21Qy0EXsmgvj7Aj4HvB6ECaRIw8KVlB3Zp/4Ktf+TqPPfYot99+e3GWKvE8n9mzp3Nw39f43hf+G69sCn/6F++A9BA9PUO0tHQwc+l89dgDj8u/+Nh/XPGBD0x79PbbTxsTJkzwgbGFFOr/EmssX4SKiyqC13yltVBKS6W0sWoV5qpVq8xVqzDXrl1rFCVqMaQsSCmSUgpPSjFoGHLIMOSoIWVSCJFTyhfTpk1ztMasrymbMnv+HFr68tghiWk7aC1YMGcC2gpz21eaKYvb/OvfnMOS6gKqCMAeQzWOdbhkkR9y3dUXYJaW4rv+84yqVNA9OnzwFHURl7qqOPlsNvhvlB/cR30vGBcKCV5xSK8VQvnkfYvCSC+lEZv3vvc93H777eNAPM8LhiQnT7byyU/8lL3dmre/bQ3H9++n7XQ/O37+M8q6nmT7z76vBofTrD5/wbL165u9CRMm+M3NzV5zc7P3fHDgK8OPHTd0czNe8MHwNmzY4I9Ba3ylhFJ6/O37KngrNd4Vefvbj7uAZxhWxbSmRgbsBrFjdwvJoQG6O7tpPdHB+y+qoSLs82f/8CCPPNXB6mXTiyRmMb6XZ2xGqbXGti3+7P3XQT73vM7R+MRECbpOHmFqJEU27xVRi2JsnBJAZ1RxkZObRbu5YsjSKA1lMYea8tB473tsJDkW2FzXp666jH/7+t+SHknxb1/bwKnd21k5PczMyVVcOM0Uk6xB6hvqLgo5Ns3PUUBeM8Rn/XveHDy4VgB09vSn3UyGi998Jc68SzniTuB0qImB6uUciSxlxerzWTazmo0PbScRgyvOnoLvK2zLxDSMQHpPK3xf8cXP/hmNc6cVp0DiN/ONApUeImQBTizAGnkBAF0LA6RR1LcwAnO62eJMWKJ8hQxZzG5MPPegnNEEGXvI3vOOqyhkPT7z+W9z5eXnElWjhKJRRjM+WI5Y1ugwNDBQovRLvwBCvpKE5qPHTh3q6R5AWoaet2gW511+MSsuXcWylcs578KzOeeqN/PmD36It73revJmjB98Zx1nLZtLwfXwfB/P83Ecm89/5lY+8v/+BH94dFz+5/mrOgLodaRuGke6C4RUhpDhEyJPhDxhw8eUY3AmA2FawdjPK4CUCNMEBX9y+ZznAdLHgQdSsHDedA4fa+e97/4El195ASvPno+bTmI5IQwnjOdrHbEFw/09mULBHd9m8kfGaG8u7qXTg6lMHqwo5PMBHDqXw3e9oG8rBBWV5VSsuZLB/lES1eU0b/w6P7njEZ58Zg9VlWW850+uYeaimfjDyeIaFT2OThBnLGXS+QJnnbuEHc8KNp86iPCyCGniucOUGC4Tq6LU1laRL3goYSKdWHEQr5DSJJfJs3J+NXOnVHDg1AC2KVEaDNMgn3f503ddTfWkWr6w7lYmzpnNsd17sQ0NpoXwPJSHsE1JaUmsFDSf/ex69Udo2FVAM2VlFae7T3dq+VgH7e3dhEoTzF9xFuVVJehUgLDQBRd0gUQihs7mCDkW7/mzm3jPn60Ngmw+jz8wjBF2gp5wgMkBzwPPHxu8BCuclc+KlcvJp+aTzuQD5IQQDA0Msnv/PuztJzhndgWmE8XzRFAxFyE6SlqEQ4p//6uLufJvHiCTyQLg+Yo1Fy3nfbfcgG2Z4Pv4mWEsywyAB1qNN0sMoSA3agXRXBTpwH9Ehl29erVqbm7m3Muv3PPkxofF39ww3ait9Bka6eape1uZsOQ8Fi9qQhfhnQgRzGClRPsKf3AIhIlWGitkYESj9PQO0XHkIIVsmsrJs0hUlFKRKEVIjc7mxgHwOpPFsSROIjJeEVRWxpkxfyZH9x7moY13ceniauxwDOUJhPJBKgzTJudqVi6cwLb/eju7WzNsP5Fk8oyp3PL+67GlQGVyIMCIhCgUPCzTBGEidAEvnxc4ISoSiSooL4HhkZdy590rxb4Wxbultfaypdu+97GVC0JhWwmEFG6aXadGSVfN54JLz0PnsghEEf0vnt8ajIQ53d7L3uZHsbN9lJkFyktshgo2Q2mPrBFn6rLzmDu/CZ3N/kbD4jkWkw4goWUldB5rZe+Dt3Pp8kYKvkRoHyyniK4U+G6Qk4VtgWMzajRgTZhDyHw+aHzHM3spH9rPlAkJcqPDePmsjpdGxGd/dKyw7rvHmkTuUOunA11m9cckB6RXrcIQQhT2Hu//eWfPEKZE5VyfHA5Lp8aoSh3liUefQTh2kfNyhlF9HxmLcuxoB3s23s15VSNcvKiWpfMmM3liPUtnVHLx/EounlTgdPPd7N66FxEOoZV+3hVobL+wEAJpmvjDSeqbphBqXExn1wC2ZQYVs5AgJFr5SOWSyWQZGRrFGxjkmU2P090zCLb5vKJKa400DLRyAxSsaQewnEJG4JSIP1qdp3GtxFHvaFtfGgwxTqtM5WF2nQXtO9i38zAyGhmfsypfIUtjHDlwgpNPbeSyuTGcSIR0xiWdyZIvuGQKiqwvMaJlrFlcQ9fOx0mPZBDm7/66Qhpot0Dd5CkMpn0M2w6uQZ5b5GJ4aC9gPpjaxzAEJZU1QW79tYCqtQbfDSprTQChMRxMJyoI2UL/Ma9nkQKSqdyhgy2DYBhSI0D5RWSGy7kzYnTs287oYAppmYGnxiPs33WMU0//kkumQT6bwfc8pHaRykW7WYSXR3gFvHwebTpURzwGevugiIz8bV9dCBBKBxhoaQbwl+IcUrv5oIkhDTCCjVi+EqREjMrK0nH88Xhf1bbwCvniDLP4h04JGe1kSJ1OSylYv369/qM0rNYaj2hHV38qi9YCrbVWxbayGUZaYaZWCE6d6gTDQMYiHNp7nK5dT7BmYRV5XyDCJchwaeARRcpG8PYDbJLvIZVHPpthnBzzW/oDQgjwPBIV5XSmTXR2FO17gZiJ9gkINx7KLRCJRTncmSJS1YAdDaGKi5OECIb7kUiETDagqWhhYpiGRpm09yZ7SJ8ceKm3VMpXWgST7NTewbTfRSGP0CpIg8LAiUYRUnCq36Wqqhwsg5PHOmh5eiOXzg5T8HyEGQLPRedT6EKuiB02ixBTgv6v9sGOoOWLuwAozyeeiFE5aznbTqWJhikKZAYDAWWEsC2DVNbllF/PsrMXorO/1sZUimgsSto3i9hmF8c01GDvIEeOndwO+DfccKPxRyu55ysthBDeiF7VpzymhslqYZn4yqWvO8nO1iwNKy6mblI1qcEMBzc9yJomm2xqFC0tUF5AfxyDwspia7DomQFV0UBGyp67WQh+p7NIKdGZLCvOW0Sz6/PUvq3MqjUJh8OELImQgmzBYFOrwdmXrQpmrgV9Rp8xiBqOY6NE8FmU8pFemhOnNSe601uC7tsG8Udr2NWrVxuA19rnH2hz5qxoP7BF46fIiTBWTRNL3jyXuppSQLJ/61bmVBSwYnW4qRTCKwSHaViBcX2vSLoaY9gpNAGYbXA4xbzSGLzIPXNCCHQuz6pVSzmwr5Q9Ha24gz7WaCeGaZB2alh0wQJqakrR2cJvyA6NPyR2GOUHgwUMx9jf1k8qndkhhaC5Wes/apFMARw5dHx7dz7y3vPefSu9J08TL4kSLYuBG4C3VQGGTu5j8bxKci7IMZD2mMasMAL6hlZB4z6IhsQjNifbB5CJJqom1qIzud9qhBfMt/k8cxdOZ+7CJnSuQDpbwFeK0lgITPmCRhXFwGCZBnllIIWLn01BZaXoHh0o5LxsuyFEMZz8kcraNjc3KyEFhUL+yZ/89Od+a8tpo7YuQTRiolJpVMFFOjYDvf3EZA7HMQNuq++C9gIUpGEFxpXGONLDlIJYxKSje5i9yTJWXHoROl8IqBjFJv6Yvt8Yq/LMPz/TSiqTR2UyCBSxqEVpSSh4gArub31ItOcTL4+SN2Ic7ipQXlmiWjoy/OLpAwN15eX9+mUQapOv+DoWDVde+a2DR/buPZF84h7x83s3Kg8D5HOUSI2BZdvBlcPNBQWJDqaAwjBBynEdP8u2GHRttpxIs09NZc1b3kLICFxYCIGwLUTIRoQchGUhbBNhmQjHDv7csZ8npiPlGcwApcfD+e/Skwqqa59Vl1/IaWrYuDejT3rVlJRF27u6ujK+r8RrTZntDzbsDTfeaGzYcJN/9sIZexfOqG2yW7rV1qf3yHMvWR6M4VyP8spydroOnlsIDOkXiko+ApCYloVlQjaT5/G9Q1iNC6hccDbLZk0JZPR0gPIvFFwGuwdwXY+C6xKLhoMxn4B8rkDB9TANSWVVOSHHfsF+65ini99jXDyPkCG5+OrLyGbSOpVStJz89jNn1hZ/1Dl2rDps68vu29uWu3HBnDruf7SZE3WVTJvViJ9M45SVUFbXyIFT+1kwfzqZ0RSW8LEdE8/P0z+Y5nR/ihFZhqqbR3lNA3guW57eiVIay7bIux6e6xEOOYTDDrZlMjySCv7eMrBMk3A0Sv9Qkt6BEWY2NRKLhoNkfUZoFlZABkcpcD2U0r8x2A+IXA6YJrgu4coGed8DGzh4+NTPg8LppV/dYr4K1rBoKQS9g6nHn951av2CWYvkZUtqeeTxXyCNa5gytR6dznDW6lXc918HWVRIEYtYDPWPcrBtiF6/BKt6BhOXNzCrvo5YNIwqFJBm0N9VnodflE2Qljm+5uV5jQrNc80LwfjIb8yoWmuEZXL8WDtd3f1UVicoi0eorU4goyHI5YMwPc58d2g5cZrOtjYMoVVd00z58OY9J+fMyf/qwAEthBDq9SAdrxDg5eqf3XW0p428P8k3HL1mXonY+KvN1NXdjC3BCDtMO28ND297hBLbZ8SppX7BJayc2kgkHhqnkuC7SEMWtUMCuSFpFOGlnh9oLv6WoZYQZ8hVnBFmx3LmlMZa6uoqGRxOcqK1iwNHWymLR1m4oAnLNALKZzTEgT1HaX3qF8xrLMV2TPX4T3fIX27ee0dXuygIIcyXOgy/ataM+r4WQhwsdCeXdnh5f5JEKztWakyOdXH08EkWnDUfcnnC0SijVQuZMn8q50yfBKYM9BTT6XG+7ZjRhDizD/EcXPX3iWj+rr82DEk0EiJaEmXi5Al4+TzHT3Sw8eGnWbPmbGzbJJsq0LlvK1cuLKdgJ7RdVSdbHtpY6Ozp+a/ihmD1utnisXp1IGF/4NTwk4fak4QcqXN5nwmJMKnuNtKpAhsffoZUKs2N162iaWYjFAqodDZQhCzCaM4Y07w0o2kdVNc6X0BlcpgKZi1oYtnS2Tzy8DMIJ0R7aztVYhgfkFr7p4/3yu8/tG8D+eSJG24cB4TzutgJ0NoKhhR6YCh9qjxu33rxiklm3oWoLcWTB/roGy6wfPlsps2ais7lwfXH1d+ebxvr/xp3/VuvM6I4zFXZHCVV5ViGZN/uI+BmKXe7iDqWtmOl4p9++FTu3k373661N3DTTet5udTGXy17d9SnbtMSCiee2N/7q4HeFNG4VBseP8KILGPVRcuoqCxHjRZD7m80BsY0bd2X/YNLw0ClskxpamT69Ek8+ujTxEImTizm7zkyIH/46NH/FKJw+KabhHw513q/avburF+P1FprO9b/X3s7/Evqhk/T5zTyoY+8HdJpdCEoil4YJqRfZKjVL5FxJX4qQ/2UeubNn0Xeb9HYMeNr92zva2sbXq/1OinEevV63ZTlG4bQbjq36f592f6aC99i3PLeazWZNNo/kxL5PzXOSxsBA4hrnmXnLOPUgFK79nWIh7a2fk2IkSEh1suXe+HDq8mwOphRpvqanznwSMhJ6FBJ2NeuelFy8K/4MEMIhOtRnYiqxdeslV/+xYnOzo6T/6bUOvlKLAmWr7aVZ1prcezEyXsefeK4IFQq1IsegrxQ3n15HwilgWhItXcMik3PnvxPIURq9erN8pVYz2K+upYBN/uGYWil1P0//um9J6+5av5UQwr14h7AF5N35Uu6GUVrpZHC/Pb3fz7c0dbyzSID0X9jGyXolStXmkD+6S17NrSd6INoSP0OLu7/kC/2UhgVjJCjRjv7eGLLwXuA3uI2Tf2GYYskYK21ON3R9vAjzbvAjMgzJX5erRh5pRWELX30eAe79hw5CIgNGzaIN/bHnnFGpmlo38/v2rf/4BD4Enz9ux98+SK/ingpJ8sAZHMesdLyrBDoNxYD/zoAwbtNAsNtbS0HdTqJaUqF9oIGhC4iD5+3SezFLpz6v+lK6ReAKxX/RHb1jJBNpQ6I8c3BbxiW5zY9HxQAvX3JlsxIGixTP3eYRUNqv2hk7zlj/4bB/29D9RijXoQcMALxz7E0IYJ1J3LL1n3JfJ6Dz4PYvmHY5xOjDx9t29PRNQyWye/G9Gm09vF9F628FzD4H2Js/VuNKiwL33NpPd7GaDKDjEeRsUggk29ZSqXSHD7WsQvSvbfd9mn5Snrsq3KVd3Nzs5ZSMDyaPnj4WDszl04XAajvhWcWvu9jhByMSAQyGVSuUGw/nmFM/RtidOP6E78v92qtwbIYGh7hrz7xLRqq42SSgygnyltvuoyzzp4PKH1yfwu79594DBCbN2+Wb3jsC5ylQGAK88j+QydcEMZvYwlrpTESpfR19/Pj79xNb2c/MlGK8tUL5sLn5eUXCufj+Vo/XyPKsfj+f2/k+gsWcNv7r+Rj776Kd16ymH/+/L/z7DN7wSqRzU/vpadn5EkphX454C+vScNqIJ9PdrS1dfcECMMXYhIoRDzCv3/5J3xi/Y/Ye6CXj932Le694xFkeUkgFKL1H3C/Vc/l6qKxlXKRMYedT++iv2uAy8+fQ3f/KK6rmTV1Ih9/7xV84xs/Be3J0dEcvuH0aK1Zt26dfr2t8n6RqIrbpBDrc+2d/Sd1OtdgWFYgNXpm+E2U891v3MHxfSf5ysfeiiU8unoH+eaPH+HRTdv5wt9/gFjYAc//H/abdUDPMCVPPbuPeY0xMqkkuf523GQf6YEK5s+ZRf1TLex/ditlZSVQyL8qnOXV6rEUe6y0tHbv7+0ZBNvSRX1HlNYY0TCHdx5k8+O7+Oxf3sBgdzsnDu7HUC7/8JHrWTSxmq99/W5wnLFlgf+LGlkzOpqmtrqKkdMnSHWfwilJEI6XkM9lWL5gFjv3HifkWK+a83vVGnbsUDu7B3e1tPWAY40z0pVS4Djcdc9mblqzFO17pAZ68ZK95FPDtPeMcPPlSxkdTDLU2YthW78zIv/uztbYclaBlD5mJE6kvAonXgaGifIK+K5XFOPWgP3KdiZe7YZtbm7WQgrSBW/ftp1HAGmMFUNjXlRwXWJhi3y+gJdJEqmaSKi8FmlF8BUUsqMv7hCi4d9NVRASyzIZzSoiJWXY5TV4vkZoTXminGd37dcL5kxhYDCZgdyQlPIlJTW/1j1WAXjZ2L5ndxxux/WEaUg1DiVUmnPPmsdjT+0hEXcQhokTChMviTOprpyndxxGmTbldVWogvfC6MPioqjNjzz7WypogkVQBZc1Fy/jnkd3YdsmNbW1VFWWY5mSdV+9G9/UzD9rGZ09yRzYaX6dA/RG8fSbg/cNGzZkjh6vfSbdn5wYLQsrnXelISUqmeKSK87j7vubuf3+zVywbBY9g0kOtPaz53AL+9sG+NznPwi+/9tvqUWg+B33bOaspbOIRCPPR/4XuTsqlWHhWfM569xDfOiLP+asxXMYHhjkUGsvZ1+wnPXvuUqDL7p7hnthJCnOWFXzSqaxV/PLFOCVJBIf2XTPF/9tyQULPH9o1DTGFh1ZFkPDo3zpX39ELpPBMC3KKxPMmtnIVWtWYEdC6Gz+t7Ligq2WET71yW9w63uuoWFKPTpfeEGjaK0RsQhH9hzjyPF2QiGHs5fPoaS+GlIpz/eEecUNf/vgI5uevvqVwDi9ljwWQElDMjI4+uimJw/6Sy5YbGilg92DQoDrUl4W4/Nf+ig6mUKEbHCK6mzJ9O806vhl2TQJORbDyTQNpgH53w59UaNpZs6bysyls4IfTmfx+gcxS6L0nu7h+KmO/WdU9G8Y9neOOTWAe2j3gY6TuMwwjTMQFUKgXR81lMQwJCqTR6ezQQVryN9Lcg4KI0EoZJPJ5Ir82d/OBpBSorJ5dDpQYJMioHti2/LJZw/Q1tbzqJQvD+nqNX3dAbjhhhsMwD92vO1wbiQHtql+jZuMUdwGLaUorgmXf1CO+UPyoSyqihvSDDg+Go1GbnpiV5/v57c8J6L7hmF/52vDhg1CCMGJE2179h5s14RCqJeA5f+HVbFj8no+RknUbz10mjvvffK7QKoI7XnDY1/UQEAIBga67nro0a0CGTa07/8fVY4BiDyXKxAK2UUq5B/Qj1I+WBHja//1SGHdJ993+uyzl7+tubnZfzWc62vBsL5St8m1a9fuu/OeTU/0tw8JMxLy/y+uiVIKyOUZSaapr60A10O8mP0XQuD7LkainMce2CzqK7T8i7+4/qvpVPLyQCdy1RuGfXGv9eKuu+709+/f84kf/OhBRaRU+N7/nmIqTIPM0ChaayqrywPDit/vrVorME1yI1l+cucv+cCt19PdclrXVCeGeaNX/Id57Q033GgIIZ7+yZ0PPznS1S/NSMT/33R3tNZgW7S29xCNhBDRCP7v1YEKGHa+W8AoqeR737uf5bMmEy0rYTSdFXNnNc62LPMlX+Twx2RYNmzYgFJK7Nh54DP/8uXbIVKuPf9/DjhWSqFtm517jjFzxqRgVdnvq3mExHcLmBWVbPvVVnbuOMy7b7yYfEunRClK49G5hYIbD65pWrxh2BfptUIIKaV6/D++d//nn3y42bQqqpX3vwjJQikOHmll0bxp4BZ+Y63Lrx9V4KmldLZ089Vv3MFtH3kb+YKLkkKWlES1ZZu1kJ7xaujqvZYMOx6S+/oGPnXjOz/1oyN7DhlmeYXv+3945DMcm5HTvSRH08ycOwWdzv3O+6zvuRilcbq6s/zdbd/kkx++mZryMPmChxWxSZTH/ZBtCn9kX9Gwm+Ubhn2Rr7VgbNiwQV1/7Zqb//pDH+ha9/ff6UoNJaXhhPTvZws8t/rH932IRtj46LPMmz0FGYviK/+3rgryPRejLMaRw6187K8/x19/5C00NdQwMpLGDtkIy8SKR7Esg2Mn2i8C2Lx5M2+0FF/kqxeEEEL7+cIN1186b+2ai2bmPvrRfxbf/q/bkNrCy+cxzd+vviCkQGcyND+1l8/87bsgk8F4gTCstcZzPayqCg7uOsY/f+mH/MPf/zkTSiIMdPdjmQZ2JBToPtmmLC2J0tJ6+gKttXHmWu03PJbfu61HKaWkaVnVhcyoWtg0wb7kgqV89CNfIlVwMSsSQYHj+b+pi3gmAK4kRvOm7dTXVVA9bRJ+Nv8bYdj3fYRlY1XVs/2ZA3zpSz/kK1/4C2JaM9gzSDjkoAE7GhpbVCCmTq7jyLG2KiBafDDEGx77+68nQgihhoeHy0KOsTBRFpMDnX3q5ivOIR6L8Ff/76usWDGXm6+/kFhVAgp58Dx03sXXCmNMWaYov/fAxi184N1XoQt5hBGMAZUKFDMNy8JIJOhp7eae7/2C/XsO8/effC8bH/wV+aEulBni8ovPJxqPYoyB2XN5MXPGJPWrp/cl4PRy4DHY8IqQnl9b152Aksix3Zsaerq6Y51dvTocDsne3kEuXTGHz33ivYSkwd/d9k2+9e93sHv3MXq7BhCREGYigQg7KN+HaIgnH3oKIaBp8UzckRQojbAtjEQpRkUFBSy++ZUf85nPf5uIKfj6525l3zPPkDnxNO9cnWB6PMPh4+3EymL4KliYpAsuNXWVKh6LiI6je1YGn7rqDY/9vYXT2rWwYQN9PT0zZ9aFzL72k/7spimGYUhGkinKomGuXb2UxTMmcfhoCxvvbaa1sw8zZNPU1MhFq5Ywd2YjOBUMJ7N85M/XghHCrgzEq7tPdfL01kMcPN5B9+leFi9s4itf+Ets7bPjmd0Uug7wJ1cuJjuUIuJI8qEQhEIYUQeUQqXSCMcStm0y0D+0ILh7f+MNisfve33mwAEBsHXfySlLp0TIDrbrgeEU0ZCF5Tg81vw0ncf2EouEiJTX8s7rL2RCfRX7D53ikeadfP2rP8WJRZk6ZQJzZk+hZyBF+6atdA+MsHPXYfr7h1k0dxqrl89hzjuuIJEoIdXZQ/tQmr179rJ2cSMjOUHUNOgeUTTNqSKV93jgjoepqkpwwaql2KYpHNuir29ottbafKXY7K8pwx48uF4LIYiFWVbmhJlQanKitZOVK+bSvOUQo237effqBnxh0tqdZOMd/41TPYO33nAZ8+ZNJT+a5XT3AIdPtHNi7xFGMznyBZfaqnLefOFSZk+fSMQxKeQK5LJZ+luSgODp7Qe5emEJwvAQyiNb0FjlDUyd1sC2nXuYxQnEyGl+9N2TvOsv3ivnzprElh1Hp18CU4GjWmv5cohivmYNu2EDKh4L09/XP6XUSHPhwjrx8yMn0CsW0NrWwWUL6slph7wvmTChlvdMquHHG3fyr19u5YabrqOuuoKKRJw1DUswZLB3VlomGAZeJstwcpQMQWGF1sRjER57ej9NoR7Kw3FGciYRmed4OkLjtBmMpHOUZNuYNbseTAOdOc593/sB17/37f4jm3ebh3bc0wQchVeG1S5fKxUxoJOj6Ujb6Z6JGd8iZhSE6WdIpfOQT+IYCk8LDCkoFFxG0i5vXzOfNy2M8uB9D3DoeAeWaTI0kqZ/cIRkKsvho+08/exBWk4PEA47SGkgi3J6BU8z2n+aaZUGadcgbMHQaI6sU0vjxBraTx6lykxTUBajowUWz6lHDXeRT+X0vNmN/Oyeh2cBfOYzB94w7O+SJJVCkJgwoaKuIlq++NxV3P5UryhPVJIvFLANCNtGwBTQCoFGCsVQqkBjbSnvPT/Btiebae8eIuxYmKaB52seePAxkse38OTjj7PrYCshxxqng2gdbAOR2sOSGj87ypMnXaZOn8rwaBpz4Bil8XCwpUsE/MDqyjLSqYyYOb2Bvp7BC2zbesWA468JwwowNOAm01dcdM7c0Iql8/zKmeeIRcuWYAhNgRA+ZpEGGey9EVphGpKsb2A7IS6YbrP/0Aksy8S2DE6d7mfx5CiXn5Vg1cwI7Z19AXaquPjBNgW+XUJbysHNZ3jieIY5y86nNBaiq6eHcscDM1RcSOigMBjNKRzbEk1Nk/B8b2E+X3AA/5VoVLwmDLtq1Sq01sycOmHlornT8H1PX3L+AmzbJhq2KK2qZeuxQUojJp7SgCxu6AiWLHnSxvM8QnbQTFBKE3YsRlwLrRxOd/VRl4ieoXUsKbgu569YwN7BGPcddWhYuIqmqRMYGs3hJXtIRA3cIovPNE1G0zlKq2qIREPSKIvp2TMnNggRnVNUSpVvGPYFXps3r1YA9bXlE0tiEQquJ1LpHACZbJ5LzpvP8dEox1t7iNsByAw1JlEQwEY9L/BgIQR512VSfSXJrGJ0cBBfCSorE3i+P75+1PMUZfEwN1x5PtddczHTJtWSyeU5fLyNafFM8MG8PMr3sQxJ31AGqySBsA3IFfybr79Izp5V/3atNatWrXrDY3lBZe/PKsBIlMXrQ7aFUlqMLVhQOkA0vOmay3j4uGRgJE1IuqixTVpC4itNPGozODSMkBLla8KOSU39BI72eviRSuprqygU3PGe8Zhx8wWXfD6PEPDUzuOUZFspMfN4whqfGgmhyLqa0kQFaI2Xzsi6GY2suWjZTUB48+bN/ss9n5WvjRQrAMqqKsqqDNPAV0qI4mIF2zIxLYuSsMmV11zJnXt9MtohFjaDRr7WFFzFxKo4bmqAts4BwiEL1/UoiUfZeEwSrZ9N2DH4dQW4sblANOyw79hp1MAJFtZBVtlIQAijuCBRk8z6WKFwsGwpOFf/souWT7TDsSteCdHv14RhiwdcWhILx8fA/UprHMemr2+QQ0dbGE7lmVxfzkUXnsdPt41ytCtPaUhgyGD+6guTVY0+jz70CwzLoeC6zJrWwNqrVzJn+gSyOfc31qyMb26WJp1tbcxNZMljB8skAqFihDRQhRzYYSoqysHzMQ0JmbS+6KJzOGvJ/PcJIfS6devUG4Z9Qfwv2pBCjwmKhGyLvYdaeHrzYwwde5oH7r2Pwye7mT21juvedBn7M7Xc/WwPyeEhysOQz+WoqypjcXWen9z5EI4TwjINJtQkikXQC8tVCMBVClPnCVsCrQL2njBshOUgLAfXF4yaFZTEwlDUVvayGcMpj+vL1qy+CJj2mc98Rr+c5/1ag8Y8J0hpSE61dbFyZimXLqrgypnw0MOP05vMUxYPcfMNlzDz/Gt46FCBXzxzAsN28HzF4qZaZseH+dE9m0EIvDHwudY4tvGbrICiE4+N/aTlIKxQcRGxgWmYpDwT3ylFOsY4O15KQ1BI+u96+/Wh6U3zbhVCvKx4Y+O14LBSSq20Lr/0gmV/ef7yWTKTy2OZUpi2w569h5hRZWEbkgo7y6+27ON4T46jJ7pYOLOBpcsW05tz2LR/gEo7SyIimVgVw/N8njnUw9wZjePa/qd7ksSiISxDBgP5Yh4POxan+0bR6R7q6yvwMAIOgZDYlkl79zC56ASmNDUEywyFQAiJymcom9BIR0dyWnXI+f4jzc3pl+tO+9rxWMcxVPFMpIB0Js/safX4pZPZ1ZIm5FhMri1l7dIYF0+DunCGBx99FtdTnHPWAt505UU82Rnjsb19DKddzj57Dm6hwNDIKL6Gux7YxIGtj3HfA4+QzBQwTaPIvAsW+yYqq+gTVQhVQLnuWD0M+PQn89TWVv8aFUujMSX0qsaEW+ub+rPFWsF4w7Bn0h3zeYVhCEIOjz21j7s2PosQsGbVUnYPlHCgM0csbIIVIV7o4txGA1MoXNcjlc5SErV5641XYDWezc+PO/z4sTYcJ0R9bQXNWw8xs8LjhrNKWF49yiObt2IWt2sJIcjnPRobKulOC9xsDqG8wKhag+eSNCuprUmAp5DyObtJyybbN0wlXTrkDiz1fYV+mYoog9dIWax1TJ6zbMqty+dNDx3as4uY1ycyRJkxrYHZTZP55c4uent6MVUWDIdn2gS+U8bs6Q24vo9S4HkFpk2uZ3JjA45lsnD2ZEzTZM+B4yyt8/BcqK+McPzUacomTCUWtlFa43s+icoyvEgpu3fuZ+60UjQGwi/QP5Sm325g7qIZqJwbrBMXAt+XyLISHr77QbGwZAi7tKp6077Uhk9tvK9fPyd1/vpm2wVnMDrUPzDcm3d9wiqp18wNc3jLo/zs3k2caO/jrddfSuWcC9ifncTmzjKyThWrVswlX3CLE5ugVZhK55ACpk+uw7FNwhGH+tpKTrb1EA47+FpSXhKhf2i0GI6DbZMFBUuXz8OafjY/25anr7cf21ZsO61pmjWVM9XjfE9jJErY+8we0if3imlzG/1lS2bZpqHeFYTvl/7cXxOh2A+URNXA4GgfWlNQQjtOmLesnMjC6Gladm7mznseQpo2b7r6Im689mLWnL8AowhSe6F2h2Vb5DzBjr0nOXFoH7Yh8HVAnO4vRCiNhce5PNI0cWJRdC7LZVecy/JLL+FXnVHu2FGgumkhk6bUoXKBdoXvK4zyEnZvP8K+TQ9y3cVzwTNkrq+VpikV79BaO8U7rXjdh+LNYLS2tqqKirKL33zZ2fNb27tUU0LJrAtVpWFm1To0xH1Onh6iedsRbCdEaTwy3qRnnK+jCYdsCr5mc/OzHNz+NGLwOItqNZMbqghZJtsOtjFi17Ni0QxyeRe0JlQSx4pGEFqj8gUSlaXMWzCXiVOmMHV6Azof0EOUrzDKYmx9/FmOP/M4N69swBU2pvbEodZh/6xLrijbvut45p577nmiePb6jaoY6Oweasd3iVZO5NCAQVlYky4okq6JY8DFk/O8eWaBbU88znAqi2XK54lZhEMWJzv6ueuOe6jOHub6ZeVcvKiWhppSTHxOtXawrz/EFRetIJPNBfukDYkTi6B9H1X0YC+dQxXylJSEx683WilkSYztzds48sidrD2rlIKr0EqjfZ++UVe++c2r1UWrlt4SCsUuMAz5khKkXxOGbW5uLlLbTXMkleeS8+bx7GmTIyMxSsMS7eXRQjKUUSSiBrWhHKNDgximOb562zINBobTPPGrp7hhUYilcxpwsRjN+hQ8hSdttveEWHvz9cSjDo4TQmFgxUsRThjhhJClMWQ8hlkaQ0ZC4+KbWmsI2bSeOM2Bx37OO69eQp4wGjANQTqdxYxXaGxLrP/Eu3cbhiM9z39J97Sbr5V5bHNzM64vMoYTwzIEN1+9kp/+Ygt6ssHshMdw1sexTFI5n56hNOdVlVFwg1ahUopQ2OGZY0dZMUlSFjUZTrtYhkQX56kDg0MMZE1Onmqjv+MUg/39KA3RRAUyFMFTgnBJKfFYCC1MquvraZpWj9Aa7SukafPsY49zxdIafDMCXg6kiWWZnOobpbR2lkD7oq627NxUqn+tEEIXQfBvcHeUEkPDyRyqJujzvu3qc7jrF0/S2zfKWVNjCAo8vKON6QuWEYqVkM7ki4395zQYPc/HVyaGLDLThcTDorxMcm5tP8MHHqXENpkzrZyK8gioPEiPXMGjd6CVfFIhLZtjRwV7d03lzTdchuWY9J/uwxg9TfWyGWTyHlIKtLQRUnN6xGPS3Kka5Srf862eI5vLgP7XffHU2tqKlEInM6OZpimTb73grJmMJFPasS25cO40jvRqdrWkONCtKGucz4qzl5PLFZ6b1hS9wrQsDpzqY36dSa7gYRgmSAMMCy0M6irjTK4rp6Ghllh5GVqaxRGEwnFC1NRUUFtdRlVpiJkTQxw81suU2fOwy2Jsf2YP1X4X9fXVeAUXoTUYFqbKs6PdZdGKs1WopMbAzT5d2nDBfxRhqa/74knddtunJa67996HfvXU8KhnVFWWGflCwc/lCmrNyoVcccUlXP2mq1h13mIKxcH4mVODXL7ApLoEIlLJ7k5FIirx3EIRABecb14bFKwoBcPG8320VwhQGMJACUnOVWTyPr60OHGyD6ukglgiDq5iZKCPuooovusj0CANLEMwMDSqZSyhSitKfQqZB6XpfOKNliJn7pddLwBaT3ev++g//PhRGa34UVVDnRGJhGQymfINfPBd0qnseEGji5MW07axHIdcwWPNygXs7A2xo0tSGreIxEIYto0dDuFEQgjTBK3x3TzK94JBujQC8UzlBVAY6bL1RJJlq1aDWwAEtiE4M+hrITEtwcm2Pnf+ooUSu+Rrwll4tYgu3V7spqnXs0jmC8veKRUF0jq7+72+m/moYeh5qa4+Xyulfc8XWikhpBSmY2snHsNybNBaeJ6HaZnktRCbn9iFat/LzPICUyfXkc4UEMonEg2jCnmkUKB8PAx8LRBeHinAjIR4qPkITL+AK65fgzecxCyN88v7NzGLE9TXV+H5Gl9pokbO3XQoa8265MZ/bZhyyV8rtc2Cpf7LwQx4zRmWIvlZKSWFEErr/hJyrT8mZF8FGvw85PIgJFhmkF99v7gDFPCKzPWQ4/f0j/Lo/b/Uk0Mj8rwZYYG0xKbtrXQlFbG6qUws01QyQonlkzeiZCPVbNt9iuiEGVx57cWoTAY0yIij9+w8rgd3P6wuXFpNasQlVmLpltYh6z+eKnzpn776449p7ctiGazfkLX9PXu5tX7cFOJCD8DN7bvG1N7FKG8eyp+FUo7SKiWFyICIg7ZBO2gdxTAsIiGQFuDw8AMbKfS24AlbhRLV+txVyxkdGBYnT3WKkeFhkR3oQYZi2o6X69kzG/WMWZNQqXQgUq2VxDQEkQgP/eQemuweps1s5ERrin+8ffv3/utnj7x3LRh3aK1eLqO+lg376/QPzjw0rdvCMNEEckIIV2vtQK/FSJ+NTQxJDKwpvjsSN5Q6l5LIxW1H2yYL/MjEpsnP37vj+eD6YBlgFpGJbgGKuRhPoXJuSjr2Kc9n18f/5uvHKqvrFmzbc+r+e+/66Y+0XicFn9G8jEb9ozDsGQY2YLOAzeoPFYFee8cdxh1rL2+CoVWke0uU1k1oPVUpf5bQqloEardpMNoEtEjbKqDYiWENI0QX2tkjQk2nft14xQaEfiXO4/8DlfeoZNBKiy4AAAAASUVORK5CYII=" width="30" height="40">Giraffe</button>
     </div>
     <div id="pairs" style="display:flex;flex-direction:column;gap:14px"></div>
     <div class="row"><button type="button" class="btn" id="wmore">Weiter zur nächsten Situation →</button></div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="stolper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Häufige Stolpersteine</button></div>
-    <div class="row xl"><span class="note">Üben:</span><button class="btn prac" data-go="umwandler"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Satz-Umwandler</button></div>
+    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="umwandler"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Satz-Umwandler</button></div>
     </div>
   </section>
 </div>
@@ -696,7 +784,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     {id:"video",title:"Kamera aus im Videocall",who:"Im Videocall",wolf:"Bei euch ist ja nie jemand wirklich dabei. Ich rede hier gegen eine Wand!",
      ex:{b:"In der Videokonferenz hatten sieben von zehn Personen die Kamera aus, und auf meine Frage kam keine Reaktion.",g:"verunsichert und ein wenig einsam",n:"Kontakt und Rückmeldung im Team",r:"Wärt ihr bereit, bei Fragen kurz ein Zeichen zu geben, zum Beispiel per Chat oder Mikrofon?"}},
     {id:"release",title:"Veröffentlichung ohne Information",who:"Im Support",wolf:"Ständig veröffentlicht ihr einfach Neuerungen, ohne uns was zu sagen. Euch ist der Support völlig egal!",
-     ex:{b:"Bei den letzten drei Software-Neuerscheinungen habe ich von der Veröffentlichung erst durch Kundenanfragen erfahren.",g:"verärgert und frustriert",n:"Verlässlichkeit und Information, um Kunden gut zu beraten",r:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren, damit wir den Support vorbereiten können?"}},
+     ex:{b:"Bei den letzten drei Neuerungen habe ich von der Veröffentlichung erst durch Kundenanfragen erfahren.",g:"verärgert und frustriert",n:"Verlässlichkeit und Information, um Kunden gut zu beraten",r:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren, damit wir den Support vorbereiten können?"}},
     {id:"ueberstunden",title:"Überstunden ohne Rücksprache",who:"Im Team",wolf:"Ihr entscheidet einfach über meine Überstunden, als wäre ich gar nicht da!",
      ex:{b:"Meine Überstunden aus den letzten Wochen wurden ausbezahlt, ohne dass wir vorher darüber gesprochen haben.",g:"verärgert und erschöpft",n:"Wahlfreiheit, Austausch und Erholung",r:"Wärst du bereit, künftig vorher mit mir zu besprechen, ob ich meine Überstunden ausbezahlt bekomme oder als freie Tage nehme?"}},
     {id:"falsch",title:"Falsch verstanden",who:"Im Team",wolf:"Das hast du falsch verstanden! Hör doch mal richtig zu!",
@@ -872,11 +960,194 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   var $=function(id){return document.getElementById(id)};
 
   /* ---------- Tabs ---------- */
-  var TABS=["start","wissen","ueben","schritte","quiz","umwandler","listen","raten","wolf","stolper","gefuehl","gefliste","bedliste","zuhoeren","bitten","smiley","mix"];
+  var TABS=["start","wissen","ueben","schritte","quiz","umwandler","listen","raten","wolf","stolper","gefuehl","gefliste","bedliste","zuhoeren","bitten","smiley","mix","quellen"];
   var PARENT={gefliste:"listen",bedliste:"listen"};
   var SECTION={wissen:"wissen",schritte:"wissen",listen:"wissen",gefliste:"wissen",bedliste:"wissen",wolf:"wissen",stolper:"wissen",ueben:"ueben",quiz:"ueben",gefuehl:"ueben",raten:"ueben",umwandler:"ueben",zuhoeren:"wissen",bitten:"ueben",smiley:"ueben",mix:"ueben"};
+  var ENDQ={
+    g:[
+      {t:"Deine Präsenz ist das wertvollste Geschenk, das du einem anderen machen kannst.",q:"Wem könntest du heute einmal ganz aufmerksam zuhören?"},
+      {t:"Nimm dir Zeit, zu verstehen. Tu nicht einfach irgendwas, sei da.",q:"Wo magst du heute einmal einfach da sein?"},
+      {t:"Empathie liegt in unserer Fähigkeit, einfach da zu sein – ohne eigene Meinung.",f:1,q:"Wann warst du zuletzt ganz da, ohne eigene Meinung?"},
+      {t:"Was andere tun, mag der Auslöser unserer Gefühle sein, aber niemals die Ursache.",q:"Was steckt in dir, wenn dich etwas auslöst?"},
+      {t:"Menschen machen uns nicht wütend. Wie wir denken, macht uns wütend.",q:"Welcher Gedanke steckt hinter deinem letzten Ärger?"},
+      {t:"Alle menschlichen Handlungen sind ein Versuch, Bedürfnisse zu erfüllen.",q:"Welches Bedürfnis wollte jemand mit seinem Handeln erfüllen?"},
+      {t:"Wenn wir lernen, aus dem Herzen zu sprechen, ändern wir die Gewohnheiten unseres Lebens.",q:"Was möchtest du heute einmal aus dem Herzen sagen?"},
+      {t:"Deine Gegenwart ist das wertvollste Geschenk, das du einem anderen Menschen machen kannst.",q:"Wem könntest du heute deine ganze Gegenwart schenken?"},
+      {t:"Mit unerfüllten Bedürfnissen in Kontakt zu kommen, ist wichtig für den Heilungsprozess.",q:"Welches Bedürfnis möchte heute von dir gehört werden?"},
+      {t:"Obwohl wir unsere Art zu sprechen vielleicht nicht als ‚gewalttätig‘ betrachten, führen unsere Worte oft zu Verletzungen und Schmerz, sei es für andere oder für uns selbst.",q:"Welches Wort würdest du heute gern anders sagen?"},
+      {t:"Hinter jedem „Nein“ steckt ein „Ja“ für ein anderes Bedürfnis.",f:1,q:"Zu welchem Bedürfnis sagst du ja, wenn du nein sagst?"},
+      {t:"Nutze Wut als Weckruf für unerfüllte Bedürfnisse.",q:"Welches Bedürfnis meldet sich, wenn du wütend wirst?"}
+    ],
+    r:[
+      {t:"Deine Präsenz ist das wertvollste Geschenk, das du einem anderen machen kannst.",q:"Wem könntest du heute einmal ganz aufmerksam zuhören?"},
+      {t:"Nimm dir Zeit, zu verstehen. Tu nicht einfach irgendwas, sei da.",q:"Wo magst du heute einmal einfach da sein?"},
+      {t:"Empathie liegt in unserer Fähigkeit, einfach da zu sein – ohne eigene Meinung.",f:1,q:"Wann warst du zuletzt ganz da, ohne eigene Meinung?"},
+      {t:"Was andere tun, mag der Auslöser unserer Gefühle sein, aber niemals die Ursache.",q:"Was steckt in dir, wenn dich etwas auslöst?"},
+      {t:"Menschen machen uns nicht wütend. Wie wir denken, macht uns wütend.",q:"Welcher Gedanke steckt hinter deinem letzten Ärger?"},
+      {t:"Alle menschlichen Handlungen sind ein Versuch, Bedürfnisse zu erfüllen.",q:"Welches Bedürfnis wollte jemand mit seinem Handeln erfüllen?"},
+      {t:"Wenn wir lernen, aus dem Herzen zu sprechen, ändern wir die Gewohnheiten unseres Lebens.",q:"Was möchtest du heute einmal aus dem Herzen sagen?"},
+      {t:"Deine Gegenwart ist das wertvollste Geschenk, das du einem anderen Menschen machen kannst.",q:"Wem könntest du heute deine ganze Gegenwart schenken?"},
+      {t:"Mit unerfüllten Bedürfnissen in Kontakt zu kommen, ist wichtig für den Heilungsprozess.",q:"Welches Bedürfnis möchte heute von dir gehört werden?"},
+      {t:"Obwohl wir unsere Art zu sprechen vielleicht nicht als ‚gewalttätig‘ betrachten, führen unsere Worte oft zu Verletzungen und Schmerz, sei es für andere oder für uns selbst.",q:"Welches Wort würdest du heute gern anders sagen?"},
+      {t:"Hinter jedem „Nein“ steckt ein „Ja“ für ein anderes Bedürfnis.",f:1,q:"Zu welchem Bedürfnis sagst du ja, wenn du nein sagst?"},
+      {t:"Nutze Wut als Weckruf für unerfüllte Bedürfnisse.",q:"Welches Bedürfnis meldet sich, wenn du wütend wirst?"}
+    ]
+  };
+  var endSeen={g:{},r:{}};
+  function endBox(k){
+    var a=ENDQ[k],idx=shuffle(a.map(function(_,i){return i})).sort(function(x,y){return (endSeen[k][x]||0)-(endSeen[k][y]||0)});
+    endSeen[k][idx[0]]=(endSeen[k][idx[0]]||0)+1;
+    var e=a[idx[0]];
+    return '<div class="wrapup"><p class="wq">„'+e.t+'“</p><p class="wsrc">'+(e.f?"Frei nach Marshall B. Rosenberg":"Marshall B. Rosenberg, frei übersetzt")+'</p><p class="wask">'+e.q+'</p></div>';
+  }
+  function nGet(){var a=[];try{a=JSON.parse(localStorage.getItem("gfk-beduerfnisse")||"[]");if(!Array.isArray(a))a=[]}catch(e){a=[]}return a.filter(function(x){return x&&typeof x.n==="string"})}
+  function nSet(a){try{localStorage.setItem("gfk-beduerfnisse",JSON.stringify(a.slice(-300)))}catch(e){}}
+  function nCat(n){for(var i=0;i<NEEDS.length;i++)if(NEEDS[i][1].indexOf(n)>=0)return i;return -1}
+  function nCloud(nw){
+    var cnt={},order=[],vm={};nGet().forEach(function(x){if(!cnt[x.n]){cnt[x.n]=0;order.push(x.n)}cnt[x.n]++;if(x.v!==undefined&&vm[x.n]===undefined)vm[x.n]=x.v});
+    order.sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b,"de")});
+    var mx=1;order.forEach(function(k){mx=Math.max(mx,cnt[k])});
+    var hs=function(t){var h=0;for(var q=0;q<t.length;q++)h=(h*31+t.charCodeAt(q))>>>0;return h};
+    return '<div class="ncloud" role="img" aria-label="Deine Bedürfnisse: '+order.map(function(k){return k+(cnt[k]>1?" ("+cnt[k]+"×)":"")}).join(", ")+'">'+order.map(function(k,oi){
+      var c=cnt[k],ci=nCat(k),col=ci>=0?CATIC[ci]:CATIC[0],sz=Math.min(2.4,.95+.3*(c-1)),w=c>1?700:500;
+      return '<span class="'+(k===nw?"new":"")+(oi>0&&k.length<=12&&(vm[k]!==undefined?vm[k]===1:hs(k)%3===0)?" v":"")+'" style="--c:'+col[1]+';--bgc:'+col[2]+';--cd:'+col[3]+';--bgd:'+col[4]+';font-size:'+sz.toFixed(2)+'rem;font-weight:'+w+'" data-fs="'+sz.toFixed(2)+'">'+k+'</span>';
+    }).join("")+'</div>';
+  }
+  var IC_BULB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2V16h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></svg>';
+  var IC_THINK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.500" cy="10" r=".6" fill="currentColor"/><circle cx="15.500" cy="10" r="2.800"/><path d="M18 12.500c1 2 1.200 4 .5 6M8.500 16h4.500"/></svg>';
+  function tileBtn(gx,cnt){return '<button type="button" data-c="'+gx+'">'+icSpan(CATIC[gx])+'<span class="tl"><span>'+NEEDS[gx][0]+'</span><small>'+(cnt==null?"":cnt)+'</small></span></button>'}
+  function nFit(el){
+    if(!el)return;
+    var sp=el.querySelectorAll("span"),k=1,i=0;
+    while(i++<14&&el.scrollHeight>el.clientHeight+1&&k>.5){
+      k*=.9;
+      for(var j=0;j<sp.length;j++)sp[j].style.fontSize=(parseFloat(sp[j].getAttribute("data-fs"))*k).toFixed(2)+"rem";
+    }
+  }
+  function fGet(){var a=[];try{a=JSON.parse(localStorage.getItem("gfk-gefuehle")||"[]");if(!Array.isArray(a))a=[]}catch(e){a=[]}return a.filter(function(x){return x&&typeof x.n==="string"&&typeof x.x==="number"})}
+  function fSet(a){try{localStorage.setItem("gfk-gefuehle",JSON.stringify(a.slice(-300)))}catch(e){}}
+  function fGrp(n){for(var i=0;i<FEEL_G.length;i++)if(FEEL_G[i][1].indexOf(n)>=0)return i;return -1}
+  function fAdd(n){
+    var a=fGet(),ex=a.filter(function(x){return x.n===n})[0],x,y;
+    if(ex){x=ex.x;y=ex.y}else{
+      var slots=[],cx,cy,best=-1,sc,conf=function(o,px,py){return Math.max(Math.abs(o.x-px)*3.3/82,Math.abs(o.y-py)*3.3/46)};
+      [22,50,78].forEach(function(gx){[14,32,50,68,86].forEach(function(gy){slots.push([gx+(Math.random()-.5)*8,gy+(Math.random()-.5)*6])})});
+      var free=slots.filter(function(sl){return a.every(function(o){return conf(o,sl[0],sl[1])>=1})});
+      if(free.length){var pk=free[Math.floor(Math.random()*free.length)];x=pk[0];y=pk[1]}
+      else for(var tries=0;tries<200;tries++){
+        cx=14+Math.random()*72;cy=12+Math.random()*74;
+        sc=a.reduce(function(m,o){return Math.min(m,conf(o,cx,cy))},9);
+        if(sc>best){best=sc;x=cx;y=cy}
+      }
+    }
+    a.push({n:n,t:Date.now(),x:x,y:y});fSet(a);
+  }
+  var STAR='<path d="M12 1.500l2.700 7.800L22.500 12l-7.800 2.700L12 22.500l-2.700-7.800L1.500 12l7.800-2.700z"/>';
+  function fSky(nw){
+    var cnt={},pos={},order=[];fGet().forEach(function(e){if(!cnt[e.n]){cnt[e.n]=0;order.push(e.n);pos[e.n]=e}cnt[e.n]++});
+    var mx=1;order.forEach(function(k){mx=Math.max(mx,cnt[k])});
+    return '<div class="sky" role="img" aria-label="Dein Gefühlshimmel: '+order.join(", ")+'">'+order.map(function(k,i){
+      var c=cnt[k],ok=fGrp(k)<4,sz=Math.min(40,16+7*(c-1)),col=ok?"#FFE08A":"#A9BCFF",gl=ok?"rgba(255,224,138,.8)":"rgba(169,188,255,.6)";
+      return '<div class="st'+(c>1?" hi":"")+(k===nw?" new":"")+'" style="left:'+pos[k].x.toFixed(1)+'%;top:'+pos[k].y.toFixed(1)+'%;--gl:'+gl+'"><svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="'+col+'" style="animation-delay:-'+((i*1.3)%4.5).toFixed(1)+'s" aria-hidden="true">'+STAR+'</svg><span>'+k+'</span></div>';
+    }).join("")+'</div>';
+  }
+  function feelBox(){
+    var cats=FEEL_G.map(function(g,gx){return '<button type="button" data-c="'+gx+'">'+icSpan(g[2])+'<span class="tl"><span>'+g[0]+'</span></span></button>'}).join("");
+    var lists=FEEL_G.map(function(g,gx){return '<div class="nlist" data-c="'+gx+'" hidden><div class="chips">'+g[1].map(function(n){return '<button type="button" class="nchip" data-n="'+n+'" aria-pressed="false">'+n+'</button>'}).join("")+'</div></div>'}).join("");
+    return '<div class="wrapup" id="fwrap"><p class="wq">Und wie geht es dir gerade?</p><div class="nbody"><div class="nstep"><p class="wsrc">Tippe eine Gruppe an und wähle dann ein Gefühl. Es kommt als Stern an deinen Himmel.</p><div class="ncats">'+cats+'</div>'+
+      '<div class="nlists" hidden>'+lists+'<p class="note" style="margin:14px 0 0"><button type="button" class="btn nback">← Andere Gruppe</button></p></div></div>'+
+      '<div class="nrow"><button type="button" class="btn nskip">Heute nicht</button>'+(fGet().length?'<button type="button" class="btn nview">Meinen Himmel ansehen</button>':'')+'</div></div></div>';
+  }
+  function bindFeel(){
+    var w=$("fwrap"); if(!w)return; var body=w.querySelector(".nbody");
+    function sky(nw){
+      body.innerHTML=(nw?'<p style="margin:0 0 4px">Gespeichert: <b>'+nw+'</b>. Je öfter du ein Gefühl wählst, desto größer leuchtet es.</p>':'<p class="wsrc" style="margin:0">Dein Gefühlshimmel</p>')+fSky(nw)+
+        '<p class="wsrc" style="margin:0 0 8px">Angenehme und unangenehme Gefühle gehören zu unserem Leben. Sie sind wichtige Signale für uns. Er bleibt nur in diesem Browser gespeichert.</p><div class="nrow"><button type="button" class="btn nclr">Himmel leeren</button></div>';
+      body.querySelector(".nclr").addEventListener("click",function(){
+        var row=body.querySelector(".nrow");
+        row.innerHTML='<span class="note">Alle Sterne entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+        row.querySelector('[data-y="1"]').addEventListener("click",function(){fSet([]);needRender();body.innerHTML='<p class="wsrc" style="margin:0">Der Himmel ist leer. Beim nächsten Mal fängst du neu an.</p>'});
+        row.querySelector('[data-y="0"]').addEventListener("click",function(){sky(nw)});
+      });
+    }
+    var cats=w.querySelector(".ncats"),lists=w.querySelector(".nlists"),hint=w.querySelector(".nstep .wsrc");
+    cats.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+      cats.hidden=true;hint.hidden=true;lists.hidden=false;
+      lists.querySelectorAll(".nlist").forEach(function(l){l.hidden=l.getAttribute("data-c")!==b.getAttribute("data-c")});
+    })});
+    w.querySelector(".nback").addEventListener("click",function(){lists.hidden=true;cats.hidden=false;hint.hidden=false});
+    w.querySelectorAll(".nchip").forEach(function(b){b.disabled=false;b.addEventListener("click",function(){var n=b.getAttribute("data-n");fAdd(n);needRender();sky(n)})});
+    w.querySelector(".nskip").addEventListener("click",function(){body.innerHTML='<p class="wsrc" style="margin:0">Alles gut. Vielleicht beim nächsten Mal.</p>'});
+    var v=w.querySelector(".nview"); if(v)v.addEventListener("click",function(){sky(null)});
+  }
+  function skyRender(){
+    var el=$("sky-start"); if(!el)return;
+    var a=fGet(); if(!a.length){el.hidden=true;el.innerHTML="";return}
+    el.hidden=false;
+    el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><svg class="skywin" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A3A"/><stop offset="1" stop-color="#2F4584"/></linearGradient></defs>'+
+      '<path d="M22 94V46a38 38 0 0 1 76 0v48z" fill="url(#skyg)" stroke="#5E3416" stroke-width="4" stroke-linejoin="round"/>'+
+      '<path d="M60 8v86M22 58h76" stroke="#5E3416" stroke-width="2.500"/>'+
+      '<path d="M46 30l1.600 4.400 4.400 1.600-4.400 1.600L46 42l-1.600-4.400L40 36l4.400-1.600z" fill="#FFE08A"/><path d="M80 44l1.300 3.600 3.600 1.300-3.600 1.300L80 54l-1.300-3.600L75 49l3.600-1.300z" fill="#A9BCFF"/><path d="M42 72l1.100 3 3 1.100-3 1.100L42 80l-1.100-3-3-1.100 3-1.100z" fill="#A9BCFF"/><circle cx="82" cy="76" r="2.500" fill="#FFE08A"/>'+
+      '<rect x="14" y="92" width="92" height="7" rx="2" fill="#7A4521" stroke="#5E3416" stroke-width="2"/></svg><span>Meinen Gefühlshimmel ansehen</span></button>';
+    el.querySelector(".gtoggle").addEventListener("click",function(e){gOpener=e.currentTarget;skyShow()});
+  }
+  function skyShow(){
+    gmodal.setAttribute("aria-label","Dein Gefühlshimmel");
+    gmodal.innerHTML='<div class="gsheet"><h3>Dein Gefühlshimmel</h3>'+fSky(null)+
+      '<p class="note">Je öfter du ein Gefühl wählst, desto größer leuchtet es. Angenehme und unangenehme Gefühle gehören zu unserem Leben. Sie sind wichtige Signale für uns. Er bleibt in diesem Browser gespeichert.</p>'+
+      '<div class="grow"><button type="button" class="btn primary gclose">Schließen</button><button type="button" class="btn gclear">Himmel leeren</button></div></div>';
+    gmodal.hidden=false; document.body.style.overflow="hidden";
+    var close=gmodal.querySelector(".gclose"); close.addEventListener("click",gardenClose); close.focus({preventScroll:true});
+    gmodal.querySelector(".gclear").addEventListener("click",function(){
+      var row=gmodal.querySelector(".grow");
+      row.innerHTML='<span class="note">Alle Sterne entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+      row.querySelector('[data-y="1"]').addEventListener("click",function(){fSet([]);gardenClose()});
+      row.querySelector('[data-y="0"]').addEventListener("click",skyShow);
+    });
+  }
+  function dayQuote(){
+    var el=$("dayq"); if(!el)return;
+    var seen={},all=[];["g","r"].forEach(function(k){ENDQ[k].forEach(function(e){if(!seen[e.t]){seen[e.t]=1;all.push(e)}})});
+    var last="";try{last=localStorage.getItem("gfk-gedanke")||""}catch(e){}
+    var pool=all.filter(function(e){return e.t!==last});if(!pool.length)pool=all;
+    var e=pool[Math.floor(Math.random()*pool.length)];
+    try{localStorage.setItem("gfk-gedanke",e.t)}catch(x){}
+    el.hidden=false;
+    el.innerHTML='<p class="dt">'+e.t+'</p><p class="ds">'+(e.f?'Frei nach Marshall B. Rosenberg':'Marshall B. Rosenberg, frei übersetzt')+'</p>';
+  }
+  function needBox(){
+    var cats=NEEDS.map(function(g,gx){return '<button type="button" data-c="'+gx+'">'+icSpan(CATIC[gx])+'<span>'+g[0]+'</span></button>'}).join("");
+    var lists=NEEDS.map(function(g,gx){return '<div class="nlist" data-c="'+gx+'" hidden><div class="chips">'+g[1].map(function(n){return '<button type="button" class="nchip" data-n="'+n+'" aria-pressed="false">'+n+'</button>'}).join("")+'</div></div>'}).join("");
+    return '<div class="wrapup" id="nwrap"><p class="wq">Und was ist dein Bedürfnis aktuell?</p><div class="nbody"><div class="nstep"><p class="wsrc">Tippe eine Gruppe an und wähle dann eines. Es kommt in deine Bedürfnis-Wolke.</p><div class="ncats">'+cats+'</div>'+
+      '<div class="nlists" hidden>'+lists+'<p class="note" style="margin:14px 0 0"><button type="button" class="btn nback">← Andere Gruppe</button></p></div></div>'+
+      '<div class="nrow"><button type="button" class="btn nskip">Heute nicht</button>'+(nGet().length?'<button type="button" class="btn nview">Meine Wolke ansehen</button>':'')+'</div></div></div>';
+  }
+  function bindNeed(){
+    var w=$("nwrap"); if(!w)return; var body=w.querySelector(".nbody");
+    function cloud(nw){
+      body.innerHTML=(nw?'<p style="margin:0 0 4px">Gespeichert: <b>'+nw+'</b>. Je öfter du ein Bedürfnis wählst, desto größer erscheint es.</p>':'<p class="wsrc" style="margin:0">Deine Bedürfnis-Wolke</p>')+nCloud(nw)+
+        '<p class="wsrc" style="margin:0 0 8px">Sie bleibt nur in diesem Browser gespeichert.</p><div class="nrow"><button type="button" class="btn nclr">Wolke leeren</button></div>';
+      nFit(body.querySelector(".ncloud"));
+      body.querySelector(".nclr").addEventListener("click",function(){
+        var row=body.querySelector(".nrow");
+        row.innerHTML='<span class="note">Alle Bedürfnisse entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+        row.querySelector('[data-y="1"]').addEventListener("click",function(){nSet([]);needRender();body.innerHTML='<p class="wsrc" style="margin:0">Die Wolke ist leer. Beim nächsten Mal fängst du neu an.</p>'});
+        row.querySelector('[data-y="0"]').addEventListener("click",function(){cloud(nw)});
+      });
+    }
+    var cats=w.querySelector(".ncats"),lists=w.querySelector(".nlists"),hint=w.querySelector(".nstep .wsrc");
+    cats.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+      cats.hidden=true;hint.hidden=true;lists.hidden=false;
+      lists.querySelectorAll(".nlist").forEach(function(l){l.hidden=l.getAttribute("data-c")!==b.getAttribute("data-c")});
+    })});
+    w.querySelector(".nback").addEventListener("click",function(){lists.hidden=true;cats.hidden=false;hint.hidden=false});
+    w.querySelectorAll(".nchip").forEach(function(b){b.disabled=false;b.addEventListener("click",function(){var n=b.getAttribute("data-n");var a=nGet();var ex=a.filter(function(x){return x.n===n&&x.v!==undefined})[0];a.push({n:n,t:Date.now(),v:ex?ex.v:(Math.random()<.3?1:0)});nSet(a);needRender();cloud(n)})});
+    w.querySelector(".nskip").addEventListener("click",function(){body.innerHTML='<p class="wsrc" style="margin:0">Alles gut. Vielleicht beim nächsten Mal.</p>'});
+    var v=w.querySelector(".nview"); if(v)v.addEventListener("click",function(){cloud(null)});
+  }
   function focusOn(){document.body.classList.add("focus")}
-  function focusOff(){document.body.classList.remove("focus")}
+  function focusOff(){document.body.classList.remove("focus");ucnt=0;bcnt=0}
+  var ucnt=0,bcnt=0;
   function show(id){
     focusOff();
     if(TABS.indexOf(id)<0)id=TABS[0];
@@ -1031,7 +1302,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     gardenOpen=false; gmodal.hidden=true; gmodal.innerHTML="";
     document.body.style.overflow="";
     if(gOpener&&document.body.contains(gOpener))try{gOpener.focus({preventScroll:true})}catch(e){}
-    gOpener=null; gardenRender();
+    gOpener=null; gardenRender(); needRender();
   }
   gmodal.addEventListener("click",function(e){if(e.target===gmodal)gardenClose()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!gmodal.hidden)gardenClose()});
@@ -1049,8 +1320,41 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     });
     if(!n&&!gmodal.hidden)gardenClose();
   }
+  function needRender(){
+    skyRender();
+    var el=$("nwin-start"); if(!el)return;
+    var a=nGet(); if(!a.length){el.hidden=true;el.innerHTML="";return}
+    var cnt={},order=[];a.forEach(function(x){if(!cnt[x.n]){cnt[x.n]=0;order.push(x.n)}cnt[x.n]++});
+    order.sort(function(x,y){return cnt[y]-cnt[x]||x.localeCompare(y,"de")});
+    el.hidden=false;
+    var gl=order.slice(0,3).map(function(k,i){var ci=nCat(k),col=ci>=0?CATIC[ci]:CATIC[0],pos=[[42,13],[60,7],[78,13]][i];return '<circle cx="'+pos[0]+'" cy="'+pos[1]+'" r="'+(i==1?5:4)+'" fill="'+col[2]+'" stroke="'+col[1]+'" stroke-width="1.6"/>'}).join("");
+    el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><svg class="chest" viewBox="0 0 120 100" aria-hidden="true">'+gl+
+      '<path d="M30 8l1.4 3.600 3.600 1.400-3.600 1.400L30 18l-1.400-3.600L25 13l3.600-1.400z" fill="#F4B942"/><path d="M94 14l1.100 2.900 2.900 1.100-2.900 1.100L94 22l-1.100-2.900L90 18l2.900-1.100z" fill="#F4B942"/>'+
+      '<rect x="18" y="52" width="84" height="38" rx="5" fill="#9A5B2E" stroke="#5E3416" stroke-width="2.5"/>'+
+      '<path d="M18 54V42a42 20 0 0 1 84 0v12z" fill="#B87038" stroke="#5E3416" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<path d="M18 66h84M18 78h84" stroke="#5E3416" stroke-width="1.2" opacity=".35"/>'+
+      '<rect x="34" y="26" width="10" height="64" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><rect x="76" y="26" width="10" height="64" fill="#F4B942" stroke="#A8710F" stroke-width="2"/>'+
+      '<rect x="52" y="48" width="16" height="18" rx="3" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><circle cx="60" cy="56" r="2.600" fill="#5E3416"/><rect x="58.800" y="56" width="2.400" height="6" rx="1" fill="#5E3416"/></svg><span>Meine Bedürfnis-Wolke ansehen</span></button>';
+    el.querySelector(".gtoggle").addEventListener("click",function(e){gOpener=e.currentTarget;needShow()});
+  }
+  function needShow(){
+    gmodal.setAttribute("aria-label","Deine Bedürfnis-Wolke");
+    gmodal.innerHTML='<div class="gsheet"><h3>Deine Bedürfnis-Wolke</h3>'+nCloud(null)+
+      '<p class="note">Je öfter du ein Bedürfnis wählst, desto größer erscheint es. Sie bleibt in diesem Browser gespeichert.</p>'+
+      '<div class="grow"><button type="button" class="btn primary gclose">Schließen</button><button type="button" class="btn gclear">Wolke leeren</button></div></div>';
+    gmodal.hidden=false; document.body.style.overflow="hidden";
+    nFit(gmodal.querySelector(".ncloud"));
+    var close=gmodal.querySelector(".gclose"); close.addEventListener("click",gardenClose); close.focus({preventScroll:true});
+    gmodal.querySelector(".gclear").addEventListener("click",function(){
+      var row=gmodal.querySelector(".grow");
+      row.innerHTML='<span class="note">Alle Bedürfnisse entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+      row.querySelector('[data-y="1"]').addEventListener("click",function(){nSet([]);gardenClose()});
+      row.querySelector('[data-y="0"]').addEventListener("click",needShow);
+    });
+  }
   function gardenShow(){
     var list=gardenList, n=list.length, label=(n===1?"1 Blume":n+" Blumen"), base=Math.max(0,n-60);
+    gmodal.setAttribute("aria-label","Dein Garten");
     gmodal.innerHTML='<div class="gsheet"><h3>Dein Garten</h3>'+
       '<div class="gfield" role="img" aria-label="Garten mit '+label+'">'+list.slice(-60).map(function(f,k){
         var sz=Math.round(46*f.s);
@@ -1179,14 +1483,14 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     idx=shuffle(idx).sort(function(a,b){return (sseen[a]||0)-(sseen[b]||0)});
     var i=idx[0];
     sseen[i]=(sseen[i]||0)+1;
-    setScen(i);
+    setScen(i); if(++ucnt>1)focusOn();
   }
   function buildScenList(){
     var box=$("scenlist"); box.innerHTML="";
     SCEN.forEach(function(sc,i){
       var b=document.createElement("button"); b.type="button"; b.textContent=sc.title; b.setAttribute("data-i",i);
       b.addEventListener("click",function(){
-        sseen[i]=(sseen[i]||0)+1; setScen(i); $("uwork").hidden=false;
+        sseen[i]=(sseen[i]||0)+1; setScen(i); $("uwork").hidden=false; if(++ucnt>1)focusOn();
         box.hidden=true; $("scenpick").setAttribute("aria-expanded","false");
       });
       box.appendChild(b);
@@ -1225,7 +1529,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     {t:"Kunde ruft ständig an",s:"Ein Kunde ruft mehrmals am Tag an und ändert dabei jedes Mal die Anforderungen.",i:"Rufen Sie nicht dauernd an.",e:"Wären Sie bereit, Änderungswünsche gesammelt einmal am Tag, zum Beispiel bis 11 Uhr, per Mail zu schicken?"},
     {t:"Kameras im Videocall",s:"In Videocalls sind alle bis auf zwei Personen mit ausgeschalteter Kamera. Du sprichst oft ins Leere.",i:"Macht doch mal eure Kameras an!",e:"Wärt ihr bereit, in den ersten zehn Minuten des Calls die Kamera einzuschalten, damit wir uns sehen können?"},
     {t:"Zuarbeit kurz vor Schluss",s:"Eine Kollegin schickt ihre Zuarbeiten oft erst kurz vor der Deadline. Dir bleibt kaum Zeit zum Prüfen.",i:"Du musst früher liefern, so geht das nicht!",e:"Wärst du bereit, mir die Unterlagen bis Mittwoch zu schicken, damit ich bis Freitag in Ruhe prüfen kann?"},
-    {t:"Frühzeitig informiert",s:"Du arbeitest im Support. Bei Software-Neuerscheinungen werden diese mehrfach veröffentlicht, ohne dass du vorher Bescheid bekommst.",i:"Informiert uns gefälligst vorher!",e:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren, damit wir den Support vorbereiten können?"},
+    {t:"Frühzeitig informiert",s:"Du arbeitest im Support. Bei Neuerungen wird mehrfach veröffentlicht, ohne dass du vorher Bescheid bekommst.",i:"Informiert uns gefälligst vorher!",e:"Wärst du bereit, mich zwei Wochen vor einer Neuveröffentlichung zu informieren, damit wir den Support vorbereiten können?"},
     {t:"Überstunden besprechen",s:"Deine Überstunden wurden ausbezahlt, ohne dass jemand vorher mit dir gesprochen hat. Du hättest sie lieber als freie Tage genommen.",i:"Entscheidet nicht einfach über meine Überstunden!",e:"Wärst du bereit, künftig vorher mit mir zu besprechen, ob ich meine Überstunden ausbezahlt bekomme oder als freie Tage nehme?"},
     {t:"Verstanden, was gemeint war",s:"In einer Besprechung erklärst du deinen Vorschlag. Dein Kollege fasst ihn zusammen, aber so, wie du ihn gar nicht gemeint hast.",i:"Das hast du falsch verstanden!",e:"Wärst du bereit, in deinen eigenen Worten zu wiederholen, was bei dir angekommen ist?"}
   ];
@@ -1262,14 +1566,14 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     var idx=BIT.map(function(_,i){return i}).filter(function(i){return BIT.length<2||i!==bcur});
     idx=shuffle(idx).sort(function(a,b){return (bseen[a]||0)-(bseen[b]||0)});
     bseen[idx[0]]=(bseen[idx[0]]||0)+1;
-    setBit(idx[0]);
+    setBit(idx[0]); if(++bcnt>1)focusOn();
   }
   (function(){
     var box=$("blist");
     BIT.forEach(function(x,i){
       var b=document.createElement("button"); b.type="button"; b.textContent=x.t; b.setAttribute("data-i",i);
       b.addEventListener("click",function(){
-        bseen[i]=(bseen[i]||0)+1; setBit(i); $("bwork").hidden=false;
+        bseen[i]=(bseen[i]||0)+1; setBit(i); $("bwork").hidden=false; if(++bcnt>1)focusOn();
         box.hidden=true; $("bpick").setAttribute("aria-expanded","false");
       });
       box.appendChild(b);
@@ -1290,7 +1594,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   })();
 
   /* ---------- Listen ---------- */
-  var lopen={};
+  var lopen={}, lsel=-1;
   function chips(arr,q,cls){
     return arr.filter(function(x){return !q||x.toLowerCase().indexOf(q)>=0}).map(function(x){return '<span class="chip'+(cls?" "+cls:"")+'">'+x+(NEEDHINT[x]?' <small>('+NEEDHINT[x]+')</small>':'')+'</span>'}).join("");
   }
@@ -1303,6 +1607,17 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     f+='<div class="group"><h3 style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500">'+icSpan(FEELIC.no)+'<span>Wenn Bedürfnisse unerfüllt sind</span></h3><div class="chips">'+(b||'<span class="note">Kein Treffer</span>')+'</div></div>';
     $("feelbox").innerHTML=f;
     var n='',any=false;
+    if(!q){
+      if(lsel<0){
+        n='<p class="note" style="margin:0 0 4px">Tippe eine Gruppe an.</p><div class="ncats lcats">'+NEEDS.map(function(g,gx){return tileBtn(gx,g[1].length)}).join("")+'</div>';
+      }else{
+        n='<h3 style="display:flex;align-items:center;gap:10px;margin:0 0 6px">'+icSpan(CATIC[lsel])+'<span>'+NEEDS[lsel][0]+'</span></h3><div class="chips">'+chips(NEEDS[lsel][1],"","need")+'</div><p style="margin:14px 0 0"><button type="button" class="btn lback">← Andere Gruppe</button></p>';
+      }
+      $("needbox").innerHTML=n;
+      var lb=$("needbox").querySelector(".lback"); if(lb)lb.addEventListener("click",function(){lsel=-1;renderLists()});
+      $("needbox").querySelectorAll(".lcats button").forEach(function(b){b.addEventListener("click",function(){lsel=+b.getAttribute("data-c");renderLists()})});
+      return;
+    }
     NEEDS.forEach(function(g,gx){
       var c=chips(g[1],q,"need");
       if(c){
@@ -1360,7 +1675,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
      p:[["Respekt","im Umgang miteinander"],["Sicherheit","um ruhig und sachlich bleiben zu können"],["Unterstützung","vom Team in schwierigen Gesprächen"],["Verständnis","für meine Rolle"]]},
     {s:"Ein Kunde lobt in einer Mail ausdrücklich deine schnelle Hilfe.",f:"froh",
      p:[["Wertschätzung","für meinen Einsatz"],["Beitrag leisten","weil meine Arbeit dem Kunden wirklich geholfen hat"],["Sinn","weil sich der Aufwand gelohnt hat"],["Kompetenz","weil ich mein Können zeigen konnte"]]},
-    {s:"Du arbeitest im Support. Bei Software-Neuerscheinungen werden diese mehrfach veröffentlicht, ohne dass du vorher informiert wirst. Du erfährst es zuerst durch Kundenanfragen.",f:"verärgert",
+    {s:"Du arbeitest im Support. Bei Neuerungen wird mehrfach veröffentlicht, ohne dass du vorher informiert wirst. Du erfährst es zuerst durch Kundenanfragen.",f:"verärgert",
      p:[["Verlässlichkeit","damit ich mich auf Absprachen stützen kann"],["Information","um Kundenanfragen gut vorbereitet zu beantworten"],["Transparenz","um zu wissen, was wann veröffentlicht wird"]]},
     {s:"Du hast in den letzten Wochen viele Überstunden gemacht. Auf deiner Abrechnung siehst du, dass sie ausbezahlt wurden. Vorher hat niemand mit dir darüber gesprochen.",f:"verärgert",
      p:[["Wahlfreiheit","damit ich selbst entscheiden kann, ob ich Geld oder freie Tage möchte"],["Austausch","um vorher gemeinsam zu klären, was für uns beide passt"],["Erholung","um nach den langen Wochen wieder Kraft zu tanken"]]},
@@ -1413,22 +1728,24 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   }
   function renderRaten(){
     var r=RATEN[ri]; rsel={}; rdone=false;
-    var groups=NEEDS.map(function(g,gx){
-      return '<details class="cat" data-rg="'+gx+'"><summary>'+icSpan(CATIC[gx])+'<span>'+g[0]+'</span><small></small></summary><div class="chips">'+
-        g[1].map(function(n){return '<button type="button" class="nchip" data-n="'+n+'"'+(NEEDHINT[n]?' title="'+NEEDHINT[n]+'"':'')+' aria-pressed="false">'+n+'</button>'}).join("")+'</div></details>';
-    }).join("");
+    if(ri>0)focusOn(); else focusOff();
+    var groups='<div class="ncats rcats">'+NEEDS.map(function(g,gx){return tileBtn(gx,"")}).join("")+'</div>'+
+      '<div class="rlists" hidden>'+NEEDS.map(function(g,gx){
+      return '<div class="rlist" data-rg="'+gx+'" hidden><div class="chips">'+
+        g[1].map(function(n){return '<button type="button" class="nchip" data-n="'+n+'"'+(NEEDHINT[n]?' title="'+NEEDHINT[n]+'"':'')+' aria-pressed="false">'+n+'</button>'}).join("")+'</div></div>';
+    }).join("")+'<p style="margin:14px 0 0"><button type="button" class="btn rback">← Andere Gruppe</button></p></div>';
     $("ratenbox").innerHTML='<div style="display:flex;flex-direction:column;gap:16px">'+rMeadow()+
       '<div class="qmeta"><span>Situation '+(ri+1)+' von '+RATEN.length+'</span></div>'+
       '<div class="scene"><p class="rsit">'+r.s+'</p><div class="speech"><b>Gefühl</b><p>„Ich bin '+r.f+'.“</p></div></div>'+
       '<h3>Was könnte dahinterstecken?</h3>'+
-      '<div class="field"><label for="r-txt" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Vermutung als Frage</label><textarea id="r-txt" rows="2" placeholder="Brauchst du gerade …?"></textarea><div class="hint" id="r-hint" aria-live="polite"></div></div>'+
-      '<div class="oder">oder</div>'+
-      '<details class="cat" data-all="1"><summary><span>Markiere passende Bedürfnisse in den Listen</span><small></small></summary><p class="note" style="margin:0 0 4px">Ich formuliere daraus die Frage für dich.</p><p class="qprev empty" id="r-prev" aria-live="polite"></p>'+groups+'</details>'+
+      '<div class="pickbox"><p class="note" style="margin:0 0 4px">Wähle passende Bedürfnisse. Ich formuliere daraus die Frage für dich.</p>'+groups+'</div>'+
+      '<div class="field" hidden><label for="r-txt" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Vermutung als Frage</label><textarea id="r-txt" rows="2" placeholder="Brauchst du gerade …?"></textarea><div class="hint" id="r-hint" aria-live="polite"></div></div>'+
+      '<div><button type="button" class="modebtn" id="r-mode">Lieber selbst formulieren</button></div>'+
       '<div class="row"><button class="btn primary" id="r-check" disabled>Mal schauen</button></div>'+
       '<div id="r-res" aria-live="polite"></div></div>';
     function rSum(){
       NEEDS.forEach(function(g,gx){
-        var d=$("ratenbox").querySelector('details[data-rg="'+gx+'"] small');
+        var d=$("ratenbox").querySelector('.rcats button[data-c="'+gx+'"] small');
         var k=g[1].filter(function(n){return rsel[n]}).length;
         if(d){d.textContent=k?k+" gewählt":g[1].length;d.className=k?"sel":""}
       });
@@ -1436,6 +1753,14 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
       if(all){all.textContent=tot?tot+" gewählt":"";all.className=tot?"sel":""}
     }
     rSum();
+    (function(){
+      var cs=$("ratenbox").querySelector(".rcats"),ls=$("ratenbox").querySelector(".rlists");
+      cs.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+        cs.hidden=true;ls.hidden=false;
+        ls.querySelectorAll(".rlist").forEach(function(l){l.hidden=l.getAttribute("data-rg")!==b.getAttribute("data-c")});
+      })});
+      ls.querySelector(".rback").addEventListener("click",function(){ls.hidden=true;cs.hidden=false});
+    })();
     $("ratenbox").querySelectorAll(".nchip").forEach(function(b){
       b.addEventListener("click",function(){
         if(rdone)return;
@@ -1446,17 +1771,30 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     });
     function rPrev(){
       var pk=ALLN.filter(function(n){return rsel[n]}), el=$("r-prev");
+      if(!el)return;
       el.hidden=!pk.length;
       el.textContent=pk.length?"Deine Frage: Geht es dir um "+joinDe(pk)+"?":"";
     }
     rPrev();
-    var rdet=$("ratenbox").querySelector("details[data-all]");
-    rdet.addEventListener("toggle",function(){
-      $("ratenbox").querySelector(".field").hidden=rdet.open;
-      $("ratenbox").querySelector(".oder").hidden=rdet.open;
+    $("r-mode").addEventListener("click",function(){
+      var fd=$("ratenbox").querySelector(".field"),pb=$("ratenbox").querySelector(".pickbox"),toText=fd.hidden;
+      fd.hidden=!toText; pb.hidden=toText;
+      this.textContent=toText?"Lieber aus Listen wählen":"Lieber selbst formulieren";
+      if(toText)$("r-txt").focus();
     });
     $("r-txt").addEventListener("input",function(){rHint();rUpdate()});
     $("r-check").addEventListener("click",revealRaten);
+  }
+  function renderRatenEnd(){
+    focusOn();
+    $("ratenbox").innerHTML='<div style="display:flex;flex-direction:column;gap:6px">'+rDone()+needBox()+'<div class="row" style="margin-top:12px"><button class="btn primary" id="r-new">Neue Runde</button></div></div>';
+    bindNeed();
+    $("r-new").addEventListener("click",function(){ri=0;drawRaten();renderRaten();window.scrollTo(0,0)});
+  }
+  function rDone(){
+    var c=["hsl(8,75%,72%)","hsl(38,85%,68%)","hsl(90,50%,68%)","hsl(170,50%,66%)","hsl(205,70%,72%)","hsl(265,60%,76%)","hsl(325,70%,76%)"],s='<div class="rdone" style="text-align:center;margin-top:18px"><div class="gmeadow" role="img" aria-label="Alle sieben Blumen">';
+    for(var i=0;i<RATEN.length;i++)s+='<div class="gslot">'+gFlower(c[i%c.length],rfl[i])+'</div>';
+    return s+'</div><p style="font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin:4px 0 14px">Geschafft!</p></div>';
   }
   function revealRaten(){
     var r=RATEN[ri], txt=$("r-txt").value.trim();
@@ -1469,16 +1807,18 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     var li=function(a){return "<ul>"+a.map(function(x){return "<li><b>"+x[0]+"</b>, "+x[1]+"</li>"}).join("")+"</ul>"};
     var h='<div style="display:flex;flex-direction:column;gap:0"><div class="myq">„'+q+'“</div><div style="height:10px"></div>';
     if(hit.length)h+='<div class="feedback ok"><strong>Das liegt hier nahe</strong>'+li(hit)+'</div>';
-    if(other.length)h+='<div class="feedback neutral"><strong>Auch denkbar</strong>'+joinDe(other)+'. Ob es stimmt, zeigt nur die Nachfrage.</div>';
-    if(picked.length&&miss.length)h+='<div class="feedback neutral"><strong>Noch nicht dabei</strong>'+li(miss)+'</div>';
     if(!picked.length)h+='<div class="feedback neutral"><strong>Mögliche Bedürfnisse</strong>'+li(r.p)+'</div>';
-    h+='<p class="note" style="margin-top:12px">Nur die Person selbst weiß, was wirklich dahintersteckt. Mit einer Frage lädst du sie ein, es selbst zu sagen.</p>';
+    var more='';
+    if(other.length)more+='<div class="feedback neutral"><strong class="fbh">'+IC_THINK+'Deine Ideen</strong>'+joinDe(other)+'. Ob es passt, kannst du über eine Nachfrage erfahren.</div>';
+    if(picked.length&&miss.length)more+='<div class="feedback neutral"><strong class="fbh">'+IC_BULB+'Weitere Ideen</strong>'+li(miss)+'</div>';
+    if(more)h+='<details class="more"'+(hit.length?'':' open')+'><summary>Mehr anzeigen</summary>'+more+'</details>';
     var last=ri===RATEN.length-1;
-    h+='<div class="row" style="margin-top:12px"><button class="btn primary" id="r-next">'+(last?"Neue Runde":"Weiter")+'</button></div></div>';
+    h+='<div class="row" style="margin-top:12px"><button class="btn primary" id="r-next">'+(last?"Zum Abschluss":"Weiter")+'</button></div></div>';
     $("r-res").innerHTML=h; rdone=true;
     $("r-check").disabled=true; $("r-txt").disabled=true;
+    [$("ratenbox").querySelector("h3"),$("ratenbox").querySelector(".pickbox"),$("ratenbox").querySelector(".field"),$("r-mode").parentNode,$("r-check").parentNode].forEach(function(e){if(e)e.hidden=true});
     $("ratenbox").querySelectorAll(".nchip").forEach(function(b){b.disabled=true});
-    $("r-next").addEventListener("click",function(){ri++;if(ri>=RATEN.length){ri=0;drawRaten();}renderRaten();window.scrollTo(0,0)});
+    $("r-next").addEventListener("click",function(){if(last){renderRatenEnd();window.scrollTo(0,0);return}ri++;renderRaten();window.scrollTo(0,0)});
     $("r-next").focus();
   }
   renderRaten();
@@ -1538,6 +1878,16 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   }
   drawGef();
   var ALLF=FEEL_OK.concat(FEEL_NO);
+  var FEEL_G=[
+    ["Freude und Begeisterung",["froh","glücklich","begeistert","erfreut","beschwingt","inspiriert"],['<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>','#A8710F','#FDF1CC','#F4B942','#3A3216'],1],
+    ["Zufriedenheit und Ruhe",["zufrieden","gelassen","entspannt","erfüllt","erleichtert"],['<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9.500v.5M15 9.500v.5"/>','#3F8A3F','#DDF0D6','#8BD28B','#1B3318'],1],
+    ["Zuversicht und Interesse",["zuversichtlich","motiviert","neugierig","gespannt"],['<path d="M12 19V5M6 11l6-6 6 6"/>','#1F7A6B','#D8F0EA','#7FD6C4','#12332D'],1],
+    ["Dankbarkeit und Berührtsein",["dankbar","berührt"],['<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','#C0476B','#F9DEE6','#F08AA8','#3A1F2B'],1],
+    ["Ärger und Frust",["verärgert","genervt","frustriert","ungeduldig"],['<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>','#C25F14','#FCE3CF','#F2A66A','#3A2615'],0],
+    ["Sorge und Unsicherheit",["besorgt","verunsichert","unsicher","nervös","unruhig","verwirrt","ratlos"],FEELIC.no,0],
+    ["Anspannung und Überlastung",["gestresst","angespannt","überfordert","erschöpft"],['<path d="M3 12h3l2-5 4 10 2-5h7"/>','#5A55B8','#E4E3F7','#A29CF0','#25224A'],0],
+    ["Traurigkeit und Verletzung",["traurig","bedrückt","betrübt","wehmütig","verletzt","einsam","beschämt","entmutigt"],['<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>','#1478A6','#DCEFF7','#5BB8E0','#123344'],0]
+  ];
   var GR=[
     [/^\s*(du|sie)\s+(bist|fühlst|wirst|musst)\b/i,"Als Aussage klingt es wie eine Diagnose. Stell es lieber als Frage: „Bist du gerade …?“"],
     [/\b(ignoriert|abgelehnt|manipuliert|übergangen|im stich gelassen|nicht ernst genommen|angegriffen|missachtet|ausgenutzt|nicht wertgeschätzt|schlecht behandelt|unter druck gesetzt|bloßgestellt|respektlos)\b/i,"Das beschreibt eher, was jemand getan haben soll. Probier ein Gefühlswort wie bedrückt oder verletzt."],
@@ -1607,28 +1957,39 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   }
   function renderGef(){
     var r=GRAT[gi]; gsel={}; gdone=false;
+    if(gi>0)focusOn(); else focusOff();
     var chip=function(n){return '<button type="button" class="nchip" data-n="'+n+'" aria-pressed="false">'+n+'</button>'};
-    var groups='<details class="cat" data-list="ok" open><summary>'+icSpan(FEELIC.ok)+'<span>Wenn Bedürfnisse erfüllt sind</span><small></small></summary><div class="chips">'+FEEL_OK.map(chip).join("")+'</div></details>'+
-      '<details class="cat" data-list="no" open><summary>'+icSpan(FEELIC.no)+'<span>Wenn Bedürfnisse unerfüllt sind</span><small></small></summary><div class="chips">'+FEEL_NO.map(chip).join("")+'</div></details>';
+    var tile=function(k){var g=FEEL_G[k];return '<button type="button" data-c="'+k+'">'+icSpan(g[2])+'<span class="tl"><span>'+g[0]+'</span><small>'+g[1].length+'</small></span></button>'};
+    var groups='<div class="gcats"><p class="gcap">Wenn Bedürfnisse erfüllt sind</p><div class="ncats">'+[0,1,2,3].map(tile).join("")+'</div><p class="gcap">Wenn Bedürfnisse unerfüllt sind</p><div class="ncats">'+[4,5,6,7].map(tile).join("")+'</div></div>'+
+      '<div class="glists" hidden>'+
+      FEEL_G.map(function(g,k){return '<div class="glist" data-list="'+k+'" hidden><div class="chips">'+g[1].map(chip).join("")+'</div></div>'}).join("")+'<p style="margin:14px 0 0"><button type="button" class="btn gback">← Andere Gruppe</button></p></div>';
     $("gbox").innerHTML='<div style="display:flex;flex-direction:column;gap:16px">'+gMeadow()+
       '<div class="qmeta"><span>Situation '+(gi+1)+' von '+GRAT.length+'</span></div>'+
       '<div class="scene"><p class="rsit">'+r.s+'</p><div class="speech"><b>Was zu hören und zu sehen ist</b><p>'+r.q+'</p></div></div>'+
       '<h3>Wie könnte es der Person gehen?</h3>'+
-      '<div class="field"><label for="g-txt" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Vermutung als Frage</label><textarea id="g-txt" rows="2" placeholder="Bist du gerade …?"></textarea><div class="hint" id="g-hint" aria-live="polite"></div></div>'+
-      '<div class="oder">oder</div>'+
-      '<details class="cat" data-gall="1"><summary><span>Markiere passende Gefühle in den Listen</span><small></small></summary><p class="note" style="margin:0 0 4px">Ich formuliere daraus die Frage für dich.</p><p class="qprev empty" id="g-prev" aria-live="polite"></p>'+groups+'</details>'+
+      '<div class="pickbox"><p class="note" style="margin:0 0 4px">Wähle passende Gefühle. Ich formuliere daraus die Frage für dich.</p>'+groups+'</div>'+
+      '<div class="field" hidden><label for="g-txt" style="font-family:var(--font-body);font-weight:400;color:var(--muted)">Schreibe deine Vermutung als Frage</label><textarea id="g-txt" rows="2" placeholder="Bist du gerade …?"></textarea><div class="hint" id="g-hint" aria-live="polite"></div></div>'+
+      '<div><button type="button" class="modebtn" id="g-mode">Lieber selbst formulieren</button></div>'+
       '<div class="row"><button class="btn primary" id="g-check" disabled>Mal schauen</button></div>'+
       '<div id="g-res" aria-live="polite"></div></div>';
     function gSum(){
-      [["ok",FEEL_OK],["no",FEEL_NO]].forEach(function(p){
-        var d=$("gbox").querySelector('details[data-list="'+p[0]+'"] small');
-        var k=p[1].filter(function(n){return gsel[n]}).length;
-        if(d){d.textContent=k?k+" gewählt":p[1].length;d.className=k?"sel":""}
+      FEEL_G.forEach(function(g,gx){
+        var d=$("gbox").querySelector('.gcats button[data-c="'+gx+'"] small');
+        var k=g[1].filter(function(n){return gsel[n]}).length;
+        if(d){d.textContent=k?k+" gewählt":g[1].length;d.className=k?"sel":""}
       });
       var ga=$("gbox").querySelector('details[data-gall] > summary small'), gt=ALLF.filter(function(n){return gsel[n]}).length;
       if(ga){ga.textContent=gt?gt+" gewählt":"";ga.className=gt?"sel":""}
     }
     gSum();
+    (function(){
+      var cs=$("gbox").querySelector(".gcats"),ls=$("gbox").querySelector(".glists");
+      cs.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+        cs.hidden=true;ls.hidden=false;
+        ls.querySelectorAll(".glist").forEach(function(l){l.hidden=l.getAttribute("data-list")!==b.getAttribute("data-c")});
+      })});
+      ls.querySelector(".gback").addEventListener("click",function(){ls.hidden=true;cs.hidden=false});
+    })();
     $("gbox").querySelectorAll(".nchip").forEach(function(b){
       b.addEventListener("click",function(){
         if(gdone)return;
@@ -1639,17 +2000,28 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     });
     function gPrev(){
       var pk=ALLF.filter(function(n){return gsel[n]}), el=$("g-prev");
+      if(!el)return;
       el.hidden=!pk.length;
       el.textContent=pk.length?"Deine Frage: Bist du gerade "+joinDe(pk)+"?":"";
     }
     gPrev();
-    var gdet=$("gbox").querySelector("details[data-gall]");
-    gdet.addEventListener("toggle",function(){
-      $("gbox").querySelector(".field").hidden=gdet.open;
-      $("gbox").querySelector(".oder").hidden=gdet.open;
+    $("g-mode").addEventListener("click",function(){
+      var fd=$("gbox").querySelector(".field"),pb=$("gbox").querySelector(".pickbox"),toText=fd.hidden;
+      fd.hidden=!toText; pb.hidden=toText;
+      this.textContent=toText?"Lieber aus Listen wählen":"Lieber selbst formulieren";
+      if(toText)$("g-txt").focus();
     });
     $("g-txt").addEventListener("input",function(){gHint();gUpdate()});
     $("g-check").addEventListener("click",revealGef);
+  }
+  function renderGefEnd(){
+    focusOn();
+    var s='<div class="rdone" style="text-align:center;margin-top:18px"><div class="gfaces" role="img" aria-label="Alle sieben Smileys">';
+    for(var i=0;i<GRAT.length;i++)s+='<div class="gslot">'+gSmiley(gfaces[i])+'</div>';
+    s+='</div><p style="font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin:10px 0 14px">Geschafft!</p></div>';
+    $("gbox").innerHTML='<div style="display:flex;flex-direction:column;gap:6px">'+s+feelBox()+'<div class="row" style="margin-top:12px"><button class="btn primary" id="g-new">Neue Runde</button></div></div>';
+    bindFeel();
+    $("g-new").addEventListener("click",function(){gi=0;drawGef();renderGef();window.scrollTo(0,0)});
   }
   function revealGef(){
     var r=GRAT[gi], txt=$("g-txt").value.trim();
@@ -1662,16 +2034,18 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     var li=function(a){return "<ul>"+a.map(function(x){return "<li><b>"+x[0]+"</b>, "+x[1]+"</li>"}).join("")+"</ul>"};
     var h='<div style="display:flex;flex-direction:column;gap:0"><div class="myq">„'+q+'“</div><div style="height:10px"></div>';
     if(hit.length)h+='<div class="feedback ok"><strong>Das liegt hier nahe</strong>'+li(hit)+'</div>';
-    if(other.length)h+='<div class="feedback neutral"><strong>Auch denkbar</strong>'+joinDe(other)+'. Ob es stimmt, zeigt nur die Nachfrage.</div>';
-    if(picked.length&&miss.length)h+='<div class="feedback neutral"><strong>Noch nicht dabei</strong>'+li(miss)+'</div>';
     if(!picked.length)h+='<div class="feedback neutral"><strong>Mögliche Gefühle</strong>'+li(r.p)+'</div>';
-    h+='<p class="note" style="margin-top:12px">Nur die Person selbst weiß, wie es ihr geht. Dasselbe Verhalten passt oft zu mehreren Gefühlen. Mit einer Frage lädst du sie ein, es selbst zu sagen.</p>';
+    var more='';
+    if(other.length)more+='<div class="feedback neutral"><strong class="fbh">'+IC_THINK+'Deine Ideen</strong>'+joinDe(other)+'. Ob es passt, kannst du über eine Nachfrage erfahren.</div>';
+    if(picked.length&&miss.length)more+='<div class="feedback neutral"><strong class="fbh">'+IC_BULB+'Weitere Ideen</strong>'+li(miss)+'</div>';
+    if(more)h+='<details class="more"'+(hit.length?'':' open')+'><summary>Mehr anzeigen</summary>'+more+'</details>';
     var last=gi===GRAT.length-1;
-    h+='<div class="row" style="margin-top:12px"><button class="btn primary" id="g-next">'+(last?"Neue Runde":"Weiter")+'</button></div></div>';
+    h+='<div class="row" style="margin-top:12px"><button class="btn primary" id="g-next">'+(last?"Zum Abschluss":"Weiter")+'</button></div></div>';
     $("g-res").innerHTML=h; gdone=true;
     $("g-check").disabled=true; $("g-txt").disabled=true;
+    [$("gbox").querySelector("h3"),$("gbox").querySelector(".pickbox"),$("gbox").querySelector(".field"),$("g-mode").parentNode,$("g-check").parentNode].forEach(function(e){if(e)e.hidden=true});
     $("gbox").querySelectorAll(".nchip").forEach(function(b){b.disabled=true});
-    $("g-next").addEventListener("click",function(){gi++;if(gi>=GRAT.length){gi=0;drawGef();}renderGef();window.scrollTo(0,0)});
+    $("g-next").addEventListener("click",function(){if(last){renderGefEnd();window.scrollTo(0,0);return}gi++;renderGef();window.scrollTo(0,0)});
     $("g-next").focus();
   }
   renderGef();
@@ -1806,7 +2180,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   }
   drawMix(); renderMix();
   gardenList=gardenLoad();
-  gardenRender();
+  gardenRender(); needRender(); dayQuote();
 
   /* ---------- Wolf & Giraffe ---------- */
   var mode="wolf", wshown=[], wseen={};
