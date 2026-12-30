@@ -349,15 +349,47 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   .ncats .tl small.sel{color:var(--giraffe);font-weight:700}
   .ncats.lcats button{min-height:56px}
   .modebtn{background:none;border:none;color:var(--giraffe);font:inherit;font-weight:600;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .schatzbtn .chest{margin-bottom:2px}
+  .schatz .lidf{transform-origin:60px 54px;transition:transform .22s ease-in}
+  .schatz .lidb{transform-origin:60px 50px;transform:scaleY(0);transition:transform .28s ease-out}
+  .schatz .mouth,.schatz .lock{transition:opacity .2s}
+  .schatz .mouth{opacity:0}
+  .schatz.open .lidf{transform:scaleY(0)}
+  .schatz.open .lidb{transform:scaleY(1);transition-delay:.2s}
+  .schatz.open .mouth{opacity:1;transition-delay:.1s}
+  .schatz.open .lock{opacity:0}
+  .schatz .spk{opacity:0;transition:opacity .3s}
+  .schatz.open .spk{opacity:1}
+  .schatz.new:not(.open) .spk{opacity:1;animation:twink 1.8s ease-in-out infinite}
+  .schatz.open .spk{animation:twink 2.6s ease-in-out infinite}
+  @keyframes twink{0%,100%{opacity:.35}50%{opacity:1}}
+  #schatz-in{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s ease,visibility 0s .55s}
+  .schatz.open #schatz-in{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s ease,visibility 0s}
+  .schatz-clip{min-height:0;overflow:hidden}
+  .treasures{display:flex;justify-content:center;align-items:flex-start;gap:4px 6px;padding:10px 4px 6px}
+  .treasures>*{flex:1 1 0;min-width:0;max-width:124px;margin:0!important;transform:translateY(70px);opacity:0;transition:transform .55s ease,opacity .45s ease}
+  .schatz.open .treasures>*{transform:none;opacity:1}
+  .schatz.open .treasures>*:nth-child(1){transition-delay:.15s}.schatz.open .treasures>*:nth-child(2){transition-delay:.27s}.schatz.open .treasures>*:nth-child(3){transition-delay:.39s}
+  .treasures .gtoggle{font-size:.8rem;line-height:1.25;gap:2px;padding:2px;width:100%}
+  .treasures .gwin{width:100px;height:46px;border-width:1.5px}
+  .treasures .cloudicon,.treasures .skywin{width:80px;margin-bottom:2px}
+  #schatz-empty{margin:6px 0 0}
+  @media (prefers-reduced-motion:reduce){#schatz-in,.schatz.open #schatz-in,.treasures>*{transition:none!important}}
+  .isnew .gtoggle{position:relative}
+  .isnew .gtoggle::after{content:"✦";position:absolute;top:-2px;right:-2px;font-size:1.1rem;color:#F4B942;animation:twink 1.6s ease-in-out infinite}
+  .cloudicon{display:block;width:120px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));transition:transform .2s}
+  .gtoggle:hover .cloudicon,.gtoggle:focus-visible .cloudicon{transform:translateY(-2px) scale(1.04)}
+  @media (prefers-reduced-motion:reduce){.schatz .lidf,.schatz .lidb,.schatz .mouth,.schatz .lock,.schatz .spk,.cloudicon{transition:none!important}.schatz.new:not(.open) .spk,.schatz.open .spk,.isnew .gtoggle::after{animation:none!important}.schatz.new:not(.open) .spk{opacity:1}}
   .mine-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px 26px;margin-top:18px;text-align:center}
-  .sky{position:relative;height:330px;border-radius:12px;overflow:hidden;margin:10px 0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 1px,transparent 1.5px) 0 0/46px 52px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.14) 0 1px,transparent 1.5px) 0 0/61px 47px,linear-gradient(180deg,#0E1A3A,#25386B);border:1px solid #1B2C58}
-  .sky .st{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;transform:translate(-50%,-50%);pointer-events:none}
-  .sky .st svg{display:block;animation:twk 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px var(--gl))}
-  .sky .st span{font-size:.76rem;color:#E8EEFF;white-space:nowrap;font-weight:500}
-  .sky .st.hi span{font-weight:700;color:#fff}
-  .sky .st.new svg{filter:drop-shadow(0 0 9px #fff)}
-  @keyframes twk{0%,100%{opacity:.8}50%{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.sky .st svg{animation:none}}
+  .sky{position:relative;min-height:300px;border-radius:12px;overflow:hidden;margin:10px 0;background:linear-gradient(180deg,#7FB6E6 0%,#B6D8F2 55%,#E6F2FB 100%);border:1px solid #9CC4E4}
+  .sky .sun{position:absolute;right:14px;top:10px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#FFF1B8 0 45%,rgba(255,241,184,0) 72%);box-shadow:0 0 26px 9px rgba(255,240,170,.55);pointer-events:none}
+  .sky .cl{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;transform:translate(-50%,0);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,80,120,.2))}
+  .sky .cl svg{position:absolute;inset:0;width:100%;height:100%}
+  .sky .cl.ok .cb{fill:#FFFBEF}
+  .sky .cl.no .cb{fill:#C9D3DD}
+  .sky .cl span{position:relative;padding-bottom:7%;white-space:nowrap;font-weight:600;color:#33505F}
+  .sky .cl.no span{color:#3A4D5C}
+  .sky .cl.new{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 3px 3px rgba(40,80,120,.2))}
   .skywin{display:block;width:120px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));transition:transform .2s}
   .gtoggle:hover .skywin,.gtoggle:focus-visible .skywin{transform:translateY(-2px) scale(1.04)}
   @media (prefers-reduced-motion:reduce){.skywin{transition:none}.gtoggle:hover .skywin{transform:none}}
@@ -445,8 +477,23 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
         <button type="button" class="bigbtn practice" data-go="ueben"><span class="bt">Meine Abenteuer</span><span class="bs">Forschen und probieren</span></button>
       </div>
     </div>
-    <div class="garden" id="gar-start" hidden style="text-align:center;margin-top:22px"></div>
-    <div class="mine-row"><div class="nwolke" id="nwin-start" hidden></div><div class="nwolke" id="sky-start" hidden></div></div>
+    <div class="schatz" id="schatz" style="text-align:center;margin-top:22px">
+      <div id="schatz-in" aria-hidden="true"><div class="schatz-clip">
+        <p class="note" id="schatz-empty" hidden>Mach dich auf zu neuen Abenteuern und sammle Schätze.</p>
+        <div class="treasures"><div class="garden" id="gar-start" hidden></div><div class="nwolke" id="nwin-start" hidden></div><div class="nwolke" id="sky-start" hidden></div></div>
+      </div></div>
+      <button type="button" class="gtoggle schatzbtn" id="schatz-btn" aria-expanded="false" aria-controls="schatz-in">
+      <svg class="chest" viewBox="0 0 120 100" aria-hidden="true">
+        <g class="lidb"><path d="M18 50V38a42 20 0 0 1 84 0v12z" fill="#7A4521" stroke="#5E3416" stroke-width="2.500" stroke-linejoin="round"/><path d="M26 48V39a34 15 0 0 1 68 0v9z" fill="#9A5B2E" opacity=".7"/><rect x="34" y="22" width="10" height="28" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><rect x="76" y="22" width="10" height="28" fill="#F4B942" stroke="#A8710F" stroke-width="2"/></g>
+        <g class="spk"><path d="M30 14l1.400 3.600 3.600 1.400-3.600 1.400L30 24l-1.400-3.600L25 19l3.600-1.400z" fill="#F4B942"/><path d="M94 12l1.100 2.900 2.900 1.100-2.900 1.100L94 20l-1.100-2.900L90 16l2.900-1.100z" fill="#F4B942"/><path d="M60 3l1.200 3.200 3.200 1.200-3.200 1.200L60 12l-1.200-3.200L55.600 7.600l3.200-1.200z" fill="#FFE08A"/></g>
+        <rect x="18" y="52" width="84" height="38" rx="5" fill="#9A5B2E" stroke="#5E3416" stroke-width="2.500"/>
+        <path d="M18 66h84M18 78h84" stroke="#5E3416" stroke-width="1.200" opacity=".35"/>
+        <rect x="34" y="52" width="10" height="38" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><rect x="76" y="52" width="10" height="38" fill="#F4B942" stroke="#A8710F" stroke-width="2"/>
+        <g class="mouth"><ellipse cx="60" cy="54" rx="40" ry="6" fill="#3A1F0E"/><ellipse cx="46" cy="53" rx="6" ry="2.600" fill="#F4B942"/><ellipse cx="62" cy="52" rx="7" ry="3" fill="#FFE08A"/><ellipse cx="76" cy="53.500" rx="6" ry="2.400" fill="#F4B942"/></g>
+        <g class="lock"><rect x="52" y="52" width="16" height="16" rx="3" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><circle cx="60" cy="59" r="2.600" fill="#5E3416"/><rect x="58.800" y="59" width="2.400" height="6" rx="1" fill="#5E3416"/></g>
+        <g class="lidf"><path d="M18 54V42a42 20 0 0 1 84 0v12z" fill="#B87038" stroke="#5E3416" stroke-width="2.500" stroke-linejoin="round"/><rect x="34" y="26" width="10" height="28" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><rect x="76" y="26" width="10" height="28" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><rect x="52" y="48" width="16" height="12" rx="3" fill="#F4B942" stroke="#A8710F" stroke-width="2"/></g>
+      </svg><span>Meine Erfahrungsschätze</span></button>
+    </div>
   </section>
 
   <!-- 0a Wissen -->
@@ -1042,30 +1089,31 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     }
     a.push({n:n,t:Date.now(),x:x,y:y});fSet(a);
   }
-  var STAR='<path d="M12 1.500l2.700 7.800L22.500 12l-7.800 2.700L12 22.500l-2.700-7.800L1.500 12l7.800-2.700z"/>';
+  var CLOUD='<circle class="cb" cx="26" cy="50" r="14"/><circle class="cb" cx="46" cy="36" r="21"/><circle class="cb" cx="73" cy="28" r="25"/><circle class="cb" cx="100" cy="38" r="20"/><circle class="cb" cx="116" cy="50" r="14"/><rect class="cb" x="26" y="40" width="90" height="22"/><circle class="cb" cx="42" cy="60" r="14"/><circle class="cb" cx="70" cy="62" r="14"/><circle class="cb" cx="98" cy="60" r="14"/>';
   function fSky(nw){
-    var cnt={},pos={},order=[];fGet().forEach(function(e){if(!cnt[e.n]){cnt[e.n]=0;order.push(e.n);pos[e.n]=e}cnt[e.n]++});
-    var mx=1;order.forEach(function(k){mx=Math.max(mx,cnt[k])});
-    return '<div class="sky" role="img" aria-label="Dein Gefühlshimmel: '+order.join(", ")+'">'+order.map(function(k,i){
-      var c=cnt[k],ok=fGrp(k)<4,sz=Math.min(40,16+7*(c-1)),col=ok?"#FFE08A":"#A9BCFF",gl=ok?"rgba(255,224,138,.8)":"rgba(169,188,255,.6)";
-      return '<div class="st'+(c>1?" hi":"")+(k===nw?" new":"")+'" style="left:'+pos[k].x.toFixed(1)+'%;top:'+pos[k].y.toFixed(1)+'%;--gl:'+gl+'"><svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="'+col+'" style="animation-delay:-'+((i*1.3)%4.5).toFixed(1)+'s" aria-hidden="true">'+STAR+'</svg><span>'+k+'</span></div>';
+    var cnt={},order=[];fGet().forEach(function(e){if(!cnt[e.n]){cnt[e.n]=0;order.push(e.n)}cnt[e.n]++});
+    var rows=Math.max(1,Math.ceil(order.length/2)), H=Math.max(300,rows*72+70);
+    return '<div class="sky" role="img" aria-label="Meine Gefühle: '+order.join(", ")+'" style="height:'+H+'px"><div class="sun"></div>'+order.map(function(k,i){
+      var c=cnt[k],ok=fGrp(k)<4,w=Math.min(150,84+c*11),h=Math.round(w*.57);
+      var left=(i%2?72:28), top=14+Math.floor(i/2)*72+(i%2?30:0);
+      return '<div class="cl '+(ok?"ok":"no")+(k===nw?" new":"")+'" style="left:'+left+'%;top:'+top+'px;width:'+w+'px;height:'+h+'px;font-size:'+(0.76+Math.min(c,5)*0.04).toFixed(2)+'rem"><svg viewBox="0 0 140 80" aria-hidden="true">'+CLOUD+'</svg><span>'+k+'</span></div>'
     }).join("")+'</div>';
   }
   function feelBox(){
     var cats=FEEL_G.map(function(g,gx){return '<button type="button" data-c="'+gx+'">'+icSpan(g[2])+'<span class="tl"><span>'+g[0]+'</span></span></button>'}).join("");
     var lists=FEEL_G.map(function(g,gx){return '<div class="nlist" data-c="'+gx+'" hidden><div class="chips">'+g[1].map(function(n){return '<button type="button" class="nchip" data-n="'+n+'" aria-pressed="false">'+n+'</button>'}).join("")+'</div></div>'}).join("");
-    return '<div class="wrapup" id="fwrap"><p class="wq">Und wie geht es dir gerade?</p><div class="nbody"><div class="nstep"><p class="wsrc">Tippe eine Gruppe an und wähle dann ein Gefühl. Es kommt als Stern an deinen Himmel.</p><div class="ncats">'+cats+'</div>'+
+    return '<div class="wrapup" id="fwrap"><p class="wq">Und wie geht es dir gerade?</p><div class="nbody"><div class="nstep"><p class="wsrc">Tippe eine Gruppe an und wähle dann ein Gefühl. Es kommt als Wolke an deinen Himmel.</p><div class="ncats">'+cats+'</div>'+
       '<div class="nlists" hidden>'+lists+'<p class="note" style="margin:14px 0 0"><button type="button" class="btn nback">← Andere Gruppe</button></p></div></div>'+
       '<div class="nrow"><button type="button" class="btn nskip">Heute nicht</button>'+(fGet().length?'<button type="button" class="btn nview">Meinen Himmel ansehen</button>':'')+'</div></div></div>';
   }
   function bindFeel(){
     var w=$("fwrap"); if(!w)return; var body=w.querySelector(".nbody");
     function sky(nw){
-      body.innerHTML=(nw?'<p style="margin:0 0 4px">Gespeichert: <b>'+nw+'</b>. Je öfter du ein Gefühl wählst, desto größer leuchtet es.</p>':'<p class="wsrc" style="margin:0">Dein Gefühlshimmel</p>')+fSky(nw)+
-        '<p class="wsrc" style="margin:0 0 8px">Angenehme und unangenehme Gefühle gehören zu unserem Leben. Sie sind wichtige Signale für uns. Er bleibt nur in diesem Browser gespeichert.</p><div class="nrow"><button type="button" class="btn nclr">Himmel leeren</button></div>';
+      body.innerHTML=(nw?'<p style="margin:0 0 4px">Gespeichert: <b>'+nw+'</b>. Je öfter du ein Gefühl wählst, desto größer wird die Wolke.</p>':'<p class="wsrc" style="margin:0">Meine Gefühle</p>')+fSky(nw)+
+        '<p class="wsrc" style="margin:0 0 8px">Angenehme und unangenehme Gefühle gehören zu unserem Leben. Sie sind wichtige Signale für uns. Sie bleiben nur in diesem Browser gespeichert.</p><div class="nrow"><button type="button" class="btn nclr">Himmel leeren</button></div>';
       body.querySelector(".nclr").addEventListener("click",function(){
         var row=body.querySelector(".nrow");
-        row.innerHTML='<span class="note">Alle Sterne entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+        row.innerHTML='<span class="note">Alle Wolken entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
         row.querySelector('[data-y="1"]').addEventListener("click",function(){fSet([]);needRender();body.innerHTML='<p class="wsrc" style="margin:0">Der Himmel ist leer. Beim nächsten Mal fängst du neu an.</p>'});
         row.querySelector('[data-y="0"]').addEventListener("click",function(){sky(nw)});
       });
@@ -1084,23 +1132,19 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     var el=$("sky-start"); if(!el)return;
     var a=fGet(); if(!a.length){el.hidden=true;el.innerHTML="";return}
     el.hidden=false;
-    el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><svg class="skywin" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A3A"/><stop offset="1" stop-color="#2F4584"/></linearGradient></defs>'+
-      '<path d="M22 94V46a38 38 0 0 1 76 0v48z" fill="url(#skyg)" stroke="#5E3416" stroke-width="4" stroke-linejoin="round"/>'+
-      '<path d="M60 8v86M22 58h76" stroke="#5E3416" stroke-width="2.500"/>'+
-      '<path d="M46 30l1.600 4.400 4.400 1.600-4.400 1.600L46 42l-1.600-4.400L40 36l4.400-1.600z" fill="#FFE08A"/><path d="M80 44l1.300 3.600 3.600 1.300-3.600 1.300L80 54l-1.300-3.600L75 49l3.600-1.300z" fill="#A9BCFF"/><path d="M42 72l1.100 3 3 1.100-3 1.100L42 80l-1.100-3-3-1.100 3-1.100z" fill="#A9BCFF"/><circle cx="82" cy="76" r="2.500" fill="#FFE08A"/>'+
-      '<rect x="14" y="92" width="92" height="7" rx="2" fill="#7A4521" stroke="#5E3416" stroke-width="2"/></svg><span>Meinen Gefühlshimmel ansehen</span></button>';
+    el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><svg class="skywin" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB6E6"/><stop offset="1" stop-color="#DDEEFA"/></linearGradient></defs><path d="M22 94V46a38 38 0 0 1 76 0v48z" fill="url(#skyg)" stroke="#5E3416" stroke-width="4" stroke-linejoin="round"/><g transform="translate(24 27) scale(0.9)"><circle cx="8" cy="14" r="6" fill="#FFFBEF"/><circle cx="16" cy="9" r="8" fill="#FFFBEF"/><circle cx="25" cy="13" r="7" fill="#FFFBEF"/><rect x="8" y="12" width="17" height="8" fill="#FFFBEF"/><circle cx="12" cy="20" r="5" fill="#FFFBEF"/><circle cx="21" cy="20.500" r="5" fill="#FFFBEF"/></g><g transform="translate(66 65) scale(0.78)"><circle cx="8" cy="14" r="6" fill="#C9D3DD"/><circle cx="16" cy="9" r="8" fill="#C9D3DD"/><circle cx="25" cy="13" r="7" fill="#C9D3DD"/><rect x="8" y="12" width="17" height="8" fill="#C9D3DD"/><circle cx="12" cy="20" r="5" fill="#C9D3DD"/><circle cx="21" cy="20.500" r="5" fill="#C9D3DD"/></g><path d="M60 8v86M22 58h76" stroke="#5E3416" stroke-width="2.500"/><rect x="14" y="92" width="92" height="7" rx="2" fill="#7A4521" stroke="#5E3416" stroke-width="2"/></svg><span>Meine Gefühle</span></button>';
     el.querySelector(".gtoggle").addEventListener("click",function(e){gOpener=e.currentTarget;skyShow()});
   }
   function skyShow(){
-    gmodal.setAttribute("aria-label","Dein Gefühlshimmel");
-    gmodal.innerHTML='<div class="gsheet"><h3>Dein Gefühlshimmel</h3>'+fSky(null)+
-      '<p class="note">Je öfter du ein Gefühl wählst, desto größer leuchtet es. Angenehme und unangenehme Gefühle gehören zu unserem Leben. Sie sind wichtige Signale für uns. Er bleibt in diesem Browser gespeichert.</p>'+
+    gmodal.setAttribute("aria-label","Meine Gefühle");
+    gmodal.innerHTML='<div class="gsheet"><h3>Meine Gefühle</h3>'+fSky(null)+
+      '<p class="note">Je öfter du ein Gefühl wählst, desto größer wird die Wolke. Angenehme und unangenehme Gefühle gehören zu unserem Leben. Sie sind wichtige Signale für uns. Sie bleiben nur in diesem Browser gespeichert.</p>'+
       '<div class="grow"><button type="button" class="btn primary gclose">Schließen</button><button type="button" class="btn gclear">Himmel leeren</button></div></div>';
     gmodal.hidden=false; document.body.style.overflow="hidden";
     var close=gmodal.querySelector(".gclose"); close.addEventListener("click",gardenClose); close.focus({preventScroll:true});
     gmodal.querySelector(".gclear").addEventListener("click",function(){
       var row=gmodal.querySelector(".grow");
-      row.innerHTML='<span class="note">Alle Sterne entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
+      row.innerHTML='<span class="note">Alle Wolken entfernen?</span><button type="button" class="btn" data-y="1">Ja, leeren</button><button type="button" class="btn" data-y="0">Abbrechen</button>';
       row.querySelector('[data-y="1"]').addEventListener("click",function(){fSet([]);gardenClose()});
       row.querySelector('[data-y="0"]').addEventListener("click",skyShow);
     });
@@ -1125,8 +1169,8 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   function bindNeed(){
     var w=$("nwrap"); if(!w)return; var body=w.querySelector(".nbody");
     function cloud(nw){
-      body.innerHTML=(nw?'<p style="margin:0 0 4px">Gespeichert: <b>'+nw+'</b>. Je öfter du ein Bedürfnis wählst, desto größer erscheint es.</p>':'<p class="wsrc" style="margin:0">Deine Bedürfnis-Wolke</p>')+nCloud(nw)+
-        '<p class="wsrc" style="margin:0 0 8px">Sie bleibt nur in diesem Browser gespeichert.</p><div class="nrow"><button type="button" class="btn nclr">Wolke leeren</button></div>';
+      body.innerHTML=(nw?'<p style="margin:0 0 4px">Gespeichert: <b>'+nw+'</b>. Je öfter du ein Bedürfnis wählst, desto größer erscheint es.</p>':'<p class="wsrc" style="margin:0">Meine Bedürfnisse</p>')+nCloud(nw)+
+        '<p class="wsrc" style="margin:0 0 8px">Sie bleiben nur in diesem Browser gespeichert.</p><div class="nrow"><button type="button" class="btn nclr">Wolke leeren</button></div>';
       nFit(body.querySelector(".ncloud"));
       body.querySelector(".nclr").addEventListener("click",function(){
         var row=body.querySelector(".nrow");
@@ -1294,7 +1338,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     gardenSave(); gardenRender();
   }
   var gmodal=document.createElement("div");
-  gmodal.className="gmodal"; gmodal.hidden=true; gmodal.setAttribute("role","dialog"); gmodal.setAttribute("aria-modal","true"); gmodal.setAttribute("aria-label","Dein Garten");
+  gmodal.className="gmodal"; gmodal.hidden=true; gmodal.setAttribute("role","dialog"); gmodal.setAttribute("aria-modal","true"); gmodal.setAttribute("aria-label","Mein Garten");
   document.body.appendChild(gmodal);
   var gOpener=null;
   function gardenClose(){
@@ -1314,8 +1358,8 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
       el.hidden=false;
       var recent=list.slice(-3).reverse(), spots=recent.length===1?[[50,52,50]]:recent.length===2?[[36,52,48],[68,60,38]]:[[50,48,50],[24,62,38],[77,62,38]];
       el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><span class="gwin" aria-hidden="true">'+recent.map(function(f,k){
-        var sp=spots[k];return '<span class="gf" style="left:'+sp[0]+'%;top:'+sp[1]+'%;width:'+sp[2]+'px;height:'+sp[2]+'px;transform:translate(-50%,-50%) rotate('+f.r+'deg)">'+flowerFrom(f.c,sp[2])+'</span>';
-      }).join("")+'</span><span>Genieße deinen Garten</span></button>';
+        var sp=spots[k],sz=Math.round(sp[2]*.46);return '<span class="gf" style="left:'+sp[0]+'%;top:'+sp[1]+'%;width:'+sz+'px;height:'+sz+'px;transform:translate(-50%,-50%) rotate('+f.r+'deg)">'+flowerFrom(f.c,sz)+'</span>';
+      }).join("")+'</span><span>Mein Garten</span></button>';
       el.querySelector(".gtoggle").addEventListener("click",function(e){gOpener=e.currentTarget;gardenOpen=true;gardenShow()});
     });
     if(!n&&!gmodal.hidden)gardenClose();
@@ -1327,20 +1371,48 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     var cnt={},order=[];a.forEach(function(x){if(!cnt[x.n]){cnt[x.n]=0;order.push(x.n)}cnt[x.n]++});
     order.sort(function(x,y){return cnt[y]-cnt[x]||x.localeCompare(y,"de")});
     el.hidden=false;
-    var gl=order.slice(0,3).map(function(k,i){var ci=nCat(k),col=ci>=0?CATIC[ci]:CATIC[0],pos=[[42,13],[60,7],[78,13]][i];return '<circle cx="'+pos[0]+'" cy="'+pos[1]+'" r="'+(i==1?5:4)+'" fill="'+col[2]+'" stroke="'+col[1]+'" stroke-width="1.6"/>'}).join("");
-    el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><svg class="chest" viewBox="0 0 120 100" aria-hidden="true">'+gl+
-      '<path d="M30 8l1.4 3.600 3.600 1.400-3.600 1.400L30 18l-1.400-3.600L25 13l3.600-1.400z" fill="#F4B942"/><path d="M94 14l1.100 2.900 2.900 1.100-2.900 1.100L94 22l-1.100-2.900L90 18l2.900-1.100z" fill="#F4B942"/>'+
-      '<rect x="18" y="52" width="84" height="38" rx="5" fill="#9A5B2E" stroke="#5E3416" stroke-width="2.5"/>'+
-      '<path d="M18 54V42a42 20 0 0 1 84 0v12z" fill="#B87038" stroke="#5E3416" stroke-width="2.5" stroke-linejoin="round"/>'+
-      '<path d="M18 66h84M18 78h84" stroke="#5E3416" stroke-width="1.2" opacity=".35"/>'+
-      '<rect x="34" y="26" width="10" height="64" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><rect x="76" y="26" width="10" height="64" fill="#F4B942" stroke="#A8710F" stroke-width="2"/>'+
-      '<rect x="52" y="48" width="16" height="18" rx="3" fill="#F4B942" stroke="#A8710F" stroke-width="2"/><circle cx="60" cy="56" r="2.600" fill="#5E3416"/><rect x="58.800" y="56" width="2.400" height="6" rx="1" fill="#5E3416"/></svg><span>Meine Bedürfnis-Wolke ansehen</span></button>';
+    var gl=order.slice(0,3).map(function(k,i){var ci=nCat(k),col=ci>=0?CATIC[ci]:CATIC[0],pos=[[41,36],[79,64],[43,66]][i];return '<circle cx="'+pos[0]+'" cy="'+pos[1]+'" r="'+(i==1?5:4)+'" fill="'+col[2]+'" stroke="'+col[1]+'" stroke-width="1.6"/>'}).join("");
+    el.innerHTML='<button type="button" class="gtoggle" aria-haspopup="dialog"><svg class="cloudicon" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="40" fill="#F4B942" stroke="#A8710F" stroke-width="3"/><circle cx="60" cy="50" r="33" fill="#FFF6DC" stroke="#A8710F" stroke-width="1.500"/><path d="M60 19v6M60 75v6M29 50h6M85 50h6" stroke="#A8710F" stroke-width="2.200" stroke-linecap="round"/><path d="M60 24l8 26-8 26-8-26z" fill="#CFE0EE" stroke="#5B8DB8" stroke-width="1.500" stroke-linejoin="round" transform="rotate(30 60 50)"/><path d="M60 24l8 26H52z" fill="#E0654F" stroke="#B5432F" stroke-width="1.500" stroke-linejoin="round" transform="rotate(30 60 50)"/><circle cx="60" cy="50" r="3.600" fill="#5E3416"/>'+'</svg><span>Meine Bedürfnisse</span></button>';
     el.querySelector(".gtoggle").addEventListener("click",function(e){gOpener=e.currentTarget;needShow()});
   }
+  /* Erfahrungsschätze: eine Kiste, die Garten, Wolke und Himmel enthält */
+  var SEEN_KEY="gfk-gesehen", schatzOpen=false;
+  function schatzCounts(){return {g:gardenList.length,n:nGet().length,f:fGet().length}}
+  function schatzSeen(){try{var o=JSON.parse(localStorage.getItem(SEEN_KEY));if(o&&typeof o==="object")return {g:+o.g||0,n:+o.n||0,f:+o.f||0}}catch(e){}return {g:0,n:0,f:0}}
+  function schatzMark(){try{localStorage.setItem(SEEN_KEY,JSON.stringify(schatzCounts()))}catch(e){}}
+  function schatzUpdate(){
+    var box=$("schatz"); if(!box)return;
+    var c=schatzCounts(), sn=schatzSeen();
+    var isNew=c.g>sn.g||c.n>sn.n||c.f>sn.f;
+    box.classList.toggle("new",isNew&&!schatzOpen);
+    $("schatz-empty").hidden=!!(c.g||c.n||c.f);
+  }
+  function schatzToggle(){
+    var box=$("schatz"),inner=$("schatz-in"),btn=$("schatz-btn");
+    schatzOpen=!schatzOpen;
+    box.classList.toggle("open",schatzOpen); inner.setAttribute("aria-hidden",schatzOpen?"false":"true"); btn.setAttribute("aria-expanded",schatzOpen?"true":"false");
+    var ids=["gar-start","nwin-start","sky-start"];
+    if(schatzOpen){
+      var c=schatzCounts(), sn=schatzSeen(), flags=[c.g>sn.g,c.n>sn.n,c.f>sn.f];
+      ids.forEach(function(id,k){var el=$(id);if(el)el.classList.toggle("isnew",flags[k])});
+      schatzMark();
+    }else{
+      ids.forEach(function(id){var el=$(id);if(el)el.classList.remove("isnew")});
+    }
+    schatzUpdate();
+  }
+  (function(){
+    var b=$("schatz-btn"); if(b)b.addEventListener("click",schatzToggle);
+    var g0=gardenRender,n0=needRender,s0=skyRender;
+    gardenRender=function(){g0();schatzUpdate()};
+    needRender=function(){n0();schatzUpdate()};
+    skyRender=function(){s0();schatzUpdate()};
+  })();
   function needShow(){
-    gmodal.setAttribute("aria-label","Deine Bedürfnis-Wolke");
-    gmodal.innerHTML='<div class="gsheet"><h3>Deine Bedürfnis-Wolke</h3>'+nCloud(null)+
-      '<p class="note">Je öfter du ein Bedürfnis wählst, desto größer erscheint es. Sie bleibt in diesem Browser gespeichert.</p>'+
+    gmodal.setAttribute("aria-label","Meine Bedürfnisse");
+    gmodal.innerHTML='<div class="gsheet"><h3>Meine Bedürfnisse</h3>'+nCloud(null)+
+      '<p class="note">Wer sein Bedürfnis kennt, kann eine Strategie zur Erfüllung entwickeln.</p>'+
+      '<p class="note">Je öfter du ein Bedürfnis wählst, desto größer erscheint es. Sie bleiben nur in diesem Browser gespeichert.</p>'+
       '<div class="grow"><button type="button" class="btn primary gclose">Schließen</button><button type="button" class="btn gclear">Wolke leeren</button></div></div>';
     gmodal.hidden=false; document.body.style.overflow="hidden";
     nFit(gmodal.querySelector(".ncloud"));
@@ -1354,8 +1426,8 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   }
   function gardenShow(){
     var list=gardenList, n=list.length, label=(n===1?"1 Blume":n+" Blumen"), base=Math.max(0,n-60);
-    gmodal.setAttribute("aria-label","Dein Garten");
-    gmodal.innerHTML='<div class="gsheet"><h3>Dein Garten</h3>'+
+    gmodal.setAttribute("aria-label","Mein Garten");
+    gmodal.innerHTML='<div class="gsheet"><h3>Mein Garten</h3>'+
       '<div class="gfield" role="img" aria-label="Garten mit '+label+'">'+list.slice(-60).map(function(f,k){
         var sz=Math.round(46*f.s);
         return '<span class="gf'+(base+k===gardenNew?' n':'')+'" style="left:'+f.x.toFixed(1)+'%;top:'+f.y.toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;transform:translate(-50%,-50%) rotate('+f.r+'deg)">'+flowerFrom(f.c,sz)+'</span>';
