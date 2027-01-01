@@ -209,6 +209,17 @@ td:first-child{font-weight:600;color:var(--wolf)}
 .bigbtn .bt{font-family:var(--font-display);font-size:1.6rem;font-weight:700}
 .bigbtn .bs{font-size:.95rem}
 .bigbtn.know{background:var(--giraffe-soft);color:var(--giraffe);border-color:var(--giraffe-soft)}
+.bigbtn.know{flex-direction:row;justify-content:flex-start;gap:16px;text-align:left;padding:14px 18px}
+.bigbtn.know .bt,.bigbtn.practice[data-go="ueben"] .bt{line-height:1.2}
+.bigbtn.know .btxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bookicon{flex:0 0 auto;width:86px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,60,100,.25));transition:transform .2s}
+.bigbtn.know:hover .bookicon,.bigbtn.know:focus-visible .bookicon{transform:rotate(-3deg) translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.bookicon{transition:none}.bigbtn.know:hover .bookicon{transform:none}}
+.bigbtn.practice[data-go="ueben"]{flex-direction:row;justify-content:space-between;gap:16px;text-align:left;padding:14px 18px}
+.bigbtn.practice[data-go="ueben"] .btxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.mapicon{flex:0 0 auto;width:86px;height:auto;filter:drop-shadow(0 3px 4px rgba(60,40,0,.28));transition:transform .2s}
+.bigbtn.practice:hover .mapicon,.bigbtn.practice:focus-visible .mapicon{transform:rotate(3deg) translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.mapicon{transition:none}.bigbtn.practice:hover .mapicon{transform:none}}
 .bigbtn.practice{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .bigbtn:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .bigchoices.compact{max-width:none;margin-top:0}
@@ -429,7 +440,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
       <button type="button" class="sub" id="t-listen">Gefühle &amp; Bedürfnisse</button>
       <button type="button" class="sub" id="t-wolf">Wolf &amp; Giraffe</button>
       <button type="button" class="sub" id="t-stolper">Häufige Stolpersteine</button>
-      <button type="button" class="menuhead" id="t-ueben">Meine Abenteuer</button>
+      <button type="button" class="menuhead" id="t-ueben">Meine Entdeckungsreise</button>
       <button type="button" class="sub" id="t-quiz">Quiz</button>
       <button type="button" class="sub" id="t-mix">Überraschungsrunde</button>
       <button type="button" class="sub" id="t-smiley">Gefühle zuordnen</button>
@@ -473,8 +484,8 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
       <h2 class="startq">Was magst du heute tun?</h2>
       <p class="note">Such dir einfach etwas aus. Du kannst jederzeit wechseln.</p>
       <div class="bigchoices">
-        <button type="button" class="bigbtn know" data-go="wissen"><span class="bt">Wissensschätze</span><span class="bs">Nachlesen und verstehen</span></button>
-        <button type="button" class="bigbtn practice" data-go="ueben"><span class="bt">Meine Abenteuer</span><span class="bs">Forschen und probieren</span></button>
+        <button type="button" class="bigbtn know" data-go="wissen"><svg class="bookicon" viewBox="0 0 86 104" aria-hidden="true"><rect x="8" y="6" width="72" height="92" rx="5" fill="#F8F1DC" stroke="#8A7A4A" stroke-width="2"/><rect x="4" y="2" width="72" height="92" rx="5" fill="#1277AA" stroke="#0A4D70" stroke-width="2.500"/><rect x="4" y="2" width="14" height="92" rx="4" fill="#0E5F89"/><path d="M18 2v92" stroke="#0A4D70" stroke-width="2"/><path d="M26 20h42M26 74h42" stroke="#F4B942" stroke-width="2" stroke-linecap="round"/><text x="47" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.500" font-weight="700" fill="#fff">Wissens-</text><text x="47" y="57" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.500" font-weight="700" fill="#fff">schätze</text><path d="M47 6l4 0 3-4-10 0z" fill="#E0654F"/><path d="M47 24l2 4.200 4.600.6-3.300 3.200.8 4.600L47 34.500l-4.100 2.100.8-4.600-3.300-3.200 4.600-.6z" fill="#F4B942"/></svg><span class="btxt"><span class="bt">Wissensschätze</span><span class="bs">Nachlesen und verstehen</span></span></button>
+        <button type="button" class="bigbtn practice" data-go="ueben"><span class="btxt"><span class="bt">Meine Entdeckungsreise</span><span class="bs">Forschen und probieren</span></span><svg class="mapicon" viewBox="0 0 96 90" aria-hidden="true"><path d="M6 18l28-8 28 8 28-8v62l-28 8-28-8-28 8z" fill="#FBF1D2" stroke="#7A4A1E" stroke-width="2.500" stroke-linejoin="round"/><path d="M34 10v62M62 18v62" stroke="#7A4A1E" stroke-width="1.800" opacity=".55"/><path d="M6 18l28-8v62L6 80z" fill="#7A4A1E" opacity=".06"/><path d="M62 18l28-8v62l-28 8z" fill="#7A4A1E" opacity=".06"/><path d="M10 62c8-6 14 4 22-2" fill="none" stroke="#6FA8DC" stroke-width="3" stroke-linecap="round"/><path d="M40 54l7-12 6 9 5-7 7 10z" fill="#9BBF7A" stroke="#4F7A3A" stroke-width="1.600" stroke-linejoin="round"/><path d="M16 40c6-8 12 2 18-4M38 34c6 6 10-4 16 2" fill="none" stroke="#C0392B" stroke-width="2.600" stroke-linecap="round" stroke-dasharray="1 6"/><path d="M70 30l12 12M82 30L70 42" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/></svg></button>
       </div>
     </div>
     <div class="schatz" id="schatz" style="text-align:center;margin-top:22px">
@@ -513,7 +524,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
   <!-- 0b Üben -->
   <section class="panel" id="p-ueben" role="tabpanel" hidden>
     <div class="row xl"><button type="button" class="back" data-go="start">← Zurück</button></div>
-    <h2>Meine Abenteuer</h2>
+    <h2>Meine Entdeckungsreise</h2>
     <p class="note">Ausprobieren und selbst formulieren.</p>
     <div class="links">
       <button type="button" class="rowlink" data-go="quiz"><span><b>Quiz</b><small>Sieben Aussagen sortieren und eine Blume färben</small></span><i aria-hidden="true">→</i></button>
@@ -541,7 +552,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <p class="note">Die Formel ist ein Gerüst, kein Skript. Sag es gern in deinen eigenen Worten. Wichtiger als der Wortlaut ist die Haltung: Du willst verstehen und verstanden werden.</p>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="listen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle &amp; Bedürfnisse</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Quiz</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="quiz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Quiz</button></div>
     </div>
   </section>
 
@@ -572,7 +583,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="schritte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Die 4 Schritte</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
     </div>
   </section>
 
@@ -605,7 +616,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="zuhoeren"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Zuhören verbindet</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="bitten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bitten üben</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="bitten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bitten üben</button></div>
     </div>
   </section>
 
@@ -684,7 +695,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="wolf"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Wolf &amp; Giraffe</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
     </div>
   </section>
 
@@ -710,7 +721,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     </div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="bedliste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Bedürfnisse</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="gefuehl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Gefühle vermuten</button></div>
     </div>
   </section>
 
@@ -722,7 +733,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <div class="card" id="needbox"></div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="gefliste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Gefühle</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="raten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bedürfnisse vermuten</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="raten"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Bedürfnisse vermuten</button></div>
     </div>
   </section>
 
@@ -799,7 +810,7 @@ body.focus header,body.focus .panel>h2,body.focus .panel>.note,body.focus #qpick
     <div class="row"><button type="button" class="btn" id="wmore">Weiter zur nächsten Situation →</button></div>
     <div class="navblock">
     <div class="row xl"><span class="note">Weiterlesen:</span><button class="btn know" data-go="stolper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.7 4.5 4.8v12.9c3.5-.1 5.8.4 7.5 1.7 1.7-1.3 4-1.8 7.5-1.7V4.8c-3.5-.1-5.8.4-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg>Häufige Stolpersteine</button></div>
-    <div class="row xl"><span class="note">Abenteuer:</span><button class="btn prac" data-go="umwandler"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Satz-Umwandler</button></div>
+    <div class="row xl"><span class="note">Entdeckungsreise:</span><button class="btn prac" data-go="umwandler"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21l-5.2.9.9-5.2L15.8 5.6a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7z" transform="translate(1 -1)"/><path d="M5.5 2.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" stroke-width="1.4"/><path d="M19.5 14.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" stroke-width="1.2"/></svg>Satz-Umwandler</button></div>
     </div>
   </section>
 </div>
